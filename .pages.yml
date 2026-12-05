@@ -1,0 +1,139 @@
+# Pages CMS paneli (https://app.pagescms.org)
+# Tasarımcılar buradan proje ekler, görsel ve yazı değiştirir. Kaydedince site birkaç dakikada yenilenir.
+
+media:
+  input: src/assets/media
+  output: ../../assets/media
+  extensions: [jpg, jpeg, png, webp, avif, svg, gif]
+
+content:
+  - name: videolar
+    label: Prodüksiyon projeleri
+    type: collection
+    path: src/content/videolar
+    filename: "{primary}.md"
+    view:
+      fields: [title, year, category, order]
+      sort: [order, year, title]
+    fields:
+      - { name: title, label: Proje adı, type: string, required: true }
+      - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
+      - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
+      - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
+      - { name: year, label: Yıl, type: string }
+      - { name: category, label: Kategori, type: string, description: "örn. kampanya filmi, belgesel, etkinlik filmi, kısafilm" }
+      - { name: duration, label: Süre, type: string, description: "dk:sn, örn. 01:20" }
+      - { name: client, label: Marka / müşteri, type: string }
+      - { name: youtube, label: YouTube linki, type: string, description: "Filmin YouTube adresi" }
+      - { name: previewVideo, label: Önizleme videosu (sessiz döngü), type: file, options: { input: public/media/video, output: /media/video, extensions: [mp4, webm] }, description: "Kartın üstüne gelince oynar. 10-20 sn, 1920 px, 8 MB'den küçük olsun." }
+      - { name: cover, label: Kapak görseli, type: image, required: true }
+      - { name: gallery, label: Galeri, type: image, list: true }
+      - { name: seoDescription, label: Google açıklaması (boşsa metinden alınır), type: text }
+      - { name: body, label: Genel bakış metni, type: text }
+
+  - name: tasarim
+    label: Tasarım projeleri
+    type: collection
+    path: src/content/tasarim
+    filename: "{primary}.md"
+    view:
+      fields: [title, year, order]
+      sort: [order, year, title]
+    fields:
+      - { name: title, label: Proje adı, type: string, required: true }
+      - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
+      - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
+      - { name: year, label: Yıl, type: string }
+      - { name: cover, label: Kapak görseli, type: image, required: true }
+      - { name: gallery, label: Galeri, type: image, list: true }
+      - { name: videos, label: Videolar, type: file, list: true, options: { input: public/media/video, output: /media/video, extensions: [mp4, webm] } }
+      - { name: seoDescription, label: Google açıklaması (boşsa metinden alınır), type: text }
+      - { name: body, label: Proje metni, type: text }
+
+  - name: ekip
+    label: Ekip
+    type: collection
+    path: src/content/ekip
+    filename: "{primary}.md"
+    view: { fields: [name, role, order], primary: name, sort: [order] }
+    fields:
+      - { name: name, label: Ad soyad, type: string, required: true }
+      - { name: role, label: Görev, type: string }
+      - { name: order, label: Sıra, type: number, default: 99 }
+      - { name: photo, label: Fotoğraf (kare), type: image, required: true }
+
+  - name: musteriler
+    label: Müşteri logoları
+    type: collection
+    path: src/content/musteriler
+    filename: "{primary}.md"
+    view: { fields: [name, order], primary: name, sort: [order] }
+    fields:
+      - { name: name, label: Kurum adı, type: string, required: true }
+      - { name: order, label: Sıra, type: number, default: 99 }
+      - { name: logo, label: Logo (beyaz, şeffaf zemin PNG/SVG), type: image, required: true }
+
+  - name: referanslar
+    label: Müşteri yorumları
+    type: collection
+    path: src/content/referanslar
+    filename: "{primary}.md"
+    view: { fields: [client, order], primary: client, sort: [order] }
+    fields:
+      - { name: client, label: Müşteri, type: string, required: true }
+      - { name: quote, label: Yorum, type: text, required: true }
+      - { name: order, label: Sıra, type: number, default: 99 }
+
+  - name: ilanlar
+    label: Kariyer ilanları
+    type: collection
+    path: src/content/ilanlar
+    filename: "{primary}.md"
+    view: { fields: [title, open, order], sort: [order] }
+    fields:
+      - { name: title, label: İlan başlığı, type: string, required: true }
+      - { name: open, label: Yayında, type: boolean, default: true }
+      - { name: order, label: Sıra, type: number, default: 99 }
+      - { name: location, label: Lokasyon, type: string }
+      - { name: type, label: Çalışma türü, type: string }
+      - { name: mode, label: Çalışma şekli, type: string }
+      - { name: summary, label: Kısa açıklama, type: text }
+      - { name: question, label: Başvuru formundaki soru, type: text }
+      - { name: body, label: İlan detayı, type: rich-text }
+
+  - name: ayarlar
+    label: Genel ayarlar
+    type: file
+    path: src/content/ayarlar/genel.yaml
+    format: yaml
+    fields:
+      - { name: siteTitle, label: Site adı, type: string }
+      - { name: siteDescription, label: Google açıklaması (ana sayfa), type: text }
+      - { name: slogan, label: Slogan, type: string }
+      - { name: heroLine1, label: Ana sayfa başlık 1. satır, type: string }
+      - { name: heroLine2, label: Ana sayfa başlık 2. satır, type: string }
+      - { name: heroVideo, label: Ana sayfa arka plan videosu, type: file, options: { input: public/media/video, output: /media/video, extensions: [mp4, webm] } }
+      - { name: heroPoster, label: Video yüklenene kadar görünen görsel, type: image }
+      - { name: aboutTitle, label: Hakkımızda başlığı, type: string }
+      - { name: aboutLead, label: Hakkımızda alt başlık, type: string }
+      - { name: aboutImage, label: Hakkımızda büyük görsel, type: image }
+      - { name: manifesto, label: Hakkımızda metni, type: text }
+      - name: services
+        label: Hizmetler
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Hizmet adı, type: string }
+          - { name: image, label: Görsel, type: image }
+      - { name: emails, label: E-posta adresleri, type: string, list: true }
+      - { name: formEmail, label: Kariyer başvurularının gideceği e-posta, type: string }
+      - { name: address, label: Adres, type: string }
+      - { name: mapQuery, label: Harita araması, type: string }
+      - name: social
+        label: Sosyal medya
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Ad, type: string }
+          - { name: url, label: Link, type: string }
+      - { name: shareImage, label: Paylaşım görseli (WhatsApp, LinkedIn önizlemesi), type: image }

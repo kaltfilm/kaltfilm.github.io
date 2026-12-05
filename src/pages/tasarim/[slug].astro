@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjeDetay from '../../components/ProjeDetay.astro';
+import { tasarimlar, ozet } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const liste = await tasarimlar();
+  return liste.map((t, i) => ({ params: { slug: t.id }, props: { t, next: liste[(i + 1) % liste.length] } }));
+}
+const { t, next } = Astro.props;
+const { Content } = await render(t);
+const d = t.data;
+const aciklama = d.seoDescription || ozet(t.body || `${d.title}, Kaltfilm tasarım projesi`);
+---
+<Base title={d.title} description={aciklama} image={d.cover} type="article">
+  <ProjeDetay title={d.title} cover={d.cover} gallery={d.gallery} videos={d.videos}
+    meta={[{ label: 'yıl', value: d.year }]}
+    next={next.id !== t.id ? { href: `/tasarim/${next.id}`, title: next.data.title } : undefined}
+    listHref="/tasarim" listLabel="tasarım">
+    <Content />
+  </ProjeDetay>
+</Base>

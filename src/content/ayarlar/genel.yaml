@@ -1,0 +1,37 @@
+siteTitle: "Kaltfilm"
+siteDescription: "Kaltfilm, İstanbul Kadıköy merkezli film ve video prodüksiyon, tasarım ve sosyal medya stüdyosu. Kampanya filmi, belgesel, etkinlik filmi ve görsel kimlik tasarımı."
+slogan: "anlamlı yaratıcılık"
+heroLine1: "görünenin ötesinde."
+heroLine2: "anlatacak bir hikaye var."
+heroVideo: "/media/video/hero-video.mp4"
+heroPoster: "../../assets/media/sivil-dusun-pasaj-2-0-kapak.jpg"
+aboutTitle: "görünenin ötesinde"
+aboutLead: "her karede bir anlam, her saniyede bir hikaye biriktiriyoruz."
+aboutImage: "../../assets/media/genel/hakkimizda-kapak.jpg"
+manifesto: |
+  hatırla! kamp ateşinin etrafında anlatılan hikayeleri, gözlerinde parıltı, kalbinde çarpıntı, tüylerde diken hissi uyandıran hikayeleri… bir filmi iyi yapan şey yaratıcılığın anlamla buluşmasıdır. çünkü yaratıcılık tek başına hiçbir duyguyu canlandıramaz.
+
+  yola çık! ‘anlamlı yaratıcılık’ kâşif ruhluları, hayata farklı bakanları, derin düşünenleri, yolda her taşa bir kereden fazla basmayarak yürüyenleri bir yolculuğa çıkarır.
+
+  duygular düşünceleri, düşünceler insanları, insanlar ise hikayeleri var eder. insan nasıl yaşamı boyunca anlam arıyorsa, yaratıcılık da aynı açlıkla anlamını arar. anlamı olmayan yaratıcılık, hiçbir duygunun iletkeni olamaz. biz anlam arayanlar, bu hikayelerin peşinde, iz bırakarak üretenler olarak yola koyulduk.
+services:
+  - title: "film & video prodüksiyon"
+    image: "../../assets/media/genel/hizmet-film.jpg"
+  - title: "tasarım & kreatif çözümler"
+    image: "../../assets/media/genel/hizmet-tasarim.jpg"
+  - title: "sosyal medya yönetimi"
+    image: "../../assets/media/genel/hizmet-sosyal-medya.jpg"
+emails:
+  - "aslihanorun@kaltfilm.com"
+  - "okanerunsal@kaltfilm.com"
+formEmail: "filmkalt@gmail.com"
+address: "Moda, Kadıköy, İstanbul"
+mapQuery: "Kaltfilm"
+social:
+  - label: "linkedin"
+    url: "https://www.linkedin.com/company/kaltfilm/"
+  - label: "instagram"
+    url: "https://www.instagram.com/kaltfilm/"
+  - label: "youtube"
+    url: "https://www.youtube.com/channel/UC5cGUuU2vMwGNPABOCEJBcA"
+shareImage: "../../assets/media/genel/og.png"

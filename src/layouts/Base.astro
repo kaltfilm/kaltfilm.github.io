@@ -1,0 +1,152 @@
+---
+import '@fontsource-variable/josefin-sans';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Seo from '../components/Seo.astro';
+import logo from '../assets/media/genel/logo.png';
+import { ayarlar } from '../lib/site';
+
+interface Props { title?: string; description?: string; image?: ImageMetadata; type?: string; jsonLd?: object[]; koyuUst?: boolean; noindex?: boolean }
+const { koyuUst = false, ...seo } = Astro.props;
+const s = await ayarlar();
+const menu = [
+  { href: '/produksiyon', label: 'prodüksiyon' },
+  { href: '/tasarim', label: 'tasarım' },
+  { href: '/hakkimizda', label: 'hakkımızda' },
+  { href: '/iletisim', label: 'iletişim' },
+  { href: '/kariyer', label: 'kariyer' },
+];
+const yol = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#f2f1ea" />
+    <Seo {...seo} />
+  </head>
+  <body class={koyuUst ? 'koyu-ust' : ''}>
+    <a class="gizli" href="#icerik">içeriğe geç</a>
+    <header class="ust">
+      <div class="ust-ic">
+        <a href="/" class="logo" aria-label="Kaltfilm ana sayfa">
+          <Image src={logo} alt="Kaltfilm" width={180} height={180} loading="eager" />
+        </a>
+        <nav aria-label="ana menü">
+          <ul>
+            {menu.map((m) => (
+              <li><a href={m.href} aria-current={yol.startsWith(m.href) ? 'page' : undefined}>{m.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <span class="saat" aria-hidden="true" data-saat>--:--</span>
+        <button class="menu-dugme" aria-expanded="false" aria-controls="mobil-menu">menü</button>
+      </div>
+      <div id="mobil-menu" class="mobil-menu" hidden>
+        {menu.map((m) => <a href={m.href}>{m.label}</a>)}
+      </div>
+    </header>
+
+    <main id="icerik">
+      <slot />
+    </main>
+
+    <footer class="alt">
+      <div class="kap">
+        <a href="/iletisim" class="dev-yazi alt-baslik">birlikte üretelim</a>
+        <ul class="sosyal">
+          {s.social.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}
+        </ul>
+        <div class="alt-son kucuk">
+          <span>{s.slogan}</span>
+          <span>© {new Date().getFullYear()} kaltfilm · tüm hakları saklıdır</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // İstanbul saati
+      const saat = document.querySelector<HTMLElement>('[data-saat]');
+      const yaz = () => {
+        if (saat) saat.textContent = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date());
+      };
+      yaz();
+      setInterval(yaz, 15000);
+
+      // mobil menü
+      const dugme = document.querySelector<HTMLButtonElement>('.menu-dugme');
+      const mm = document.getElementById('mobil-menu');
+      dugme?.addEventListener('click', () => {
+        const acik = dugme.getAttribute('aria-expanded') === 'true';
+        dugme.setAttribute('aria-expanded', String(!acik));
+        if (mm) mm.hidden = acik;
+        dugme.textContent = acik ? 'menü' : 'kapat';
+      });
+
+      // üst bar: kaydırınca zemin rengi
+      const ust = document.querySelector('.ust');
+      const kaydir = () => ust?.classList.toggle('kaydi', window.scrollY > 40);
+      kaydir();
+      addEventListener('scroll', kaydir, { passive: true });
+
+      // kaydırınca beliren öğeler
+      let bekleyen = [...document.querySelectorAll('.belir')];
+      const goster = () => {
+        const sinir = innerHeight * 0.95;
+        bekleyen = bekleyen.filter((el) => {
+          if (el.getBoundingClientRect().top < sinir) { el.classList.add('gorundu'); return false; }
+          return true;
+        });
+      };
+      goster();
+      addEventListener('scroll', goster, { passive: true });
+      addEventListener('resize', goster);
+
+      // kartın üstüne gelince önizleme videosu
+      document.querySelectorAll<HTMLElement>('.kart').forEach((k) => {
+        const v = k.querySelector<HTMLVideoElement>('video[data-src]');
+        if (!v || matchMedia('(hover: none)').matches) return;
+        k.addEventListener('mouseenter', () => {
+          if (!v.src) { v.src = v.dataset.src!; v.addEventListener('canplay', () => v.classList.add('hazir'), { once: true }); }
+          v.play().catch(() => {});
+        });
+        k.addEventListener('mouseleave', () => v.pause());
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .ust { position: sticky; top: 0; z-index: 50; transition: background .3s ease, color .3s ease; }
+  .ust.kaydi { background: var(--renk-zemin); }
+  :global(body.koyu-ust) .ust { position: fixed; inset: 0 0 auto 0; color: #fff; }
+  :global(body.koyu-ust) .ust:not(.kaydi) .logo img { filter: none; }
+  :global(body.koyu-ust) .ust.kaydi { color: var(--renk-yazi); }
+  .ust-ic { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px var(--kenar); }
+  .logo img { width: clamp(64px, 6.5vw, 92px); margin-block: -14px; height: auto; filter: invert(1); transition: filter .3s ease; }
+  nav ul { display: flex; gap: clamp(16px, 2.4vw, 36px); list-style: none; margin: 0; padding: 0; font-size: 16px; font-weight: 600; }
+  nav a { position: relative; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--renk-vurgu); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  nav a:hover::after, nav a[aria-current='page']::after { transform: scaleX(1); }
+  .saat { justify-self: end; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .menu-dugme { display: none; justify-self: end; background: none; border: 0; color: inherit; font-weight: 600; cursor: pointer; padding: 8px 0; text-transform: lowercase; }
+  .mobil-menu { display: flex; flex-direction: column; gap: 8px; padding: 8px var(--kenar) 28px; background: var(--renk-zemin); color: var(--renk-yazi); font-size: 40px; font-weight: 700; }
+  .mobil-menu[hidden] { display: none; }
+  @media (max-width: 760px) {
+    nav, .saat { display: none; }
+    .ust-ic { grid-template-columns: 1fr auto; }
+    .menu-dugme { display: block; }
+  }
+
+  .alt { padding: var(--bolum) 0 32px; }
+  .alt-baslik { display: block; transition: color .3s ease; }
+  .alt-baslik:hover { color: var(--renk-vurgu); }
+  .sosyal { display: flex; justify-content: space-between; list-style: none; padding: 0; margin: 24px 0 var(--bolum); font-weight: 600; }
+  .sosyal a { color: var(--renk-vurgu); }
+  .sosyal a:hover { text-decoration: underline; }
+  .alt-son { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--renk-soluk); border-top: 1px solid var(--renk-cizgi); padding-top: 20px; }
+</style>

@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { ayarlar, ilanlar } from '../lib/site';
+const s = await ayarlar();
+const liste = await ilanlar();
+const icerikler = await Promise.all(liste.map(async (i) => ({ i, Content: (await render(i)).Content })));
+---
+<Base title="kariyer" description="Kaltfilm açık pozisyonlar ve staj ilanları. İstanbul Kadıköy Moda'daki ekibimize katılın.">
+  <section class="kap ust">
+    <h1 class="baslik">kariyer</h1>
+    {liste.length === 0 && <p>şu an açık ilanımız yok. yine de tanışmak istersen <a class="vurgu" href={`mailto:${s.emails[0]}`}>{s.emails[0]}</a></p>}
+  </section>
+  {icerikler.map(({ i, Content }) => (
+    <section class="kap ilan">
+      <div class="ilan-bilgi">
+        <p class="kucuk etiketler"><span>{i.data.location}</span><span>{i.data.type}</span><span>{i.data.mode}</span></p>
+        <h2>{i.data.title}</h2>
+        <p class="ozet">{i.data.summary}</p>
+        <div class="metin"><Content /></div>
+      </div>
+      <form class="basvuru" data-form data-pozisyon={i.data.title} data-eposta={s.formEmail}>
+        <h3>başvur</h3>
+        <p class="kucuk soluk">bilgilerinizi ekibimize iletin. * zorunlu alanlar.</p>
+        <label>ad soyad *<input name="Ad Soyad" required autocomplete="name" /></label>
+        <label>e-posta *<input name="E-posta" type="email" required autocomplete="email" /></label>
+        <label>telefon<input name="Telefon" type="tel" autocomplete="tel" /></label>
+        <label>linkedin profili<input name="LinkedIn" type="url" placeholder="https://" /></label>
+        <label>cv linki *<input name="CV Linki" type="url" required placeholder="https://" /></label>
+        <label>{i.data.question} *<textarea name="Cevap" rows="5" required></textarea></label>
+        <input type="text" name="_honey" class="gizli" tabindex="-1" autocomplete="off" />
+        <button type="submit">başvuruyu gönder</button>
+        <p class="durum kucuk" role="status"></p>
+      </form>
+    </section>
+  ))}
+</Base>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const durum = f.querySelector('.durum')!;
+      const btn = f.querySelector('button')!;
+      const veri: Record<string, string> = Object.fromEntries(new FormData(f) as any);
+      if (veri._honey) return;
+      veri._subject = `Kariyer başvurusu: ${f.dataset.pozisyon}`;
+      veri['Pozisyon'] = f.dataset.pozisyon!;
+      veri._template = 'table';
+      btn.disabled = true;
+      durum.textContent = 'gönderiliyor…';
+      try {
+        const r = await fetch(`https://formsubmit.co/ajax/${f.dataset.eposta}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(veri),
+        });
+        if (!r.ok) throw new Error();
+        f.reset();
+        durum.textContent = 'teşekkürler, başvurunuz bize ulaştı.';
+      } catch {
+        durum.textContent = 'bir sorun oldu. lütfen cv’nizi e-posta ile gönderin.';
+      } finally { btn.disabled = false; }
+    });
+  });
+</script>
+<style>
+  .ust { padding-block: clamp(40px, 8vw, 100px) 20px; }
+  .ilan { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 96px); padding-block: clamp(48px, 6vw, 80px); border-top: 1px solid var(--renk-cizgi); }
+  .etiketler { display: flex; gap: 8px; flex-wrap: wrap; }
+  .etiketler span { border: 1px solid var(--renk-cizgi); border-radius: 999px; padding: 4px 12px; }
+  .ilan h2 { font-size: clamp(28px, 3.4vw, 48px); margin: 20px 0; color: var(--renk-vurgu); }
+  .ozet { font-size: 20px; font-weight: 600; }
+  .metin { text-transform: none; }
+  .metin :global(h3) { font-size: 16px; margin: 28px 0 8px; text-transform: lowercase; }
+  .basvuru { display: grid; gap: 14px; align-content: start; background: #fff; padding: clamp(20px, 3vw, 36px); border-radius: var(--kose); }
+  .basvuru h3 { font-size: 28px; }
+  .soluk { color: var(--renk-soluk); margin: 0; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input, textarea { border: 1px solid var(--renk-cizgi); border-radius: var(--kose); padding: 12px; background: var(--renk-zemin); font-size: 16px; }
+  input:focus, textarea:focus { outline: 2px solid var(--renk-vurgu); outline-offset: 1px; }
+  button { margin-top: 8px; border: 0; border-radius: 999px; padding: 14px 24px; background: var(--renk-yazi); color: #fff; font-weight: 700; cursor: pointer; text-transform: lowercase; }
+  button:hover { background: var(--renk-vurgu); }
+  button:disabled { opacity: .5; }
+  @media (max-width: 860px) { .ilan { grid-template-columns: 1fr; } }
+</style>

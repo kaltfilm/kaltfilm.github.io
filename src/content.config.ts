@@ -1,0 +1,111 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const videolar = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/videolar' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      order: z.number().default(99),
+      year: z.coerce.string().default(''),
+      category: z.string().default(''),
+      duration: z.string().default(''),
+      client: z.string().default(''),
+      youtube: z.string().default(''),
+      previewVideo: z.string().default(''),
+      featured: z.boolean().default(false),
+      hidden: z.boolean().default(false),
+      seoDescription: z.string().default(''),
+      cover: image(),
+      gallery: z.array(image()).default([]),
+    }),
+});
+
+const tasarim = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/tasarim' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      order: z.number().default(99),
+      year: z.coerce.string().default(''),
+      hidden: z.boolean().default(false),
+      seoDescription: z.string().default(''),
+      videos: z.array(z.string()).default([]),
+      cover: image(),
+      gallery: z.array(image()).default([]),
+    }),
+});
+
+const ekip = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/ekip' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      role: z.string(),
+      order: z.number().default(99),
+      photo: image(),
+    }),
+});
+
+const musteriler = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/musteriler' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      order: z.number().default(99),
+      logo: image(),
+    }),
+});
+
+const referanslar = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/referanslar' }),
+  schema: ({ image }) =>
+    z.object({
+      client: z.string(),
+      quote: z.string(),
+      order: z.number().default(99),
+      image: image().optional(),
+    }),
+});
+
+const ilanlar = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/ilanlar' }),
+  schema: z.object({
+    title: z.string(),
+    location: z.string().default('İstanbul, Kadıköy'),
+    type: z.string().default(''),
+    mode: z.string().default('Onsite'),
+    summary: z.string().default(''),
+    question: z.string().default(''),
+    order: z.number().default(99),
+    open: z.boolean().default(true),
+  }),
+});
+
+const ayarlar = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/ayarlar' }),
+  schema: ({ image }) =>
+    z.object({
+      siteTitle: z.string(),
+      siteDescription: z.string(),
+      slogan: z.string(),
+      heroLine1: z.string(),
+      heroLine2: z.string(),
+      heroVideo: z.string(),
+      heroPoster: image(),
+      aboutTitle: z.string(),
+      aboutLead: z.string(),
+      aboutImage: image(),
+      manifesto: z.string(),
+      services: z.array(z.object({ title: z.string(), image: image() })),
+      emails: z.array(z.string()),
+      formEmail: z.string(),
+      address: z.string(),
+      mapQuery: z.string(),
+      social: z.array(z.object({ label: z.string(), url: z.string() })),
+      shareImage: image(),
+    }),
+});
+
+export const collections = { videolar, tasarim, ekip, musteriler, referanslar, ilanlar, ayarlar };

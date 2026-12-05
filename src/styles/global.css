@@ -1,0 +1,70 @@
+/* ==========================================================
+   KALTFILM TEMA AYARLARI
+   Renk, yazı tipi ve boşlukları buradan değiştirin.
+   ========================================================== */
+:root {
+  --renk-zemin: #f2f1ea;      /* krem arka plan */
+  --renk-yazi: #111111;       /* ana yazı */
+  --renk-soluk: #8a8880;      /* ikincil yazı */
+  --renk-vurgu: #ff3e15;      /* turuncu vurgu */
+  --renk-koyu: #111111;       /* koyu bölümler */
+  --renk-cizgi: rgba(17, 17, 17, 0.12);
+
+  --font: 'Josefin Sans Variable', 'Josefin Sans', system-ui, sans-serif;
+
+  --kenar: clamp(16px, 3vw, 40px);   /* sayfa kenar boşluğu */
+  --bolum: clamp(72px, 12vw, 160px); /* bölümler arası boşluk */
+  --genislik: 1440px;
+  --kose: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--renk-zemin);
+  color: var(--renk-yazi);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+  text-transform: lowercase;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+button, input, textarea { font: inherit; text-transform: none; }
+
+.kap { max-width: var(--genislik); margin-inline: auto; padding-inline: var(--kenar); }
+.bolum { padding-block: var(--bolum); }
+.vurgu { color: var(--renk-vurgu); }
+.kucuk { font-size: 14px; letter-spacing: 0.02em; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.dev-yazi {
+  font-size: clamp(56px, 13vw, 200px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.baslik { font-size: clamp(36px, 6vw, 88px); }
+.soluk-baslik { color: rgba(17, 17, 17, 0.08); white-space: nowrap; }
+
+/* kaydırınca yumuşak beliren öğeler */
+.js .belir { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.js .belir.gorundu { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .belir { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* proje kartları */
+.izgara { display: grid; gap: clamp(12px, 2vw, 24px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.kart { display: block; position: relative; }
+.kart-medya { position: relative; overflow: hidden; border-radius: var(--kose); background: #ddd; aspect-ratio: 16 / 10; }
+.kart-medya img, .kart-medya video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease, opacity .4s ease; }
+.kart-medya video { opacity: 0; }
+.kart:hover .kart-medya video.hazir { opacity: 1; }
+.kart:hover .kart-medya img { transform: scale(1.03); }
+.kart-alt { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-size: 18px; }
+.kart-alt span:last-child { color: var(--renk-soluk); white-space: nowrap; }

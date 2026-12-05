@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjeKart from '../components/ProjeKart.astro';
+import desen from '../assets/media/genel/desen-turuncu.jpg';
+import { ayarlar, videolar, musteriler, referanslar } from '../lib/site';
+
+const s = await ayarlar();
+const hepsi = await videolar();
+const one = hepsi.filter((v) => v.data.featured);
+const logolar = await musteriler();
+const refs = await referanslar();
+---
+<Base koyuUst>
+  <section class="hero">
+    <video class="hero-video" src={s.heroVideo} poster={s.heroPoster.src} autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="hero-yazi">
+      <h1 class="baslik">{s.heroLine1}<br />{s.heroLine2}</h1>
+    </div>
+  </section>
+
+  <section class="bolum one-cikan">
+    <h2 class="dev-yazi soluk-baslik" aria-hidden="true">{s.slogan}</h2>
+    <h2 class="gizli">öne çıkan işler</h2>
+    <div class="kap one-liste">
+      {one.map((v, i) => (
+        <ProjeKart href={`/produksiyon/${v.id}`} title={v.data.title} meta={v.data.category} cover={v.data.cover} preview={v.data.previewVideo} oran="16 / 9" />
+      ))}
+      <a href="/produksiyon" class="tum-isler vurgu">tüm prodüksiyon işleri →</a>
+    </div>
+  </section>
+
+  {refs.length > 0 && (
+    <section class="referans" style={`background-image:url(${desen.src})`}>
+      <div class="kap">
+        <h2 class="kucuk referans-etiket">portfolyo</h2>
+        <div class="referans-liste" data-referans>
+          {refs.map((r, i) => (
+            <figure class={i === 0 ? 'aktif' : ''}>
+              <blockquote>{r.data.quote}</blockquote>
+              <figcaption>{r.data.client}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {refs.length > 1 && (
+          <div class="referans-nokta">
+            {refs.map((r, i) => <button aria-label={`${r.data.client} yorumu`} class={i === 0 ? 'aktif' : ''} data-i={i}></button>)}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="bolum kap hizmetler">
+    <h2 class="gizli">hizmetlerimiz</h2>
+    <ul>
+      {s.services.map((h) => (
+        <li class="belir">
+          <span>{h.title}</span>
+          <Image src={h.image} alt="" width={480} class="hizmet-gorsel" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="logolar" aria-label="birlikte yol aldıklarımız">
+    <h2 class="kucuk">birlikte yol aldıklarımız</h2>
+    <div class="logo-serit">
+      <div class="logo-ic">
+        {[...logolar, ...logolar].map((l, i) => (
+          <Image src={l.data.logo} alt={i < logolar.length ? l.data.name : ''} height={56} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const kutu = document.querySelector('[data-referans]');
+  const noktalar = document.querySelectorAll<HTMLButtonElement>('.referans-nokta button');
+  if (kutu && noktalar.length) {
+    const ogeler = kutu.querySelectorAll('figure');
+    let i = 0;
+    const git = (n: number) => {
+      ogeler[i].classList.remove('aktif'); noktalar[i].classList.remove('aktif');
+      i = n % ogeler.length;
+      ogeler[i].classList.add('aktif'); noktalar[i].classList.add('aktif');
+    };
+    noktalar.forEach((b) => b.addEventListener('click', () => git(Number(b.dataset.i))));
+    setInterval(() => git(i + 1), 7000);
+  }
+</script>
+
+<style>
+  .hero { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: #111; color: #fff; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 50%, rgba(0,0,0,.25)); }
+  .hero-yazi { position: absolute; z-index: 1; left: 0; right: 0; bottom: 14vh; text-align: center; padding-inline: var(--kenar); }
+
+  .one-cikan { overflow: hidden; }
+  .one-cikan .soluk-baslik { font-size: clamp(48px, 11vw, 180px); text-align: center; margin-bottom: calc(-0.5 * clamp(56px, 13vw, 200px)); position: relative; z-index: 0; }
+  .one-liste { position: relative; z-index: 1; display: grid; gap: clamp(48px, 8vw, 120px); max-width: 1000px; }
+  .tum-isler { justify-self: center; font-weight: 600; font-size: 20px; }
+  .tum-isler:hover { text-decoration: underline; }
+
+  .referans { background-size: 420px; background-color: var(--renk-vurgu); color: #fff; padding-block: var(--bolum); text-align: center; }
+  .referans-etiket { margin-bottom: 40px; font-weight: 600; }
+  .referans-liste { display: grid; max-width: 900px; margin-inline: auto; }
+  .referans-liste figure { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  .referans-liste figure.aktif { opacity: 1; pointer-events: auto; }
+  blockquote { margin: 0 0 28px; font-size: clamp(22px, 2.8vw, 36px); font-weight: 600; line-height: 1.3; }
+  figcaption { font-size: 14px; letter-spacing: .04em; }
+  .referans-nokta { display: flex; gap: 10px; justify-content: center; margin-top: 40px; }
+  .referans-nokta button { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; background: transparent; padding: 0; cursor: pointer; }
+  .referans-nokta button.aktif { background: #fff; }
+
+  .hizmetler ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--renk-cizgi); }
+  .hizmetler li { position: relative; display: flex; align-items: center; justify-content: space-between; padding: clamp(24px, 4vw, 48px) 0; border-bottom: 1px solid var(--renk-cizgi); font-size: clamp(28px, 5vw, 72px); font-weight: 700; line-height: 1; }
+  .hizmet-gorsel { width: clamp(120px, 22vw, 320px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--kose); opacity: 0; transform: scale(.94); transition: opacity .4s ease, transform .4s ease; }
+  .hizmetler li:hover { color: var(--renk-vurgu); }
+  .hizmetler li:hover .hizmet-gorsel { opacity: 1; transform: none; }
+  @media (hover: none) { .hizmet-gorsel { opacity: 1; transform: none; } }
+
+  .logolar { background: var(--renk-koyu); color: #fff; padding-block: 56px; text-align: center; overflow: hidden; }
+  .logolar h2 { margin-bottom: 36px; font-weight: 600; }
+  .logo-serit { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .logo-ic { display: flex; gap: 72px; width: max-content; align-items: center; animation: kay 40s linear infinite; }
+  .logo-ic img { height: 48px; width: auto; }
+  @keyframes kay { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .logo-ic { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+</style>

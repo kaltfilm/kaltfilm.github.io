@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjeKart from '../../components/ProjeKart.astro';
+import { tasarimlar } from '../../lib/site';
+const liste = await tasarimlar();
+---
+<Base title="tasarım" description="Kaltfilm tasarım işleri: marka kimliği, görsel iletişim tasarımı, faaliyet raporu, etkinlik ve yayın tasarımı.">
+  <section class="kap liste-ust">
+    <h1 class="baslik">yaratıcı çözümler, marka kimliği, görsel iletişim tasarımı</h1>
+  </section>
+  <section class="kap izgara">
+    {liste.map((t, i) => (
+      <ProjeKart href={`/tasarim/${t.id}`} title={t.data.title} meta={t.data.year} cover={t.data.cover} eager={i < 2} oran="1 / 1" />
+    ))}
+  </section>
+</Base>
+<style>
+  .liste-ust { padding-block: clamp(40px, 8vw, 100px) clamp(28px, 4vw, 48px); }
+  .liste-ust h1 { color: var(--renk-soluk); max-width: 18ch; }
+  .izgara { row-gap: clamp(32px, 4vw, 56px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+</style>

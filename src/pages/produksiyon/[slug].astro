@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjeDetay from '../../components/ProjeDetay.astro';
+import { videolar, ozet, ytId } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const liste = await videolar();
+  return liste.map((v, i) => ({ params: { slug: v.id }, props: { v, next: liste[(i + 1) % liste.length] } }));
+}
+const { v, next } = Astro.props;
+const { Content } = await render(v);
+const d = v.data;
+const aciklama = d.seoDescription || ozet(v.body || `${d.title}, Kaltfilm ${d.category}`);
+const id = ytId(d.youtube);
+const [dk, sn] = d.duration.split(':').map(Number);
+const jsonLd = id ? [{
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: aciklama,
+  thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, uploadDate: d.year ? `${d.year}-01-01` : undefined,
+  embedUrl: `https://www.youtube.com/embed/${id}`, contentUrl: d.youtube,
+  duration: dk >= 0 && sn >= 0 ? `PT${dk}M${sn}S` : undefined,
+  productionCompany: { '@type': 'Organization', name: 'Kaltfilm' },
+}] : [];
+---
+<Base title={d.title} description={aciklama} image={d.cover} type="video.other" jsonLd={jsonLd}>
+  <ProjeDetay title={d.title} cover={d.cover} gallery={d.gallery} youtube={d.youtube}
+    meta={[{ label: 'yıl', value: d.year }, { label: 'kategori', value: d.category }, { label: 'gösterim süresi', value: d.duration }, { label: 'marka', value: d.client }]}
+    next={next.id !== v.id ? { href: `/produksiyon/${next.id}`, title: next.data.title } : undefined}
+    listHref="/produksiyon" listLabel="prodüksiyon">
+    <Content />
+  </ProjeDetay>
+</Base>
