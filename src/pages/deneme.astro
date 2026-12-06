@@ -1,84 +1,44 @@
 ---
-// DENEME SAYFASI: buzlu cam açılışı. Google'a kapalı (noindex), menüde yok.
+// DENEME SAYFASI: buzlu camın arkasındaki büyük imleç (arka plan). Google'a kapalı (noindex), menüde yok.
 import Base from '../layouts/Base.astro';
-import { ayarlar } from '../lib/site';
+import ImlecArka from '../components/ImlecArka.astro';
+import { ayarlar, videolar } from '../lib/site';
 const s = await ayarlar();
+const isler = (await videolar()).filter((v) => v.data.featured).slice(0, 4);
+
 ---
-<Base title="deneme: buzlu cam" koyuUst noindex>
-  <section class="cam" data-cam>
-    <video src={s.heroVideo} poster={s.heroPoster.src} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <div class="buz" aria-hidden="true"></div>
-    <div class="cam-yazi">
-      <p class="kucuk">kaltfilm · istanbul</p>
-      <h1 class="dev-yazi">(görünenin<br />ötesinde)</h1>
-      <p class="ipucu kucuk">camı silmek için imleci gezdir</p>
+<Base title="deneme: buzlu cam arkasında imleç" description="kaltfilm arka plan denemesi" noindex>
+  <ImlecArka />
+
+  <section class="kap ekran">
+    <div class="ust-satir kucuk"><span>notlar, aralık</span><span>kaltfilm · istanbul</span></div>
+    <h1 class="dev-yazi">{s.slogan}</h1>
+    <div class="sag">
+      <p>{s.aboutLead}</p>
+      <a class="etiket kucuk" href="/iletisim">birlikte üretelim</a>
     </div>
+    <p class="alt-yazi dev-yazi">(görünenin ötesinde)</p>
   </section>
-  <section class="kap bolum"><p>deneme sayfası. beğenilirse ana sayfanın açılışına taşınacak.</p></section>
+
+  <section class="kap ekran liste">
+    <p class="kucuk">seçili işler</p>
+    <ul>
+      {isler.map((v) => <li><a href={`/produksiyon/${v.id}`}><span>{v.data.title}</span><span class="kucuk">{v.data.category}</span></a></li>)}
+    </ul>
+    <p class="kucuk not">deneme sayfası. beğenilirse sitenin arka planı olur.</p>
+  </section>
 </Base>
 
-<script>
-  const kutu = document.querySelector<HTMLElement>('[data-cam]');
-  if (kutu) {
-    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // hedef ve anlık konum (yumuşak takip)
-    let hx = innerWidth * 0.5, hy = innerHeight * 0.45, x = hx, y = hy;
-    let r = 0, hr = 0; // açıklığın yarıçapı
-    let sonHareket = 0;
-    const tasi = (cx: number, cy: number) => {
-      const b = kutu.getBoundingClientRect();
-      hx = cx - b.left; hy = cy - b.top; sonHareket = performance.now();
-    };
-    kutu.addEventListener('pointermove', (e) => tasi(e.clientX, e.clientY));
-    kutu.addEventListener('pointerdown', (e) => tasi(e.clientX, e.clientY));
-    kutu.addEventListener('pointerleave', () => { sonHareket = 0; });
-
-    let calisiyor = true;
-    new IntersectionObserver(([e]) => { calisiyor = e.isIntersecting; if (calisiyor) requestAnimationFrame(kare); }).observe(kutu);
-
-    const kare = (t: number) => {
-      if (!calisiyor) return;
-      const bos = t - sonHareket > 1400;
-      if (bos) {
-        // kimse dokunmuyorsa: açıklık yavaşça dolaşır ve küçülür, cam buğulanır
-        hx = kutu.clientWidth * (0.5 + 0.18 * Math.sin(t / 2600));
-        hy = kutu.clientHeight * (0.45 + 0.12 * Math.cos(t / 3100));
-        hr = Math.min(kutu.clientWidth, kutu.clientHeight) * 0.16;
-      } else {
-        hr = Math.min(kutu.clientWidth, kutu.clientHeight) * 0.26;
-      }
-      const k = azHareket ? 1 : 0.09;
-      x += (hx - x) * k; y += (hy - y) * k; r += (hr - r) * 0.06;
-      kutu.style.setProperty('--x', `${x.toFixed(1)}px`);
-      kutu.style.setProperty('--y', `${y.toFixed(1)}px`);
-      kutu.style.setProperty('--r', `${r.toFixed(1)}px`);
-      requestAnimationFrame(kare);
-    };
-    requestAnimationFrame(kare);
-  }
-</script>
 
 <style>
-  .cam { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #111; color: #fff; cursor: crosshair; touch-action: pan-y; }
-  .cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* buzlu cam: arkadaki videoyu bulanıklaştırır, imlecin olduğu yerde delik açılır */
-  .buz {
-    position: absolute; inset: 0;
-    background: rgba(242, 241, 234, .16);
-    -webkit-backdrop-filter: blur(22px) saturate(1.1) brightness(1.04);
-    backdrop-filter: blur(22px) saturate(1.1) brightness(1.04);
-    --delik: radial-gradient(circle var(--r, 0px) at var(--x, 50%) var(--y, 45%), transparent 0 55%, #000 100%);
-    -webkit-mask-image: var(--delik);
-    mask-image: var(--delik);
-  }
-  /* camın üstünde hafif doku */
-  .buz::after {
-    content: ''; position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .cam-yazi { position: absolute; inset: auto var(--kenar) clamp(32px, 8vh, 80px); display: grid; gap: 16px; pointer-events: none; }
-  .cam-yazi h1 { font-weight: 400; letter-spacing: -0.04em; mix-blend-mode: difference; }
-  .cam-yazi .kucuk { font-weight: 600; }
-  .ipucu { opacity: .7; }
-  @media (hover: none) { .ipucu { display: none; } }
+  .ekran { min-height: calc(100svh - 80px); display: grid; align-content: center; gap: 28px; position: relative; padding-block: 48px; }
+  .ust-satir { display: flex; justify-content: space-between; font-weight: 600; }
+  .ekran h1 { font-weight: 400; letter-spacing: -0.04em; max-width: 9ch; line-height: .95; }
+  .sag { justify-self: end; max-width: 34ch; display: grid; gap: 14px; }
+  .etiket { justify-self: start; background: var(--renk-vurgu); color: #fff; padding: 4px 8px; }
+  .alt-yazi { justify-self: end; font-weight: 400; letter-spacing: -0.04em; }
+  .liste ul { list-style: none; padding: 0; margin: 0; }
+  .liste li a { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0; border-top: 1px solid currentColor; font-size: clamp(24px, 4vw, 52px); letter-spacing: -0.03em; transition: padding .4s var(--egri), color .3s; }
+  .liste li a:hover { padding-left: 14px; color: var(--renk-vurgu); }
+  .not { opacity: .6; }
 </style>

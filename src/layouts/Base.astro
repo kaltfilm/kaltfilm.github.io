@@ -11,8 +11,8 @@ interface Props { title?: string; description?: string; image?: ImageMetadata; t
 const { koyuUst = false, ...seo } = Astro.props;
 const s = await ayarlar();
 const menu = [
-  { href: '/produksiyon', label: 'prodüksiyon' },
   { href: '/tasarim', label: 'tasarım' },
+  { href: '/produksiyon', label: 'prodüksiyon' },
   { href: '/hakkimizda', label: 'hakkımızda' },
   { href: '/iletisim', label: 'iletişim' },
   { href: '/kariyer', label: 'kariyer' },

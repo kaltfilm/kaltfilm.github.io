@@ -1,18 +1,63 @@
 ---
+import ImlecArka from '../components/ImlecArka.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import desen from '../assets/media/genel/desen-turuncu.jpg';
-import { ayarlar, videolar, musteriler, referanslar } from '../lib/site';
+import { statSync } from 'node:fs';
+import { ayarlar, videolar, tasarimlar, musteriler, referanslar } from '../lib/site';
 
 const s = await ayarlar();
 const hepsi = await videolar();
-const one = hepsi.filter((v) => v.data.featured);
-const seritte = hepsi.filter((v) => v.data.previewVideo).slice(0, 5);
+const tumTasarim = await tasarimlar();
 const logolar = await musteriler();
 const refs = await referanslar();
-const genis = one.at(-1) ?? hepsi[0];
+
+// Üstüne gelince oynayacak video: 8 MB'den büyükse kullanma (sayfa hızlı kalsın)
+const hafif = (yol?: string) => {
+  if (!yol) return '';
+  try { return statSync(`public${yol}`).size < 8_000_000 ? yol : ''; } catch { return ''; }
+};
+
+// Ortak iş kartı biçimi: tasarım ve film aynı ızgarada
+type Is = { tur: 'tasarim' | 'film'; baslik: string; etiket: string; href: string; kapak: any; video: string };
+const tasarimIs = (t: (typeof tumTasarim)[number]): Is => ({
+  tur: 'tasarim', baslik: t.data.title, etiket: ['tasarım', t.data.year].filter(Boolean).join(' · '),
+  href: `/tasarim/${t.id}`, kapak: t.data.cover, video: hafif(t.data.videos[0]),
+});
+const filmIs = (v: (typeof hepsi)[number]): Is => ({
+  tur: 'film', baslik: v.data.title, etiket: v.data.category || 'film',
+  href: `/produksiyon/${v.id}`, kapak: v.data.cover, video: hafif(v.data.previewVideo),
+});
+
+// Seçili işler: işaretli tasarımlar (yoksa ilk 6) ve işaretli filmler, iki tasarım bir film sırasıyla
+const secTasarim = (tumTasarim.some((t) => t.data.featured) ? tumTasarim.filter((t) => t.data.featured) : tumTasarim.slice(0, 6)).map(tasarimIs);
+const secFilm = hepsi.filter((v) => v.data.featured).map(filmIs);
+const isler: Is[] = [];
+while (secTasarim.length || secFilm.length) {
+  if (secTasarim.length) isler.push(secTasarim.shift()!);
+  if (secFilm.length) isler.push(secFilm.shift()!);
+  if (secTasarim.length) isler.push(secTasarim.shift()!);
+}
+// Izgara düzeni: geniş+dar, dar+geniş, üçlü
+const satirlar = [['g7', 'g5'], ['g4', 'g4', 'g4 tek'], ['g5', 'g7'], ['g4', 'g4', 'g4 tek']];
+const desen: string[] = [];
+for (let r = 0, kalan = isler.length; kalan > 0; r++) {
+  const satir = satirlar[r % satirlar.length];
+  // son satır eksik kalırsa boşluk bırakma: kalanlar satırı eşit doldurur
+  desen.push(...(kalan >= satir.length ? satir : kalan === 1 ? ['g12'] : ['g6', 'g6']));
+  kalan -= satir.length;
+}
+
+// Açılıştaki küçük resim şeridi: videosu olan işler, karışık
+const seritte = isler.filter((i) => i.video).slice(0, 6);
+
+// Tasarım masası: tüm tasarım projelerinin galeri görselleri
+const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ g, href: `/tasarim/${t.id}`, baslik: t.data.title })));
+
+const genisT = tumTasarim.find((t) => t.data.gallery.length > 1) ?? tumTasarim[0];
 ---
 <Base koyuUst>
+  <ImlecArka />
   <!-- 1. açılış: tam ekran video, kaydırınca kadraj küçülür -->
   <section class="hero" data-hero>
     <div class="hero-cerceve">
@@ -25,12 +70,12 @@ const genis = one.at(-1) ?? hepsi[0];
       </div>
       {seritte.length > 1 && (
         <nav class="hero-serit" aria-label="projeler">
-          <span class="kucuk hero-proje" data-hero-proje>{seritte[0].data.title}</span>
+          <span class="kucuk hero-proje" data-hero-proje>{seritte[0].baslik}</span>
           <ul>
             {seritte.map((v, i) => (
               <li>
-                <a href={`/produksiyon/${v.id}`} data-hero-sec={v.data.previewVideo} data-baslik={v.data.title} class={i === 0 ? 'aktif' : ''}>
-                  <Image src={v.data.cover} alt={v.data.title} width={160} height={90} />
+                <a href={v.href} data-hero-sec={v.video} data-baslik={v.baslik} class={i === 0 ? 'aktif' : ''}>
+                  <Image src={v.kapak} alt={v.baslik} width={160} height={90} />
                 </a>
               </li>
             ))}
@@ -40,23 +85,38 @@ const genis = one.at(-1) ?? hepsi[0];
     </div>
   </section>
 
-  <!-- 2. öne çıkan işler: dev slogan sabit kalır, projeler üstünden kayar -->
-  <section class="one-cikan">
-    <div class="yapiskan" aria-hidden="true"><div class="dev-yazi soluk-baslik">{s.slogan}</div></div>
-    <h2 class="gizli">öne çıkan işler</h2>
-    <div class="one-liste">
-      {one.map((v) => (
-        <a class="one-kart" href={`/produksiyon/${v.id}`} data-onizleme>
-          <h3 class="satir"><span>{v.data.title}</span></h3>
-          <div class="kart-medya acil">
-            <Image src={v.data.cover} alt={v.data.title} widths={[600, 900, 1400]} sizes="(max-width: 900px) 92vw, 760px" />
-            {v.data.previewVideo && <video data-src={v.data.previewVideo} muted loop playsinline preload="none" aria-hidden="true"></video>}
+  <!-- 2. seçili işler: tasarım, kampanya ve film aynı ızgarada -->
+  <section class="isler kap">
+    <div class="isler-ust">
+      <h2 class="baslik"><span class="satir"><span>elimizden çıkanlar</span></span></h2>
+      <p class="kucuk belir">bir afişten bir filme, her işin bir hikayesi var</p>
+    </div>
+    <div class="izgara-is">
+      {isler.map((i, n) => (
+        <a class={`is ${desen[n]}`} href={i.href} data-onizleme>
+          <div class="is-medya acil">
+            <Image src={i.kapak} alt={i.baslik} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 58vw" loading={n < 2 ? 'eager' : 'lazy'} />
+            {i.video && <video data-src={i.video} muted loop playsinline preload="none" aria-hidden="true"></video>}
+            <span class={`is-tur kucuk ${i.tur}`}>{i.tur === 'tasarim' ? 'masadan' : 'setten'}</span>
           </div>
-          <span class="kucuk vurgu belir">{v.data.category}</span>
+          <div class="is-alt belir"><h3>{i.baslik}</h3><span class="kucuk">{i.etiket}</span></div>
         </a>
       ))}
     </div>
-    <a href="/produksiyon" class="tum-isler belir">tüm prodüksiyon işleri <span>→</span></a>
+    <div class="isler-linkler belir">
+      <a href="/tasarim" class="tum-isler">masaya yaklaş <span>→</span></a>
+      <a href="/produksiyon" class="tum-isler">perdeyi arala <span>→</span></a>
+    </div>
+  </section>
+
+  <!-- 2b. tasarım masası: yana kayan görsel şerit -->
+  <section class="masa" aria-label="tasarım masası">
+    <div class="kap masa-ust"><h2 class="kucuk">tasarım masası</h2><span class="kucuk soluk">kaydır →</span></div>
+    <div class="masa-serit">
+      {masa.map((m) => (
+        <a href={m.href} title={m.baslik}><Image src={m.g} alt={m.baslik} height={420} widths={[300, 560]} sizes="(max-width: 760px) 60vw, 30vw" /></a>
+      ))}
+    </div>
   </section>
 
   <!-- 3. müşteri yorumları: kaydırdıkça kelimeler yanar -->
@@ -64,10 +124,10 @@ const genis = one.at(-1) ?? hepsi[0];
     <section class="referans">
       <div class="referans-desen" data-hiz="-0.12" style={`background-image:url(${desen.src})`}></div>
       <div class="kap referans-ic">
-        <h2 class="kucuk referans-etiket belir">portfolyo</h2>
+        <h2 class="kucuk referans-etiket belir">masanın öbür tarafından</h2>
         {refs.map((r) => (
           <figure>
-            <blockquote data-kelimeler>{r.data.quote.split(/\s+/).map((k) => <span>{k} </span>)}</blockquote>
+            <blockquote class="belir">{r.data.quote}</blockquote>
             <figcaption class="kucuk belir">{r.data.client}</figcaption>
           </figure>
         ))}
@@ -77,7 +137,7 @@ const genis = one.at(-1) ?? hepsi[0];
 
   <!-- 4. hizmetler: üstüne gelince görsel fareyi takip eder -->
   <section class="bolum kap hizmetler">
-    <h2 class="kucuk hizmet-etiket belir">ne yapıyoruz</h2>
+    <h2 class="kucuk hizmet-etiket belir">üç dilde anlatıyoruz</h2>
     <ul>
       {s.services.map((h) => (
         <li data-takip>
@@ -92,11 +152,11 @@ const genis = one.at(-1) ?? hepsi[0];
   </section>
 
   <!-- 5. tam genişlik kare: yavaş kayar -->
-  <a class="genis-kare" href={`/produksiyon/${genis.id}`} aria-label={genis.data.title}>
+  <a class="genis-kare" href={`/tasarim/${genisT.id}`} aria-label={genisT.data.title}>
     <div class="genis-ic" data-hiz="0.18">
-      <Image src={genis.data.gallery[0] ?? genis.data.cover} alt="" widths={[800, 1400, 2200]} sizes="100vw" />
+      <Image src={genisT.data.gallery[1] ?? genisT.data.cover} alt="" widths={[800, 1400, 2200]} sizes="100vw" />
     </div>
-    <span class="genis-yazi kucuk">{genis.data.title} · {genis.data.category}</span>
+    <span class="genis-yazi kucuk">{genisT.data.title} · tasarım</span>
   </a>
 
   <!-- 6. birlikte yol aldıklarımız -->
@@ -131,27 +191,47 @@ const genis = one.at(-1) ?? hepsi[0];
   .hero-serit a:hover, .hero-serit a.aktif { opacity: 1; transform: translateY(-4px) scale(1.06); outline-color: #fff; }
   .hero-proje { font-weight: 600; }
 
-  /* 2. öne çıkan */
-  .one-cikan { position: relative; padding-block: 18vh 12vh; }
-  .yapiskan { position: sticky; top: 50vh; height: 0; z-index: 0; overflow: visible; }
-  .yapiskan .soluk-baslik { translate: 0 -50%; text-align: center; font-size: clamp(52px, 11.5vw, 190px); }
-  .one-liste { position: relative; z-index: 1; display: grid; gap: 22vh; width: min(760px, 100% - 2 * var(--kenar)); margin-inline: auto; }
-  .one-kart { display: grid; justify-items: center; gap: 16px; text-align: center; }
-  .one-kart h3 { font-size: clamp(22px, 2.4vw, 32px); }
-  .one-kart .kart-medya { width: 100%; aspect-ratio: 16 / 9; }
-  .one-kart:hover .kart-medya img, .one-kart:hover .kart-medya video { transform: scale(1.04); }
-  .one-kart:hover .kart-medya video.hazir { opacity: 1; }
-  .one-kart .kucuk { font-weight: 600; }
-  .tum-isler { display: table; margin: 16vh auto 0; position: relative; z-index: 1; font-weight: 700; font-size: 20px; border-bottom: 2px solid currentColor; padding-bottom: 4px; transition: color .3s ease; }
+  /* 2. seçili işler */
+  .isler { padding-block: clamp(64px, 10vw, 140px) clamp(48px, 8vw, 110px); }
+  .isler-ust { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: clamp(24px, 4vw, 48px); }
+  .isler-ust p { margin: 0; color: var(--renk-soluk); font-weight: 600; }
+  .izgara-is { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(28px, 3vw, 44px) clamp(12px, 1.6vw, 24px); }
+  .is { display: grid; gap: 12px; grid-template-rows: 1fr auto; }
+  .g7 { grid-column: span 7; } .g5 { grid-column: span 5; } .g4 { grid-column: span 4; } .g6 { grid-column: span 6; } .g12 { grid-column: span 12; }
+  .is-medya { position: relative; height: clamp(240px, 32vw, 540px); border-radius: var(--kose); overflow: hidden; background: #ddd; }
+  .g4 .is-medya { height: clamp(240px, 30vw, 500px); }
+  .is-medya img, .is-medya video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--egri), opacity .4s ease; }
+  .is-medya video { opacity: 0; }
+  .is:hover .is-medya img, .is:hover .is-medya video { transform: scale(1.04); }
+  .is:hover .is-medya video.hazir { opacity: 1; }
+  .is-tur { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 3px 8px; border-radius: 99px; font-weight: 700; background: var(--renk-zemin); color: var(--renk-yazi); }
+  .is-tur.tasarim { background: var(--renk-vurgu); color: #fff; }
+  .is-alt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .is-alt h3 { font-size: clamp(17px, 1.5vw, 22px); transition: color .3s ease, translate .4s var(--egri); }
+  .is-alt .kucuk { color: var(--renk-soluk); white-space: nowrap; }
+  .is:hover .is-alt h3 { color: var(--renk-vurgu); translate: 6px 0; }
+  .isler-linkler { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: clamp(48px, 7vw, 96px); }
+  .tum-isler { font-weight: 700; font-size: 20px; border-bottom: 2px solid currentColor; padding-bottom: 4px; transition: color .3s ease; }
   .tum-isler span { display: inline-block; transition: transform .3s var(--egri); }
   .tum-isler:hover { color: var(--renk-vurgu); }
   .tum-isler:hover span { transform: translateX(6px); }
 
+  /* 2b. tasarım masası */
+  .masa { padding-bottom: clamp(64px, 9vw, 130px); }
+  .masa-ust { display: flex; justify-content: space-between; margin-bottom: 16px; font-weight: 600; }
+  .soluk { color: var(--renk-soluk); }
+  .masa-serit { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--kenar); scrollbar-width: none; }
+  .masa-serit::-webkit-scrollbar { display: none; }
+  .masa-serit a { flex: none; scroll-snap-align: start; border-radius: var(--kose); overflow: hidden; }
+  .masa-serit img { height: clamp(220px, 28vw, 420px); width: auto; transition: transform .6s var(--egri); }
+  .masa-serit a:hover img { transform: scale(1.04); }
+
   /* 3. yorumlar */
   .referans { position: relative; overflow: hidden; background: var(--renk-vurgu); color: #fff; padding-block: var(--bolum); text-align: center; }
-  .referans-desen { position: absolute; inset: -15% 0; background-size: 420px; opacity: .9; }
+  .referans-desen { position: absolute; inset: -15% 0; background-size: cover; background-position: center; opacity: .9; }
   .referans-ic { position: relative; display: grid; gap: clamp(64px, 10vw, 120px); max-width: 980px; }
   .referans-etiket { font-weight: 600; margin-bottom: -40px; }
+  .referans blockquote { text-wrap: balance; }
   figure { margin: 0; }
   blockquote { margin: 0 0 24px; font-size: clamp(24px, 3.2vw, 44px); font-weight: 600; line-height: 1.25; }
   figcaption { letter-spacing: .04em; font-weight: 600; }
@@ -188,7 +268,16 @@ const genis = one.at(-1) ?? hepsi[0];
 
   @media (max-width: 760px) {
     .hero-yazi { bottom: 26vh; }
-    .one-liste { gap: 14vh; }
+    .izgara-is { grid-template-columns: 1fr 1fr; }
+    .g7, .g5, .g12 { grid-column: span 2; }
+    .g6 { grid-column: span 1; }
+    .g4.tek { grid-column: span 2; }
+    .g4.tek .is-medya { height: 70vw; }
+    .g4.tek .is-alt { flex-direction: row; }
+    .g4 { grid-column: span 1; }
+    .g4 .is-medya { height: 52vw; }
+    .g4 .is-alt { flex-direction: column; gap: 2px; }
+    .isler-ust { flex-direction: column; align-items: start; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-cerceve, .hero-video, .hero-yazi { transform: none; opacity: 1; }

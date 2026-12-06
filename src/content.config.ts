@@ -29,6 +29,7 @@ const tasarim = defineCollection({
       title: z.string(),
       order: z.number().default(99),
       year: z.coerce.string().default(''),
+      featured: z.boolean().default(false),
       hidden: z.boolean().default(false),
       seoDescription: z.string().default(''),
       videos: z.array(z.string()).default([]),

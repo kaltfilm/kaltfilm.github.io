@@ -1,0 +1,57 @@
+---
+// Arka plan: buzlu camın arkasında, fareyi takip eden büyük ve bulanık imleç.
+// Sayfanın en arkasında sabit durur; içerik (görseller, videolar, yazılar) önünden geçer.
+// Kütüphane yok: tek SVG, sadece transform ile hareket eder.
+---
+<div class="imlec-arka" aria-hidden="true">
+  <div class="imlec" data-imlec>
+    <svg viewBox="0 0 400 620"><path d="M40 40 L40 520 L150 415 L230 590 L310 555 L232 385 L380 385 Z" /></svg>
+  </div>
+  <div class="imlec-buz"></div>
+</div>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-imlec]');
+  if (el) {
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hx = innerWidth * 0.62, hy = innerHeight * 0.5, x = hx, y = hy + 160;
+    let don = 0, son = -9999, basili = false, b = 1;
+    const tasi = (e: PointerEvent) => { hx = e.clientX; hy = e.clientY; son = performance.now(); };
+    addEventListener('pointermove', tasi, { passive: true });
+    addEventListener('pointerdown', (e) => { tasi(e); basili = true; }, { passive: true });
+    addEventListener('pointerup', () => { basili = false; });
+    document.addEventListener('pointerleave', () => { son = -9999; });
+
+    let gorunur = !document.hidden;
+    document.addEventListener('visibilitychange', () => { gorunur = !document.hidden; if (gorunur) requestAnimationFrame(kare); });
+
+    function kare(t: number) {
+      if (!gorunur) return;
+      if (t - son > 2200) {
+        // kimse yokken ekranın ortasında yavaşça dolaşır
+        hx = innerWidth * (0.5 + 0.2 * Math.sin(t / 4200));
+        hy = innerHeight * (0.42 + 0.14 * Math.cos(t / 5300));
+      }
+      const k = azHareket ? 1 : 0.06;
+      const ex = x;
+      x += (hx - x) * k; y += (hy - y) * k;
+      b += ((basili ? 1.08 : 1) - b) * 0.12;
+      don += (Math.max(-12, Math.min(12, (x - ex) * 0.8)) - don) * 0.08;
+      el!.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-10%, -6.45%) rotate(${don.toFixed(2)}deg) scale(${b.toFixed(3)})`;
+      requestAnimationFrame(kare);
+    }
+    requestAnimationFrame(kare);
+  }
+</script>
+
+<style>
+  .imlec-arka { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .imlec { position: absolute; left: 0; top: 0; width: min(22vh, 30vw); aspect-ratio: 400 / 620; transform-origin: 10% 6.45%; will-change: transform; }
+  /* her yeri eşit bulanık */
+  .imlec svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #c8330f; stroke: #c8330f; stroke-width: 18; stroke-linejoin: round; filter: blur(14px); opacity: .62; }
+  .imlec-buz { position: absolute; inset: 0; }
+  .imlec-buz::after {
+    content: ''; position: absolute; inset: 0; opacity: .16; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+</style>

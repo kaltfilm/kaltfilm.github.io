@@ -15,15 +15,15 @@ manifesto: |
 
   duygular düşünceleri, düşünceler insanları, insanlar ise hikayeleri var eder. insan nasıl yaşamı boyunca anlam arıyorsa, yaratıcılık da aynı açlıkla anlamını arar. anlamı olmayan yaratıcılık, hiçbir duygunun iletkeni olamaz. biz anlam arayanlar, bu hikayelerin peşinde, iz bırakarak üretenler olarak yola koyulduk.
 services:
-  - title: "film & video prodüksiyon"
-    image: "../../assets/media/genel/hizmet-film.jpg"
-    link: "/produksiyon"
   - title: "tasarım & kreatif çözümler"
     image: "../../assets/media/genel/hizmet-tasarim.jpg"
     link: "/tasarim"
   - title: "sosyal medya yönetimi"
     image: "../../assets/media/genel/hizmet-sosyal-medya.jpg"
     link: "/iletisim"
+  - title: "film & video prodüksiyon"
+    image: "../../assets/media/genel/hizmet-film.jpg"
+    link: "/produksiyon"
 emails:
   - "aslihanorun@kaltfilm.com"
   - "okanerunsal@kaltfilm.com"

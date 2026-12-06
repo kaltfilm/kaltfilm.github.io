@@ -42,6 +42,7 @@ content:
     fields:
       - { name: title, label: Proje adı, type: string, required: true }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
+      - { name: featured, label: Ana sayfada göster, type: boolean, default: false, description: "Hiçbiri işaretli değilse sıradaki ilk 6 proje gösterilir." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
       - { name: cover, label: Kapak görseli, type: image, required: true }
