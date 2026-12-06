@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Galeri from './Galeri.astro';
 import { ytId } from '../lib/site';
+import Harfler from './Harfler.astro';
 interface Props {
   title: string; cover: ImageMetadata; gallery: ImageMetadata[]; youtube?: string; videos?: string[];
   meta: { label: string; value: string }[]; next?: { href: string; title: string }; listHref: string; listLabel: string;
@@ -13,7 +14,7 @@ const id = ytId(youtube);
 <article>
   <header class="kap proje-ust">
     <a href={listHref} class="kucuk geri belir">← {listLabel}</a>
-    <h1 class="baslik satir"><span>{title}</span></h1>
+    <h1 class="baslik satir"><span><Harfler yazi={title} /></span></h1>
   </header>
 
   {id ? (

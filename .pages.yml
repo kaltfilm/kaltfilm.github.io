@@ -51,6 +51,39 @@ content:
       - { name: seoDescription, label: Google açıklaması (boşsa metinden alınır), type: text }
       - { name: body, label: Proje metni, type: text }
 
+  - name: yapayzeka
+    label: Yapay zeka işleri
+    type: collection
+    path: src/content/yapayzeka
+    filename: "{primary}.md"
+    view:
+      fields: [title, kind, year, order]
+      sort: [order, year, title]
+    fields:
+      - { name: title, label: Proje adı, type: string, required: true }
+      - name: kind
+        label: Tür
+        type: select
+        default: film
+        options:
+          values:
+            - { value: film, label: "AI film (kamerasız filmler)" }
+            - { value: reklam, label: "AI reklam (hayalden vitrine)" }
+            - { value: proje, label: "Yapay zeka destekli proje (makineyle el ele)" }
+      - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
+      - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
+      - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
+      - { name: year, label: Yıl, type: string }
+      - { name: client, label: Marka / müşteri, type: string }
+      - { name: tools, label: Kullanılan araçlar, type: string, description: "örn. Claude, Kling, Higgsfield" }
+      - { name: youtube, label: YouTube linki, type: string }
+      - { name: previewVideo, label: Önizleme videosu (sessiz döngü), type: file, options: { input: public/media/video, output: /media/video, extensions: [mp4, webm] }, description: "Kartın üstüne gelince oynar. 10-20 sn, 1920 px, 8 MB'den küçük olsun." }
+      - { name: link, label: Proje linki, type: string, description: "Canlı bir ürün varsa adresi, örn. chatbot sayfası" }
+      - { name: cover, label: Kapak görseli, type: image, required: true }
+      - { name: gallery, label: Galeri, type: image, list: true }
+      - { name: seoDescription, label: Google açıklaması (boşsa metinden alınır), type: text }
+      - { name: body, label: Proje metni, type: text }
+
   - name: ekip
     label: Ekip
     type: collection

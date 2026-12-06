@@ -1,0 +1,9 @@
+---
+// Başlık yazısını harflere böler: üstüne gelinen harf hafifçe yükselir ve turuncu olur.
+// Kullanım: <Harfler yazi="tasarım masası" />. Ekran okuyucu yazıyı tek parça okur.
+const { yazi } = Astro.props;
+const kelimeler = String(yazi ?? '').split(/\s+/).filter(Boolean);
+---
+<span class="gizli">{yazi}</span><span class="harf-yazi" aria-hidden="true">{kelimeler.map((k, ki) => (
+  <Fragment>{ki > 0 && ' '}<span class="harf-kelime">{[...k].map((h) => <span class="harf">{h}</span>)}</span></Fragment>
+))}</span>

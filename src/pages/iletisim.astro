@@ -1,11 +1,12 @@
 ---
+import Harfler from '../components/Harfler.astro';
 import Base from '../layouts/Base.astro';
 import { ayarlar } from '../lib/site';
 const s = await ayarlar();
 ---
 <Base title="iletişim" description={`Kaltfilm ile iletişime geçin. ${s.address}. ${s.emails.join(', ')}`}>
   <section class="kap ust">
-    <h1 class="dev-yazi">birlikte üretelim</h1>
+    <h1 class="dev-yazi"><Harfler yazi="birlikte üretelim" /></h1>
     <ul class="eposta">
       {s.emails.map((e) => <li><a href={`mailto:${e}`}>{e}</a></li>)}
     </ul>

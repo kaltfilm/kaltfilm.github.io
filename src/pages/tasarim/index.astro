@@ -1,4 +1,5 @@
 ---
+import Harfler from '../../components/Harfler.astro';
 import Base from '../../layouts/Base.astro';
 import ProjeKart from '../../components/ProjeKart.astro';
 import { tasarimlar } from '../../lib/site';
@@ -7,9 +8,9 @@ const liste = await tasarimlar();
 <Base title="tasarım" description="Kaltfilm tasarım işleri: marka kimliği, görsel iletişim tasarımı, faaliyet raporu, etkinlik ve yayın tasarımı.">
   <section class="kap liste-ust">
     <h1 class="baslik">
-      <span class="satir"><span>yaratıcı çözümler,</span></span>
-      <span class="satir"><span>marka kimliği,</span></span>
-      <span class="satir"><span>görsel iletişim tasarımı</span></span>
+      <span class="satir"><span><Harfler yazi="yaratıcı çözümler," /></span></span>
+      <span class="satir"><span><Harfler yazi="marka kimliği," /></span></span>
+      <span class="satir"><span><Harfler yazi="görsel iletişim tasarımı" /></span></span>
     </h1>
   </section>
   <section class="kap izgara">

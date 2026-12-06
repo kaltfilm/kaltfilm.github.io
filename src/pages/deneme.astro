@@ -1,14 +1,12 @@
 ---
 // DENEME SAYFASI: buzlu camın arkasındaki büyük imleç (arka plan). Google'a kapalı (noindex), menüde yok.
 import Base from '../layouts/Base.astro';
-import ImlecArka from '../components/ImlecArka.astro';
 import { ayarlar, videolar } from '../lib/site';
 const s = await ayarlar();
 const isler = (await videolar()).filter((v) => v.data.featured).slice(0, 4);
 
 ---
 <Base title="deneme: buzlu cam arkasında imleç" description="kaltfilm arka plan denemesi" noindex>
-  <ImlecArka />
 
   <section class="kap ekran">
     <div class="ust-satir kucuk"><span>notlar, aralık</span><span>kaltfilm · istanbul</span></div>

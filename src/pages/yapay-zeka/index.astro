@@ -1,0 +1,60 @@
+---
+import Harfler from '../../components/Harfler.astro';
+import Base from '../../layouts/Base.astro';
+import ProjeKart from '../../components/ProjeKart.astro';
+import { yapayZeka, yzTur } from '../../lib/site';
+const liste = await yapayZeka();
+const bolumler = (Object.keys(yzTur) as (keyof typeof yzTur)[])
+  .map((k) => ({ k, ...yzTur[k], isler: liste.filter((y) => y.data.kind === k) }))
+  .filter((b) => b.isler.length);
+---
+<Base title="yapay zeka" description="Kaltfilm yapay zeka işleri: AI filmler, AI reklamlar ve yapay zeka desteğiyle geliştirilen projeler.">
+  <section class="kap liste-ust">
+    <h1 class="baslik">
+      <span class="satir"><span><Harfler yazi="kamera yok," /></span></span>
+      <span class="satir"><span><Harfler yazi="hikaye var." /></span></span>
+    </h1>
+    <div class="ust-alt belir">
+      <p class="kucuk">ai filmler, ai reklamlar ve yapay zekayla büyüttüğümüz projeler. fikir bizden, makine yanımızda.</p>
+      <span class="rozet kucuk" title="Anthropic'in Claude Startups programı"><span class="nokta" aria-hidden="true"></span>claude startups üyesi</span>
+    </div>
+    {bolumler.length > 0 && (
+      <nav class="atla kucuk belir" aria-label="bölümler">
+        {bolumler.map((b) => <a href={`#${b.k}`}>{b.baslik} <sup>{String(b.isler.length).padStart(2, '0')}</sup></a>)}
+      </nav>
+    )}
+  </section>
+
+  {bolumler.map((b) => (
+    <section class="kap bolum" id={b.k}>
+      <h2 class="kucuk bolum-baslik belir">{b.baslik}</h2>
+      <div class="izgara">
+        {b.isler.map((y, i) => (
+          <ProjeKart href={`/yapay-zeka/${y.id}`} title={y.data.title} meta={[b.ad, y.data.year].filter(Boolean).join(' · ')} cover={y.data.cover} preview={y.data.previewVideo} eager={i < 2} />
+        ))}
+      </div>
+    </section>
+  ))}
+
+  {bolumler.length === 0 && (
+    <section class="kap bos belir">
+      <p class="dev-yazi">makine ısınıyor.</p>
+      <p class="kucuk">ilk işler çok yakında burada.</p>
+    </section>
+  )}
+</Base>
+<style>
+  .liste-ust { padding-block: clamp(40px, 8vw, 100px) clamp(28px, 4vw, 48px); }
+  .ust-alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; }
+  .ust-alt p { color: var(--renk-soluk); max-width: 46ch; }
+  .rozet { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid currentColor; border-radius: 99px; font-weight: 700; white-space: nowrap; }
+  .rozet .nokta { width: 8px; height: 8px; border-radius: 50%; background: var(--renk-vurgu); }
+  .atla { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; }
+  .atla a { font-weight: 700; }
+  .atla a:hover { color: var(--renk-vurgu); }
+  .bolum { padding-bottom: clamp(48px, 7vw, 96px); scroll-margin-top: 100px; }
+  .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }
+  .izgara { row-gap: clamp(32px, 4vw, 56px); }
+  .bos { padding-block: clamp(40px, 10vw, 140px); }
+  .bos p.kucuk { color: var(--renk-soluk); margin-top: 12px; }
+</style>

@@ -1,9 +1,10 @@
 ---
+import Harfler from '../components/Harfler.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="sayfa bulunamadı" noindex>
   <section class="kap" style="padding-block: 18vh; text-align:center">
-    <h1 class="dev-yazi">404</h1>
+    <h1 class="dev-yazi"><Harfler yazi="404" /></h1>
     <p>aradığın sayfa burada değil. <a class="vurgu" href="/">ana sayfaya dön</a></p>
   </section>
 </Base>

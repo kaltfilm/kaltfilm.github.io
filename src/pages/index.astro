@@ -1,16 +1,17 @@
 ---
-import ImlecArka from '../components/ImlecArka.astro';
+import Harfler from '../components/Harfler.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import desen from '../assets/media/genel/desen-turuncu.jpg';
 import { statSync } from 'node:fs';
-import { ayarlar, videolar, tasarimlar, musteriler, referanslar } from '../lib/site';
+import { ayarlar, videolar, tasarimlar, musteriler, referanslar, yapayZeka, yzTur } from '../lib/site';
 
 const s = await ayarlar();
 const hepsi = await videolar();
 const tumTasarim = await tasarimlar();
 const logolar = await musteriler();
 const refs = await referanslar();
+const tumYz = await yapayZeka();
 
 // Üstüne gelince oynayacak video: 8 MB'den büyükse kullanma (sayfa hızlı kalsın)
 const hafif = (yol?: string) => {
@@ -19,24 +20,30 @@ const hafif = (yol?: string) => {
 };
 
 // Ortak iş kartı biçimi: tasarım ve film aynı ızgarada
-type Is = { tur: 'tasarim' | 'film'; baslik: string; etiket: string; href: string; kapak: any; video: string };
+type Is = { tur: 'tasarim' | 'film' | 'yz'; cip: string; baslik: string; etiket: string; href: string; kapak: any; video: string };
 const tasarimIs = (t: (typeof tumTasarim)[number]): Is => ({
-  tur: 'tasarim', baslik: t.data.title, etiket: ['tasarım', t.data.year].filter(Boolean).join(' · '),
+  tur: 'tasarim', cip: 'masadan', baslik: t.data.title, etiket: ['tasarım', t.data.year].filter(Boolean).join(' · '),
   href: `/tasarim/${t.id}`, kapak: t.data.cover, video: hafif(t.data.videos[0]),
 });
 const filmIs = (v: (typeof hepsi)[number]): Is => ({
-  tur: 'film', baslik: v.data.title, etiket: v.data.category || 'film',
+  tur: 'film', cip: 'setten', baslik: v.data.title, etiket: v.data.category || 'film',
   href: `/produksiyon/${v.id}`, kapak: v.data.cover, video: hafif(v.data.previewVideo),
+});
+const yzIs = (y: (typeof tumYz)[number]): Is => ({
+  tur: 'yz', cip: yzTur[y.data.kind].cip, baslik: y.data.title, etiket: yzTur[y.data.kind].ad,
+  href: `/yapay-zeka/${y.id}`, kapak: y.data.cover, video: hafif(y.data.previewVideo),
 });
 
 // Seçili işler: işaretli tasarımlar (yoksa ilk 6) ve işaretli filmler, iki tasarım bir film sırasıyla
 const secTasarim = (tumTasarim.some((t) => t.data.featured) ? tumTasarim.filter((t) => t.data.featured) : tumTasarim.slice(0, 6)).map(tasarimIs);
 const secFilm = hepsi.filter((v) => v.data.featured).map(filmIs);
+const secYz = tumYz.filter((y) => y.data.featured).map(yzIs);
 const isler: Is[] = [];
-while (secTasarim.length || secFilm.length) {
+while (secTasarim.length || secFilm.length || secYz.length) {
   if (secTasarim.length) isler.push(secTasarim.shift()!);
   if (secFilm.length) isler.push(secFilm.shift()!);
   if (secTasarim.length) isler.push(secTasarim.shift()!);
+  if (secYz.length) isler.push(secYz.shift()!);
 }
 // Izgara düzeni: geniş+dar, dar+geniş, üçlü
 const satirlar = [['g7', 'g5'], ['g4', 'g4', 'g4 tek'], ['g5', 'g7'], ['g4', 'g4', 'g4 tek']];
@@ -56,15 +63,14 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
 
 ---
 <Base koyuUst>
-  <ImlecArka />
   <!-- 1. açılış: tam ekran video, kaydırınca kadraj küçülür -->
   <section class="hero" data-hero>
     <div class="hero-cerceve">
       <video class="hero-video" data-hero-video src={s.heroVideo} poster={s.heroPoster.src} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="hero-yazi">
         <h1 class="baslik">
-          <span class="satir"><span>{s.heroLine1}</span></span>
-          <span class="satir"><span>{s.heroLine2}</span></span>
+          <span class="satir"><span><Harfler yazi={s.heroLine1} /></span></span>
+          <span class="satir"><span><Harfler yazi={s.heroLine2} /></span></span>
         </h1>
       </div>
       {seritte.length > 1 && (
@@ -87,7 +93,7 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   <!-- 2. seçili işler: tasarım, kampanya ve film aynı ızgarada -->
   <section class="isler kap">
     <div class="isler-ust">
-      <h2 class="baslik"><span class="satir"><span>elimizden çıkanlar</span></span></h2>
+      <h2 class="baslik"><span class="satir"><span><Harfler yazi="elimizden çıkanlar" /></span></span></h2>
       <p class="kucuk belir">bir afişten bir filme, her işin bir hikayesi var</p>
     </div>
     <div class="izgara-is">
@@ -96,7 +102,7 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
           <div class="is-medya acil">
             <Image src={i.kapak} alt={i.baslik} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 58vw" loading={n < 2 ? 'eager' : 'lazy'} />
             {i.video && <video data-src={i.video} muted loop playsinline preload="none" aria-hidden="true"></video>}
-            <span class={`is-tur kucuk ${i.tur}`}>{i.tur === 'tasarim' ? 'masadan' : 'setten'}</span>
+            <span class={`is-tur kucuk ${i.tur}`}>{i.cip}</span>
           </div>
           <div class="is-alt belir"><h3>{i.baslik}</h3><span class="kucuk">{i.etiket}</span></div>
         </a>
@@ -105,6 +111,7 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
     <div class="isler-linkler belir">
       <a href="/tasarim" class="tum-isler">masaya yaklaş <span>→</span></a>
       <a href="/produksiyon" class="tum-isler">perdeyi arala <span>→</span></a>
+      <a href="/yapay-zeka" class="tum-isler">makineyi dinle <span>→</span></a>
     </div>
   </section>
 
@@ -225,6 +232,7 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   .is:hover .is-medya video.hazir { opacity: 1; }
   .is-tur { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 3px 8px; border-radius: 99px; font-weight: 700; background: var(--renk-zemin); color: var(--renk-yazi); }
   .is-tur.tasarim { background: var(--renk-vurgu); color: #fff; }
+  .is-tur.yz { background: var(--renk-yazi); color: var(--renk-zemin); }
   .is-alt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .is-alt h3 { font-size: clamp(17px, 1.5vw, 22px); transition: color .3s ease, translate .4s var(--egri); }
   .is-alt .kucuk { color: var(--renk-soluk); white-space: nowrap; }

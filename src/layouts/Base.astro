@@ -1,4 +1,5 @@
 ---
+import ImlecArka from '../components/ImlecArka.astro';
 import '@fontsource-variable/josefin-sans';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
@@ -13,9 +14,10 @@ const s = await ayarlar();
 const menu = [
   { href: '/tasarim', label: 'tasarım' },
   { href: '/produksiyon', label: 'prodüksiyon' },
+  { href: '/yapay-zeka', label: 'yapay zeka' },
   { href: '/hakkimizda', label: 'hakkımızda' },
   { href: '/iletisim', label: 'iletişim' },
-  { href: '/kariyer', label: 'kariyer' },
+  { href: '/kariyer', label: 'kariyer', ayri: true },
 ];
 const yol = Astro.url.pathname;
 ---
@@ -30,6 +32,7 @@ const yol = Astro.url.pathname;
     <Seo {...seo} />
   </head>
   <body class={koyuUst ? 'koyu-ust' : ''}>
+    <ImlecArka />
     <a class="gizli" href="#icerik">içeriğe geç</a>
     <header class="ust">
       <div class="ust-ic">
@@ -39,7 +42,7 @@ const yol = Astro.url.pathname;
         <nav aria-label="ana menü">
           <ul>
             {menu.map((m) => (
-              <li><a href={m.href} aria-current={yol.startsWith(m.href) ? 'page' : undefined}>{m.label}</a></li>
+              <li class={m.ayri ? 'ayri' : undefined}><a href={m.href} aria-current={yol.startsWith(m.href) ? 'page' : undefined}>{m.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -47,7 +50,7 @@ const yol = Astro.url.pathname;
         <button class="menu-dugme" aria-expanded="false" aria-controls="mobil-menu">menü</button>
       </div>
       <div id="mobil-menu" class="mobil-menu" hidden>
-        {menu.map((m) => <a href={m.href}>{m.label}</a>)}
+        {menu.map((m) => <a href={m.href} class={m.ayri ? 'ayri' : undefined}>{m.label}</a>)}
       </div>
     </header>
 
@@ -119,6 +122,8 @@ const yol = Astro.url.pathname;
   }
 
   .alt { padding: var(--bolum) 0 32px; }
+  /* kariyer menüde ayrı durur: turuncu */
+  nav .ayri a, .mobil-menu a.ayri { color: var(--renk-vurgu); }
   .alt-baslik { font-weight: 700; display: flex; flex-wrap: wrap; column-gap: .28em; overflow: hidden; padding-bottom: .08em; font-size: clamp(48px, 8.6vw, 150px); }
   .alt-baslik .kelime { display: inline-flex; white-space: nowrap; }
   .alt-baslik .h { display: inline-block; transition: color .3s ease, transform .3s ease; }

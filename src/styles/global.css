@@ -100,3 +100,10 @@ button, input, textarea { font: inherit; text-transform: none; }
 .kart-alt span:first-child { transition: translate .4s var(--egri), color .3s ease; }
 .kart:hover .kart-alt span:first-child { translate: 6px 0; color: var(--renk-vurgu); }
 .kart-alt span:last-child { color: var(--renk-soluk); white-space: nowrap; }
+
+/* Harfler bileşeni: üstüne gelinen harf yükselir (alt yazıdaki "birlikte üretelim" gibi) */
+.harf-kelime { display: inline-block; white-space: nowrap; }
+.harf { display: inline-block; transition: transform .3s ease, color .3s ease; }
+@media (hover: hover) {
+  .harf:hover { transform: translateY(-.08em); color: var(--renk-vurgu); }
+}

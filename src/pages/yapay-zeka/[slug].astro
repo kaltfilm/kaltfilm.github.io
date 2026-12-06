@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjeDetay from '../../components/ProjeDetay.astro';
+import { yapayZeka, yzTur, ozet } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const liste = await yapayZeka();
+  return liste.map((y, i) => ({ params: { slug: y.id }, props: { y, next: liste[(i + 1) % liste.length] } }));
+}
+const { y, next } = Astro.props;
+const { Content } = await render(y);
+const d = y.data;
+const tur = yzTur[d.kind];
+const aciklama = d.seoDescription || ozet(y.body || `${d.title}, Kaltfilm ${tur.ad}`);
+---
+<Base title={d.title} description={aciklama} image={d.cover}>
+  <ProjeDetay title={d.title} cover={d.cover} gallery={d.gallery} youtube={d.youtube}
+    videos={d.previewVideo && !d.youtube ? [d.previewVideo] : []}
+    meta={[{ label: 'yıl', value: d.year }, { label: 'tür', value: tur.ad }, { label: 'marka', value: d.client }, { label: 'araçlar', value: d.tools }]}
+    next={next.id !== y.id ? { href: `/yapay-zeka/${next.id}`, title: next.data.title } : undefined}
+    listHref="/yapay-zeka" listLabel="yapay zeka">
+    <Content />
+    {d.link && <p class="proje-link"><a href={d.link} target="_blank" rel="noopener">projeyi aç →</a></p>}
+  </ProjeDetay>
+</Base>
+<style>
+  .proje-link { margin-top: 20px; }
+  .proje-link a { display: inline-block; background: var(--renk-vurgu); color: #fff; padding: 6px 12px; font-weight: 700; }
+</style>

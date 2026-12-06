@@ -38,6 +38,27 @@ const tasarim = defineCollection({
     }),
 });
 
+const yapayzeka = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/yapayzeka' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      kind: z.enum(['film', 'reklam', 'proje']).default('film'),
+      order: z.number().default(99),
+      featured: z.boolean().default(false),
+      hidden: z.boolean().default(false),
+      year: z.coerce.string().default(''),
+      client: z.string().default(''),
+      tools: z.string().default(''),
+      youtube: z.string().default(''),
+      previewVideo: z.string().default(''),
+      link: z.string().default(''),
+      seoDescription: z.string().default(''),
+      cover: image(),
+      gallery: z.array(image()).default([]),
+    }),
+});
+
 const ekip = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/ekip' }),
   schema: ({ image }) =>
@@ -109,4 +130,4 @@ const ayarlar = defineCollection({
     }),
 });
 
-export const collections = { videolar, tasarim, ekip, musteriler, referanslar, ilanlar, ayarlar };
+export const collections = { videolar, tasarim, yapayzeka, ekip, musteriler, referanslar, ilanlar, ayarlar };
