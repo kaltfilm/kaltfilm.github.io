@@ -125,6 +125,7 @@ content:
         fields:
           - { name: title, label: Hizmet adı, type: string }
           - { name: image, label: Görsel, type: image }
+          - { name: link, label: Tıklayınca gideceği sayfa, type: string, description: "örn. /produksiyon" }
       - { name: emails, label: E-posta adresleri, type: string, list: true }
       - { name: formEmail, label: Kariyer başvurularının gideceği e-posta, type: string }
       - { name: address, label: Adres, type: string }

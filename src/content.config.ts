@@ -98,7 +98,7 @@ const ayarlar = defineCollection({
       aboutLead: z.string(),
       aboutImage: image(),
       manifesto: z.string(),
-      services: z.array(z.object({ title: z.string(), image: image() })),
+      services: z.array(z.object({ title: z.string(), image: image(), link: z.string().default('') })),
       emails: z.array(z.string()),
       formEmail: z.string(),
       address: z.string(),

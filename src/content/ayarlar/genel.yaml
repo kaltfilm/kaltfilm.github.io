@@ -17,10 +17,13 @@ manifesto: |
 services:
   - title: "film & video prodüksiyon"
     image: "../../assets/media/genel/hizmet-film.jpg"
+    link: "/produksiyon"
   - title: "tasarım & kreatif çözümler"
     image: "../../assets/media/genel/hizmet-tasarim.jpg"
+    link: "/tasarim"
   - title: "sosyal medya yönetimi"
     image: "../../assets/media/genel/hizmet-sosyal-medya.jpg"
+    link: "/iletisim"
 emails:
   - "aslihanorun@kaltfilm.com"
   - "okanerunsal@kaltfilm.com"

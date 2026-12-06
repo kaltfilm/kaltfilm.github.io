@@ -57,7 +57,9 @@ const yol = Astro.url.pathname;
 
     <footer class="alt">
       <div class="kap">
-        <a href="/iletisim" class="dev-yazi alt-baslik">birlikte üretelim</a>
+        <a href="/iletisim" class="dev-yazi alt-baslik harfler" aria-label="birlikte üretelim">
+          {[...'birlikte üretelim'].map((h, i) => <span aria-hidden="true" style={`--i:${i}`}>{h === ' ' ? '\u00a0' : h}</span>)}
+        </a>
         <ul class="sosyal">
           {s.social.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}
         </ul>
@@ -87,35 +89,7 @@ const yol = Astro.url.pathname;
         dugme.textContent = acik ? 'menü' : 'kapat';
       });
 
-      // üst bar: kaydırınca zemin rengi
-      const ust = document.querySelector('.ust');
-      const kaydir = () => ust?.classList.toggle('kaydi', window.scrollY > 40);
-      kaydir();
-      addEventListener('scroll', kaydir, { passive: true });
-
-      // kaydırınca beliren öğeler
-      let bekleyen = [...document.querySelectorAll('.belir')];
-      const goster = () => {
-        const sinir = innerHeight * 0.95;
-        bekleyen = bekleyen.filter((el) => {
-          if (el.getBoundingClientRect().top < sinir) { el.classList.add('gorundu'); return false; }
-          return true;
-        });
-      };
-      goster();
-      addEventListener('scroll', goster, { passive: true });
-      addEventListener('resize', goster);
-
-      // kartın üstüne gelince önizleme videosu
-      document.querySelectorAll<HTMLElement>('.kart').forEach((k) => {
-        const v = k.querySelector<HTMLVideoElement>('video[data-src]');
-        if (!v || matchMedia('(hover: none)').matches) return;
-        k.addEventListener('mouseenter', () => {
-          if (!v.src) { v.src = v.dataset.src!; v.addEventListener('canplay', () => v.classList.add('hazir'), { once: true }); }
-          v.play().catch(() => {});
-        });
-        k.addEventListener('mouseleave', () => v.pause());
-      });
+      import '../scripts/hareket';
     </script>
   </body>
 </html>
@@ -143,8 +117,10 @@ const yol = Astro.url.pathname;
   }
 
   .alt { padding: var(--bolum) 0 32px; }
-  .alt-baslik { display: block; transition: color .3s ease; }
-  .alt-baslik:hover { color: var(--renk-vurgu); }
+  .alt-baslik { font-weight: 700; display: flex; flex-wrap: wrap; overflow: hidden; padding-bottom: .08em; }
+  .alt-baslik span { display: inline-block; transition: color .3s ease, transform .3s ease; }
+  .alt-baslik:hover span { color: var(--renk-vurgu); }
+  .alt-baslik span:hover { transform: translateY(-.08em); }
   .sosyal { display: flex; justify-content: space-between; list-style: none; padding: 0; margin: 24px 0 var(--bolum); font-weight: 600; }
   .sosyal a { color: var(--renk-vurgu); }
   .sosyal a:hover { text-decoration: underline; }

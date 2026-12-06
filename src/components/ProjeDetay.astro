@@ -12,22 +12,22 @@ const id = ytId(youtube);
 ---
 <article>
   <header class="kap proje-ust">
-    <a href={listHref} class="kucuk geri">← {listLabel}</a>
-    <h1 class="baslik">{title}</h1>
+    <a href={listHref} class="kucuk geri belir">← {listLabel}</a>
+    <h1 class="baslik satir"><span>{title}</span></h1>
   </header>
 
   {id ? (
-    <div class="kap"><div class="yt" data-yt={id}>
+    <div class="kap"><div class="yt acil" data-yt={id}>
       <Image src={cover} alt={title} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
       <button class="oynat" aria-label={`${title} filmini oynat`}><span>▶</span> izle</button>
     </div></div>
   ) : (
-    <div class="kap"><Image src={cover} alt={title} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" class="kapak" /></div>
+    <div class="kap"><div class="acil kapak-kutu"><Image src={cover} alt={title} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" class="kapak" /></div></div>
   )}
 
   <div class="kap bilgi">
-    <div class="metin"><h2 class="kucuk etiket">genel bakış</h2><slot /></div>
-    <dl>
+    <div class="metin belir"><h2 class="kucuk etiket">genel bakış</h2><slot /></div>
+    <dl class="belir">
       {meta.filter((m) => m.value).map((m) => (<div><dt class="kucuk">{m.label}</dt><dd>{m.value}</dd></div>))}
     </dl>
   </div>
@@ -43,7 +43,7 @@ const id = ytId(youtube);
   {next && (
     <a href={next.href} class="kap sonraki">
       <span class="kucuk">sonraki</span>
-      <span class="baslik">{next.title} →</span>
+      <span class="baslik sonraki-baslik">{next.title} <span class="ok">→</span></span>
     </a>
   )}
 </article>
@@ -69,7 +69,10 @@ const id = ytId(youtube);
   .yt { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: var(--kose); overflow: hidden; }
   .yt img, .yt :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
   .oynat { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; padding: 16px 28px; border: 0; border-radius: 999px; background: var(--renk-vurgu); color: #fff; font-weight: 700; font-size: 18px; cursor: pointer; text-transform: lowercase; transition: transform .2s ease; }
-  .oynat:hover { transform: scale(1.06); }
+  .oynat:hover, .yt:hover .oynat { transform: scale(1.08); }
+  .yt img { transition: transform 1.2s var(--egri), scale 1.6s var(--egri); }
+  .yt:hover img { transform: scale(1.03); }
+  .oynat span { display: inline-block; }
   .kapak { width: 100%; border-radius: var(--kose); }
   .bilgi { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(32px, 6vw, 96px); padding-block: clamp(48px, 7vw, 96px); }
   .etiket { color: var(--renk-soluk); font-weight: 600; margin-bottom: 16px; }
@@ -81,6 +84,9 @@ const id = ytId(youtube);
   .videolar video { width: 100%; border-radius: var(--kose); background: #000; }
   .sonraki { display: block; text-align: center; padding-block: var(--bolum) 0; }
   .sonraki .kucuk { display: block; color: var(--renk-soluk); margin-bottom: 12px; }
-  .sonraki:hover .baslik { color: var(--renk-vurgu); }
+  .sonraki-baslik { display: inline-block; transition: color .3s ease; }
+  .sonraki .ok { display: inline-block; transition: transform .4s var(--egri); }
+  .sonraki:hover .sonraki-baslik { color: var(--renk-vurgu); }
+  .sonraki:hover .ok { transform: translateX(10px); }
   @media (max-width: 760px) { .bilgi { grid-template-columns: 1fr; } }
 </style>

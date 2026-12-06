@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { href: string; title: string; meta?: string; cover: ImageMetadata; preview?: string; eager?: boolean; oran?: string }
-const { href, title, meta = '', cover, preview = '', eager = false, oran } = Astro.props;
+interface Props { href: string; title: string; meta?: string; cover: ImageMetadata; preview?: string; eager?: boolean; oran?: string; sizes?: string }
+const { href, title, meta = '', cover, preview = '', eager = false, oran, sizes = '(max-width: 900px) 100vw, 50vw' } = Astro.props;
 ---
-<a class="kart belir" href={href}>
-  <div class="kart-medya" style={oran ? `aspect-ratio:${oran}` : undefined}>
-    <Image src={cover} alt={title} widths={[480, 800, 1200, 1600]} sizes="(max-width: 1100px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
+<a class="kart" href={href} data-onizleme>
+  <div class="kart-medya acil" style={oran ? `aspect-ratio:${oran}` : undefined}>
+    <Image src={cover} alt={title} widths={[480, 800, 1200, 1600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
     {preview && <video data-src={preview} muted loop playsinline preload="none" aria-hidden="true"></video>}
   </div>
-  <div class="kart-alt"><span>{title}</span>{meta && <span>{meta}</span>}</div>
+  <div class="kart-alt belir"><span>{title}</span>{meta && <span>{meta}</span>}</div>
 </a>

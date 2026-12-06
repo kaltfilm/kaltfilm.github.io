@@ -50,11 +50,41 @@ button, input, textarea { font: inherit; text-transform: none; }
 .baslik { font-size: clamp(36px, 6vw, 88px); }
 .soluk-baslik { color: rgba(17, 17, 17, 0.08); white-space: nowrap; }
 
-/* kaydırınca yumuşak beliren öğeler */
-.js .belir { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-.js .belir.gorundu { opacity: 1; transform: none; }
+/* ==========================================================
+   HAREKETLER (src/scripts/hareket.ts ile çalışır)
+   .belir   : aşağıdan yumuşakça gelir
+   .acil    : görsel perde gibi açılır
+   .satir   : başlık satırı alttan çıkar  (<span class="satir"><span>yazı</span></span>)
+   .harfler : harfler sırayla yükselir
+   data-hiz : paralaks (0.1 yavaş, -0.1 ters)
+   ========================================================== */
+:root { --egri: cubic-bezier(.2, .75, .15, 1); }
+.js .belir { opacity: 0; translate: 0 28px; transition: opacity .9s var(--egri), translate .9s var(--egri); }
+.js .belir.gorundu { opacity: 1; translate: 0 0; }
+
+.acil { overflow: hidden; }
+.js .acil { clip-path: inset(14% 6% 14% 6% round var(--kose)); transition: clip-path 1.2s var(--egri); }
+.js .acil > img, .js .acil > picture { scale: 1.15; transition: scale 1.6s var(--egri); }
+.js .acil.gorundu { clip-path: inset(0 0 0 0 round var(--kose)); }
+.js .acil.gorundu > img, .js .acil.gorundu > picture { scale: 1; }
+
+.satir { display: block; overflow: hidden; padding-bottom: .06em; }
+.satir > span { display: block; }
+.js .satir > span { translate: 0 105%; transition: translate 1s var(--egri); }
+.js .satir.gorundu > span { translate: 0 0; }
+.js .satir:nth-child(2) > span { transition-delay: .08s; }
+
+.js .harfler > span { translate: 0 105%; transition: translate .9s var(--egri) calc(var(--i, 0) * 28ms), color .3s ease, transform .3s ease; }
+.js .harfler.gorundu > span { translate: 0 0; }
+
+[data-kelimeler] span { opacity: .18; transition: opacity .35s ease; }
+[data-kelimeler] span.yandi { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
-  .js .belir { opacity: 1; transform: none; transition: none; }
+  .js .belir, .js .satir > span, .js .harfler > span { opacity: 1; translate: none; transition: none; }
+  .js .acil { clip-path: none; }
+  .js .acil > img { scale: 1; }
+  [data-kelimeler] span { opacity: 1; }
   html { scroll-behavior: auto; }
 }
 
@@ -62,9 +92,11 @@ button, input, textarea { font: inherit; text-transform: none; }
 .izgara { display: grid; gap: clamp(12px, 2vw, 24px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .kart { display: block; position: relative; }
 .kart-medya { position: relative; overflow: hidden; border-radius: var(--kose); background: #ddd; aspect-ratio: 16 / 10; }
-.kart-medya img, .kart-medya video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease, opacity .4s ease; }
+.kart-medya img, .kart-medya video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--egri), opacity .5s ease, scale 1.6s var(--egri); }
 .kart-medya video { opacity: 0; }
 .kart:hover .kart-medya video.hazir { opacity: 1; }
-.kart:hover .kart-medya img { transform: scale(1.03); }
+.kart:hover .kart-medya img, .kart:hover .kart-medya video { transform: scale(1.04); }
 .kart-alt { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-size: 18px; }
+.kart-alt span:first-child { transition: translate .4s var(--egri), color .3s ease; }
+.kart:hover .kart-alt span:first-child { translate: 6px 0; color: var(--renk-vurgu); }
 .kart-alt span:last-child { color: var(--renk-soluk); white-space: nowrap; }

@@ -1,68 +1,105 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import ProjeKart from '../components/ProjeKart.astro';
 import desen from '../assets/media/genel/desen-turuncu.jpg';
 import { ayarlar, videolar, musteriler, referanslar } from '../lib/site';
 
 const s = await ayarlar();
 const hepsi = await videolar();
 const one = hepsi.filter((v) => v.data.featured);
+const seritte = hepsi.filter((v) => v.data.previewVideo).slice(0, 5);
 const logolar = await musteriler();
 const refs = await referanslar();
+const genis = one.at(-1) ?? hepsi[0];
 ---
 <Base koyuUst>
-  <section class="hero">
-    <video class="hero-video" src={s.heroVideo} poster={s.heroPoster.src} autoplay muted loop playsinline aria-hidden="true"></video>
-    <div class="hero-yazi">
-      <h1 class="baslik">{s.heroLine1}<br />{s.heroLine2}</h1>
+  <!-- 1. açılış: tam ekran video, kaydırınca kadraj küçülür -->
+  <section class="hero" data-hero>
+    <div class="hero-cerceve">
+      <video class="hero-video" data-hero-video src={s.heroVideo} poster={s.heroPoster.src} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hero-yazi">
+        <h1 class="baslik">
+          <span class="satir"><span>{s.heroLine1}</span></span>
+          <span class="satir"><span>{s.heroLine2}</span></span>
+        </h1>
+      </div>
+      {seritte.length > 1 && (
+        <nav class="hero-serit" aria-label="projeler">
+          <span class="kucuk hero-proje" data-hero-proje>{seritte[0].data.title}</span>
+          <ul>
+            {seritte.map((v, i) => (
+              <li>
+                <a href={`/produksiyon/${v.id}`} data-hero-sec={v.data.previewVideo} data-baslik={v.data.title} class={i === 0 ? 'aktif' : ''}>
+                  <Image src={v.data.cover} alt={v.data.title} width={160} height={90} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   </section>
 
-  <section class="bolum one-cikan">
-    <h2 class="dev-yazi soluk-baslik" aria-hidden="true">{s.slogan}</h2>
+  <!-- 2. öne çıkan işler: dev slogan sabit kalır, projeler üstünden kayar -->
+  <section class="one-cikan">
+    <div class="yapiskan" aria-hidden="true"><div class="dev-yazi soluk-baslik">{s.slogan}</div></div>
     <h2 class="gizli">öne çıkan işler</h2>
-    <div class="kap one-liste">
-      {one.map((v, i) => (
-        <ProjeKart href={`/produksiyon/${v.id}`} title={v.data.title} meta={v.data.category} cover={v.data.cover} preview={v.data.previewVideo} oran="16 / 9" />
+    <div class="one-liste">
+      {one.map((v) => (
+        <a class="one-kart" href={`/produksiyon/${v.id}`} data-onizleme>
+          <h3 class="satir"><span>{v.data.title}</span></h3>
+          <div class="kart-medya acil">
+            <Image src={v.data.cover} alt={v.data.title} widths={[600, 900, 1400]} sizes="(max-width: 900px) 92vw, 760px" />
+            {v.data.previewVideo && <video data-src={v.data.previewVideo} muted loop playsinline preload="none" aria-hidden="true"></video>}
+          </div>
+          <span class="kucuk vurgu belir">{v.data.category}</span>
+        </a>
       ))}
-      <a href="/produksiyon" class="tum-isler vurgu">tüm prodüksiyon işleri →</a>
     </div>
+    <a href="/produksiyon" class="tum-isler belir">tüm prodüksiyon işleri <span>→</span></a>
   </section>
 
+  <!-- 3. müşteri yorumları: kaydırdıkça kelimeler yanar -->
   {refs.length > 0 && (
-    <section class="referans" style={`background-image:url(${desen.src})`}>
-      <div class="kap">
-        <h2 class="kucuk referans-etiket">portfolyo</h2>
-        <div class="referans-liste" data-referans>
-          {refs.map((r, i) => (
-            <figure class={i === 0 ? 'aktif' : ''}>
-              <blockquote>{r.data.quote}</blockquote>
-              <figcaption>{r.data.client}</figcaption>
-            </figure>
-          ))}
-        </div>
-        {refs.length > 1 && (
-          <div class="referans-nokta">
-            {refs.map((r, i) => <button aria-label={`${r.data.client} yorumu`} class={i === 0 ? 'aktif' : ''} data-i={i}></button>)}
-          </div>
-        )}
+    <section class="referans">
+      <div class="referans-desen" data-hiz="-0.12" style={`background-image:url(${desen.src})`}></div>
+      <div class="kap referans-ic">
+        <h2 class="kucuk referans-etiket belir">portfolyo</h2>
+        {refs.map((r) => (
+          <figure>
+            <blockquote data-kelimeler>{r.data.quote.split(/\s+/).map((k) => <span>{k} </span>)}</blockquote>
+            <figcaption class="kucuk belir">{r.data.client}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )}
 
+  <!-- 4. hizmetler: üstüne gelince görsel fareyi takip eder -->
   <section class="bolum kap hizmetler">
-    <h2 class="gizli">hizmetlerimiz</h2>
+    <h2 class="kucuk hizmet-etiket belir">ne yapıyoruz</h2>
     <ul>
       {s.services.map((h) => (
-        <li class="belir">
-          <span>{h.title}</span>
-          <Image src={h.image} alt="" width={480} class="hizmet-gorsel" />
+        <li data-takip>
+          <a href={h.link || '/iletisim'}>
+            <span class="satir"><span>{h.title}</span></span>
+            <span class="ok" aria-hidden="true">→</span>
+          </a>
+          <div class="takip-gorsel" aria-hidden="true"><Image src={h.image} alt="" width={420} /></div>
         </li>
       ))}
     </ul>
   </section>
 
+  <!-- 5. tam genişlik kare: yavaş kayar -->
+  <a class="genis-kare" href={`/produksiyon/${genis.id}`} aria-label={genis.data.title}>
+    <div class="genis-ic" data-hiz="0.18">
+      <Image src={genis.data.gallery[0] ?? genis.data.cover} alt="" widths={[800, 1400, 2200]} sizes="100vw" />
+    </div>
+    <span class="genis-yazi kucuk">{genis.data.title} · {genis.data.category}</span>
+  </a>
+
+  <!-- 6. birlikte yol aldıklarımız -->
   <section class="logolar" aria-label="birlikte yol aldıklarımız">
     <h2 class="kucuk">birlikte yol aldıklarımız</h2>
     <div class="logo-serit">
@@ -75,57 +112,86 @@ const refs = await referanslar();
   </section>
 </Base>
 
-<script>
-  const kutu = document.querySelector('[data-referans]');
-  const noktalar = document.querySelectorAll<HTMLButtonElement>('.referans-nokta button');
-  if (kutu && noktalar.length) {
-    const ogeler = kutu.querySelectorAll('figure');
-    let i = 0;
-    const git = (n: number) => {
-      ogeler[i].classList.remove('aktif'); noktalar[i].classList.remove('aktif');
-      i = n % ogeler.length;
-      ogeler[i].classList.add('aktif'); noktalar[i].classList.add('aktif');
-    };
-    noktalar.forEach((b) => b.addEventListener('click', () => git(Number(b.dataset.i))));
-    setInterval(() => git(i + 1), 7000);
-  }
-</script>
-
 <style>
-  .hero { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: #111; color: #fff; }
-  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 50%, rgba(0,0,0,.25)); }
-  .hero-yazi { position: absolute; z-index: 1; left: 0; right: 0; bottom: 14vh; text-align: center; padding-inline: var(--kenar); }
+  /* 1. açılış */
+  .hero { height: 100svh; min-height: 560px; background: var(--renk-zemin); }
+  .hero-cerceve {
+    position: relative; height: 100%; overflow: hidden; background: #111; color: #fff;
+    transform: scale(calc(1 - var(--p, 0) * .1)); border-radius: calc(var(--p, 0) * 28px);
+    transform-origin: 50% 100%; will-change: transform;
+  }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, calc(var(--p, 0) * 12%), 0) scale(1.04); }
+  .hero-cerceve::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,.08) 60%, rgba(0,0,0,.25)); }
+  .hero-yazi { position: absolute; z-index: 1; inset: auto 0 22vh 0; text-align: center; padding-inline: var(--kenar); text-shadow: 0 2px 28px rgba(0,0,0,.45); transform: translate3d(0, calc(var(--p, 0) * -90px), 0); opacity: calc(1 - var(--p, 0) * 1.6); }
+  .hero-yazi .satir:nth-child(2) > span { transition-delay: .12s; }
+  .hero-serit { position: absolute; z-index: 2; inset: auto 0 28px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hero-serit ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .hero-serit a { display: block; width: clamp(56px, 7vw, 96px); aspect-ratio: 16 / 9; border-radius: 3px; overflow: hidden; outline: 1px solid rgba(255,255,255,.35); opacity: .6; transition: opacity .3s ease, transform .3s var(--egri), outline-color .3s ease; }
+  .hero-serit a img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-serit a:hover, .hero-serit a.aktif { opacity: 1; transform: translateY(-4px) scale(1.06); outline-color: #fff; }
+  .hero-proje { font-weight: 600; }
 
-  .one-cikan { overflow: hidden; }
-  .one-cikan .soluk-baslik { font-size: clamp(48px, 11vw, 180px); text-align: center; margin-bottom: calc(-0.5 * clamp(56px, 13vw, 200px)); position: relative; z-index: 0; }
-  .one-liste { position: relative; z-index: 1; display: grid; gap: clamp(48px, 8vw, 120px); max-width: 1000px; }
-  .tum-isler { justify-self: center; font-weight: 600; font-size: 20px; }
-  .tum-isler:hover { text-decoration: underline; }
+  /* 2. öne çıkan */
+  .one-cikan { position: relative; padding-block: 18vh 12vh; }
+  .yapiskan { position: sticky; top: 50vh; height: 0; z-index: 0; overflow: visible; }
+  .yapiskan .soluk-baslik { translate: 0 -50%; text-align: center; font-size: clamp(52px, 11.5vw, 190px); }
+  .one-liste { position: relative; z-index: 1; display: grid; gap: 22vh; width: min(760px, 100% - 2 * var(--kenar)); margin-inline: auto; }
+  .one-kart { display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .one-kart h3 { font-size: clamp(22px, 2.4vw, 32px); }
+  .one-kart .kart-medya { width: 100%; aspect-ratio: 16 / 9; }
+  .one-kart:hover .kart-medya img, .one-kart:hover .kart-medya video { transform: scale(1.04); }
+  .one-kart:hover .kart-medya video.hazir { opacity: 1; }
+  .one-kart .kucuk { font-weight: 600; }
+  .tum-isler { display: table; margin: 16vh auto 0; position: relative; z-index: 1; font-weight: 700; font-size: 20px; border-bottom: 2px solid currentColor; padding-bottom: 4px; transition: color .3s ease; }
+  .tum-isler span { display: inline-block; transition: transform .3s var(--egri); }
+  .tum-isler:hover { color: var(--renk-vurgu); }
+  .tum-isler:hover span { transform: translateX(6px); }
 
-  .referans { background-size: 420px; background-color: var(--renk-vurgu); color: #fff; padding-block: var(--bolum); text-align: center; }
-  .referans-etiket { margin-bottom: 40px; font-weight: 600; }
-  .referans-liste { display: grid; max-width: 900px; margin-inline: auto; }
-  .referans-liste figure { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
-  .referans-liste figure.aktif { opacity: 1; pointer-events: auto; }
-  blockquote { margin: 0 0 28px; font-size: clamp(22px, 2.8vw, 36px); font-weight: 600; line-height: 1.3; }
-  figcaption { font-size: 14px; letter-spacing: .04em; }
-  .referans-nokta { display: flex; gap: 10px; justify-content: center; margin-top: 40px; }
-  .referans-nokta button { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; background: transparent; padding: 0; cursor: pointer; }
-  .referans-nokta button.aktif { background: #fff; }
+  /* 3. yorumlar */
+  .referans { position: relative; overflow: hidden; background: var(--renk-vurgu); color: #fff; padding-block: var(--bolum); text-align: center; }
+  .referans-desen { position: absolute; inset: -15% 0; background-size: 420px; opacity: .9; }
+  .referans-ic { position: relative; display: grid; gap: clamp(64px, 10vw, 120px); max-width: 980px; }
+  .referans-etiket { font-weight: 600; margin-bottom: -40px; }
+  figure { margin: 0; }
+  blockquote { margin: 0 0 24px; font-size: clamp(24px, 3.2vw, 44px); font-weight: 600; line-height: 1.25; }
+  figcaption { letter-spacing: .04em; font-weight: 600; }
 
+  /* 4. hizmetler */
+  .hizmet-etiket { color: var(--renk-soluk); font-weight: 600; margin-bottom: 24px; }
   .hizmetler ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--renk-cizgi); }
-  .hizmetler li { position: relative; display: flex; align-items: center; justify-content: space-between; padding: clamp(24px, 4vw, 48px) 0; border-bottom: 1px solid var(--renk-cizgi); font-size: clamp(28px, 5vw, 72px); font-weight: 700; line-height: 1; }
-  .hizmet-gorsel { width: clamp(120px, 22vw, 320px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--kose); opacity: 0; transform: scale(.94); transition: opacity .4s ease, transform .4s ease; }
-  .hizmetler li:hover { color: var(--renk-vurgu); }
-  .hizmetler li:hover .hizmet-gorsel { opacity: 1; transform: none; }
-  @media (hover: none) { .hizmet-gorsel { opacity: 1; transform: none; } }
+  .hizmetler li { position: relative; border-bottom: 1px solid var(--renk-cizgi); }
+  .hizmetler li a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(24px, 4vw, 48px) 0; font-size: clamp(28px, 5.4vw, 80px); font-weight: 700; line-height: 1; transition: color .3s ease, padding .5s var(--egri); }
+  .hizmetler .ok { font-size: .6em; transition: transform .4s var(--egri); }
+  .hizmetler li:hover a { color: var(--renk-vurgu); padding-left: 16px; }
+  .hizmetler li:hover .ok { transform: translateX(-12px) rotate(-45deg); }
+  .takip-gorsel { position: absolute; left: 0; top: 0; width: clamp(180px, 20vw, 300px); pointer-events: none; z-index: 2; opacity: 0; scale: .8; transform: translate(-50%, -50%) rotate(-3deg); transition: opacity .3s ease, scale .4s var(--egri); }
+  .takip-gorsel img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--kose); }
+  .hizmetler li:hover .takip-gorsel { opacity: 1; scale: 1; }
+  @media (hover: none) { .takip-gorsel { display: none; } }
 
+  /* 5. geniş kare */
+  .genis-kare { position: relative; display: block; height: clamp(320px, 80vh, 820px); overflow: hidden; background: #111; }
+  .genis-ic { position: absolute; inset: -14% 0; }
+  .genis-ic img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--egri); }
+  .genis-kare:hover .genis-ic img { scale: 1.03; }
+  .genis-yazi { position: absolute; left: var(--kenar); bottom: 24px; color: #fff; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+
+  /* 6. logolar */
   .logolar { background: var(--renk-koyu); color: #fff; padding-block: 56px; text-align: center; overflow: hidden; }
   .logolar h2 { margin-bottom: 36px; font-weight: 600; }
   .logo-serit { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
   .logo-ic { display: flex; gap: 72px; width: max-content; align-items: center; animation: kay 40s linear infinite; }
-  .logo-ic img { height: 48px; width: auto; }
+  .logo-serit:hover .logo-ic { animation-play-state: paused; }
+  .logo-ic img { height: 48px; width: auto; opacity: .75; transition: opacity .3s ease; }
+  .logo-ic img:hover { opacity: 1; }
   @keyframes kay { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .logo-ic { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+
+  @media (max-width: 760px) {
+    .hero-yazi { bottom: 26vh; }
+    .one-liste { gap: 14vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-cerceve, .hero-video, .hero-yazi { transform: none; opacity: 1; }
+    .logo-ic { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  }
 </style>

@@ -6,8 +6,8 @@ const liste = await videolar();
 ---
 <Base title="prodüksiyon" description="Kaltfilm prodüksiyon işleri: kampanya filmleri, belgeseller, etkinlik filmleri ve kısa filmler.">
   <section class="kap liste-ust">
-    <h1 class="baslik">prodüksiyon</h1>
-    <p class="kucuk">{String(liste.length).padStart(2, '0')} proje · kampanya filmi, belgesel, etkinlik filmi, kısa film</p>
+    <h1 class="baslik satir"><span>prodüksiyon</span></h1>
+    <p class="kucuk belir">{String(liste.length).padStart(2, '0')} proje · kampanya filmi, belgesel, etkinlik filmi, kısa film</p>
   </section>
   <section class="kap izgara">
     {liste.map((v, i) => (

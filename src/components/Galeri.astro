@@ -7,13 +7,17 @@ const { images, alt } = Astro.props;
 {images.length > 0 && (
   <div class="galeri">
     {images.map((g, i) => (
-      <Image src={g} alt={`${alt} - görsel ${i + 1}`} widths={[600, 1000, 1600, 2200]} sizes={images.length > 2 && i % 3 !== 0 ? '(max-width: 760px) 100vw, 50vw' : '100vw'} class={`belir ${images.length > 2 && i % 3 !== 0 ? 'yarim' : 'tam'}`} />
+      <div class={`acil ${images.length > 2 && i % 3 !== 0 ? 'yarim' : 'tam'}`}>
+        <Image src={g} alt={`${alt} - görsel ${i + 1}`} widths={[600, 1000, 1600, 2200]} sizes={images.length > 2 && i % 3 !== 0 ? '(max-width: 760px) 100vw, 50vw' : '100vw'} />
+      </div>
     ))}
   </div>
 )}
 <style>
   .galeri { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.4vw, 20px); }
-  .galeri img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--kose); }
+  .galeri .acil { border-radius: var(--kose); }
+  .galeri img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--egri), scale 1.6s var(--egri); }
+  .galeri .acil:hover img { transform: scale(1.03); }
   .galeri .tam { grid-column: 1 / -1; }
   @media (max-width: 760px) { .galeri { grid-template-columns: 1fr; } }
 </style>
