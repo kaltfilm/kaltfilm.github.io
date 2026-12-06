@@ -1,0 +1,84 @@
+---
+// DENEME SAYFASI: buzlu cam açılışı. Google'a kapalı (noindex), menüde yok.
+import Base from '../layouts/Base.astro';
+import { ayarlar } from '../lib/site';
+const s = await ayarlar();
+---
+<Base title="deneme: buzlu cam" koyuUst noindex>
+  <section class="cam" data-cam>
+    <video src={s.heroVideo} poster={s.heroPoster.src} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="buz" aria-hidden="true"></div>
+    <div class="cam-yazi">
+      <p class="kucuk">kaltfilm · istanbul</p>
+      <h1 class="dev-yazi">(görünenin<br />ötesinde)</h1>
+      <p class="ipucu kucuk">camı silmek için imleci gezdir</p>
+    </div>
+  </section>
+  <section class="kap bolum"><p>deneme sayfası. beğenilirse ana sayfanın açılışına taşınacak.</p></section>
+</Base>
+
+<script>
+  const kutu = document.querySelector<HTMLElement>('[data-cam]');
+  if (kutu) {
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // hedef ve anlık konum (yumuşak takip)
+    let hx = innerWidth * 0.5, hy = innerHeight * 0.45, x = hx, y = hy;
+    let r = 0, hr = 0; // açıklığın yarıçapı
+    let sonHareket = 0;
+    const tasi = (cx: number, cy: number) => {
+      const b = kutu.getBoundingClientRect();
+      hx = cx - b.left; hy = cy - b.top; sonHareket = performance.now();
+    };
+    kutu.addEventListener('pointermove', (e) => tasi(e.clientX, e.clientY));
+    kutu.addEventListener('pointerdown', (e) => tasi(e.clientX, e.clientY));
+    kutu.addEventListener('pointerleave', () => { sonHareket = 0; });
+
+    let calisiyor = true;
+    new IntersectionObserver(([e]) => { calisiyor = e.isIntersecting; if (calisiyor) requestAnimationFrame(kare); }).observe(kutu);
+
+    const kare = (t: number) => {
+      if (!calisiyor) return;
+      const bos = t - sonHareket > 1400;
+      if (bos) {
+        // kimse dokunmuyorsa: açıklık yavaşça dolaşır ve küçülür, cam buğulanır
+        hx = kutu.clientWidth * (0.5 + 0.18 * Math.sin(t / 2600));
+        hy = kutu.clientHeight * (0.45 + 0.12 * Math.cos(t / 3100));
+        hr = Math.min(kutu.clientWidth, kutu.clientHeight) * 0.16;
+      } else {
+        hr = Math.min(kutu.clientWidth, kutu.clientHeight) * 0.26;
+      }
+      const k = azHareket ? 1 : 0.09;
+      x += (hx - x) * k; y += (hy - y) * k; r += (hr - r) * 0.06;
+      kutu.style.setProperty('--x', `${x.toFixed(1)}px`);
+      kutu.style.setProperty('--y', `${y.toFixed(1)}px`);
+      kutu.style.setProperty('--r', `${r.toFixed(1)}px`);
+      requestAnimationFrame(kare);
+    };
+    requestAnimationFrame(kare);
+  }
+</script>
+
+<style>
+  .cam { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #111; color: #fff; cursor: crosshair; touch-action: pan-y; }
+  .cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* buzlu cam: arkadaki videoyu bulanıklaştırır, imlecin olduğu yerde delik açılır */
+  .buz {
+    position: absolute; inset: 0;
+    background: rgba(242, 241, 234, .16);
+    -webkit-backdrop-filter: blur(22px) saturate(1.1) brightness(1.04);
+    backdrop-filter: blur(22px) saturate(1.1) brightness(1.04);
+    --delik: radial-gradient(circle var(--r, 0px) at var(--x, 50%) var(--y, 45%), transparent 0 55%, #000 100%);
+    -webkit-mask-image: var(--delik);
+    mask-image: var(--delik);
+  }
+  /* camın üstünde hafif doku */
+  .buz::after {
+    content: ''; position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .cam-yazi { position: absolute; inset: auto var(--kenar) clamp(32px, 8vh, 80px); display: grid; gap: 16px; pointer-events: none; }
+  .cam-yazi h1 { font-weight: 400; letter-spacing: -0.04em; mix-blend-mode: difference; }
+  .cam-yazi .kucuk { font-weight: 600; }
+  .ipucu { opacity: .7; }
+  @media (hover: none) { .ipucu { display: none; } }
+</style>

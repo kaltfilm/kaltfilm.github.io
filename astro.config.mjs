@@ -17,6 +17,6 @@ export default defineConfig({
   site: 'https://www.kaltfilm.com',
   trailingSlash: 'ignore',
   redirects,
-  integrations: [sitemap({ filter: (page) => !Object.keys(redirects).some((r) => page.endsWith(encodeURI(r)) || page.endsWith(encodeURI(r) + '/')) })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/deneme') && !Object.keys(redirects).some((r) => page.endsWith(encodeURI(r)) || page.endsWith(encodeURI(r) + '/')) })],
   image: { responsiveStyles: true },
 });
