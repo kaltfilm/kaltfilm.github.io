@@ -58,7 +58,9 @@ const yol = Astro.url.pathname;
     <footer class="alt">
       <div class="kap">
         <a href="/iletisim" class="dev-yazi alt-baslik harfler" aria-label="birlikte üretelim">
-          {[...'birlikte üretelim'].map((h, i) => <span aria-hidden="true" style={`--i:${i}`}>{h === ' ' ? '\u00a0' : h}</span>)}
+          {'birlikte üretelim'.split(' ').map((k, ki) => (
+            <span class="kelime" aria-hidden="true">{[...k].map((h, i) => <span class="h" style={`--i:${ki * 9 + i}`}>{h}</span>)}</span>
+          ))}
         </a>
         <ul class="sosyal">
           {s.social.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}
@@ -117,10 +119,11 @@ const yol = Astro.url.pathname;
   }
 
   .alt { padding: var(--bolum) 0 32px; }
-  .alt-baslik { font-weight: 700; display: flex; flex-wrap: wrap; overflow: hidden; padding-bottom: .08em; }
-  .alt-baslik span { display: inline-block; transition: color .3s ease, transform .3s ease; }
-  .alt-baslik:hover span { color: var(--renk-vurgu); }
-  .alt-baslik span:hover { transform: translateY(-.08em); }
+  .alt-baslik { font-weight: 700; display: flex; flex-wrap: wrap; column-gap: .28em; overflow: hidden; padding-bottom: .08em; font-size: clamp(48px, 8.6vw, 150px); }
+  .alt-baslik .kelime { display: inline-flex; white-space: nowrap; }
+  .alt-baslik .h { display: inline-block; transition: color .3s ease, transform .3s ease; }
+  .alt-baslik:hover .h { color: var(--renk-vurgu); }
+  .alt-baslik .h:hover { transform: translateY(-.08em); }
   .sosyal { display: flex; justify-content: space-between; list-style: none; padding: 0; margin: 24px 0 var(--bolum); font-weight: 600; }
   .sosyal a { color: var(--renk-vurgu); }
   .sosyal a:hover { text-decoration: underline; }

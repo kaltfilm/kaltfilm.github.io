@@ -54,7 +54,6 @@ const seritte = isler.filter((i) => i.video).slice(0, 6);
 // Tasarım masası: tüm tasarım projelerinin galeri görselleri
 const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ g, href: `/tasarim/${t.id}`, baslik: t.data.title })));
 
-const genisT = tumTasarim.find((t) => t.data.gallery.length > 1) ?? tumTasarim[0];
 ---
 <Base koyuUst>
   <ImlecArka />
@@ -123,14 +122,21 @@ const genisT = tumTasarim.find((t) => t.data.gallery.length > 1) ?? tumTasarim[0
   {refs.length > 0 && (
     <section class="referans">
       <div class="referans-desen" data-hiz="-0.12" style={`background-image:url(${desen.src})`}></div>
-      <div class="kap referans-ic">
+      <div class="kap referans-ic" data-donen>
         <h2 class="kucuk referans-etiket belir">masanın öbür tarafından</h2>
-        {refs.map((r) => (
-          <figure>
-            <blockquote class="belir">{r.data.quote}</blockquote>
-            <figcaption class="kucuk belir">{r.data.client}</figcaption>
-          </figure>
-        ))}
+        <div class="yorumlar">
+          {refs.map((r, i) => (
+            <figure class={i === 0 ? 'aktif' : ''} aria-hidden={i === 0 ? undefined : 'true'}>
+              <blockquote>{r.data.quote}</blockquote>
+              <figcaption class="kucuk">{r.data.client}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {refs.length > 1 && (
+          <div class="noktalar">
+            {refs.map((r, i) => <button type="button" class={i === 0 ? 'aktif' : ''} aria-label={`${r.data.client} yorumu`}></button>)}
+          </div>
+        )}
       </div>
     </section>
   )}
@@ -151,14 +157,6 @@ const genisT = tumTasarim.find((t) => t.data.gallery.length > 1) ?? tumTasarim[0
     </ul>
   </section>
 
-  <!-- 5. tam genişlik kare: yavaş kayar -->
-  <a class="genis-kare" href={`/tasarim/${genisT.id}`} aria-label={genisT.data.title}>
-    <div class="genis-ic" data-hiz="0.18">
-      <Image src={genisT.data.gallery[1] ?? genisT.data.cover} alt="" widths={[800, 1400, 2200]} sizes="100vw" />
-    </div>
-    <span class="genis-yazi kucuk">{genisT.data.title} · tasarım</span>
-  </a>
-
   <!-- 6. birlikte yol aldıklarımız -->
   <section class="logolar" aria-label="birlikte yol aldıklarımız">
     <h2 class="kucuk">birlikte yol aldıklarımız</h2>
@@ -171,6 +169,27 @@ const genisT = tumTasarim.find((t) => t.data.gallery.length > 1) ?? tumTasarim[0
     </div>
   </section>
 </Base>
+
+<script>
+  // Müşteri yorumları: 6 saniyede bir sıradakine geçer, üstüne gelince durur
+  const kutu = document.querySelector<HTMLElement>('[data-donen]');
+  if (kutu) {
+    const yorum = [...kutu.querySelectorAll('figure')];
+    const nokta = [...kutu.querySelectorAll('.noktalar button')];
+    let n = 0, dur = false;
+    const goster = (i: number) => {
+      n = (i + yorum.length) % yorum.length;
+      yorum.forEach((f, j) => { f.classList.toggle('aktif', j === n); f.toggleAttribute('aria-hidden', j !== n); });
+      nokta.forEach((b, j) => b.classList.toggle('aktif', j === n));
+    };
+    nokta.forEach((b, j) => b.addEventListener('click', () => goster(j)));
+    kutu.addEventListener('mouseenter', () => { dur = true; });
+    kutu.addEventListener('mouseleave', () => { dur = false; });
+    if (yorum.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!dur && !document.hidden) goster(n + 1); }, 6000);
+    }
+  }
+</script>
 
 <style>
   /* 1. açılış */
@@ -229,9 +248,16 @@ const genisT = tumTasarim.find((t) => t.data.gallery.length > 1) ?? tumTasarim[0
   /* 3. yorumlar */
   .referans { position: relative; overflow: hidden; background: var(--renk-vurgu); color: #fff; padding-block: var(--bolum); text-align: center; }
   .referans-desen { position: absolute; inset: -15% 0; background-size: cover; background-position: center; opacity: .9; }
-  .referans-ic { position: relative; display: grid; gap: clamp(64px, 10vw, 120px); max-width: 980px; }
-  .referans-etiket { font-weight: 600; margin-bottom: -40px; }
+  .referans-ic { position: relative; display: grid; gap: 40px; max-width: 980px; }
+  .referans-etiket { font-weight: 600; }
+  /* yorumlar üst üste durur, sırayla belirir */
+  .yorumlar { display: grid; }
+  .yorumlar figure { grid-area: 1 / 1; align-self: center; opacity: 0; translate: 0 16px; transition: opacity .7s ease, translate .9s var(--egri); pointer-events: none; }
+  .yorumlar figure.aktif { opacity: 1; translate: 0 0; pointer-events: auto; }
   .referans blockquote { text-wrap: balance; }
+  .noktalar { display: flex; justify-content: center; gap: 10px; }
+  .noktalar button { width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: rgba(255,255,255,.4); cursor: pointer; transition: background .3s ease, width .4s var(--egri); }
+  .noktalar button.aktif { background: #fff; width: 48px; }
   figure { margin: 0; }
   blockquote { margin: 0 0 24px; font-size: clamp(24px, 3.2vw, 44px); font-weight: 600; line-height: 1.25; }
   figcaption { letter-spacing: .04em; font-weight: 600; }
@@ -248,13 +274,6 @@ const genisT = tumTasarim.find((t) => t.data.gallery.length > 1) ?? tumTasarim[0
   .takip-gorsel img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--kose); }
   .hizmetler li:hover .takip-gorsel { opacity: 1; scale: 1; }
   @media (hover: none) { .takip-gorsel { display: none; } }
-
-  /* 5. geniş kare */
-  .genis-kare { position: relative; display: block; height: clamp(320px, 80vh, 820px); overflow: hidden; background: #111; }
-  .genis-ic { position: absolute; inset: -14% 0; }
-  .genis-ic img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--egri); }
-  .genis-kare:hover .genis-ic img { scale: 1.03; }
-  .genis-yazi { position: absolute; left: var(--kenar); bottom: 24px; color: #fff; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 
   /* 6. logolar */
   .logolar { background: var(--renk-koyu); color: #fff; padding-block: 56px; text-align: center; overflow: hidden; }

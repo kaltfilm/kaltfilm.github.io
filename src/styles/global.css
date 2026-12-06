@@ -74,14 +74,14 @@ button, input, textarea { font: inherit; text-transform: none; }
 .js .satir.gorundu > span { translate: 0 0; }
 .js .satir:nth-child(2) > span { transition-delay: .08s; }
 
-.js .harfler > span { translate: 0 105%; transition: translate .9s var(--egri) calc(var(--i, 0) * 28ms), color .3s ease, transform .3s ease; }
-.js .harfler.gorundu > span { translate: 0 0; }
+.js .harfler .h { translate: 0 105%; transition: translate .9s var(--egri) calc(var(--i, 0) * 28ms), color .3s ease, transform .3s ease; }
+.js .harfler.gorundu .h { translate: 0 0; }
 
 [data-kelimeler] span { opacity: .18; transition: opacity .35s ease; }
 [data-kelimeler] span.yandi { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .belir, .js .satir > span, .js .harfler > span { opacity: 1; translate: none; transition: none; }
+  .js .belir, .js .satir > span, .js .harfler .h { opacity: 1; translate: none; transition: none; }
   .js .acil { clip-path: none; }
   .js .acil > img { scale: 1; }
   [data-kelimeler] span { opacity: 1; }
