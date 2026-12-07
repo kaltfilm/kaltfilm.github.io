@@ -4,13 +4,14 @@ Siteyi değiştirmenin iki yolu var. Hangisini kullanacağın, ne değiştirece�
 
 | Ne yapacaksın? | Yol |
 |---|---|
-| Yeni proje eklemek, görsel/yazı/sıra değiştirmek, proje gizlemek | **1. Panel** (kod yok, tarayıcıdan) |
+| Yeni proje eklemek (tasarım, prodüksiyon, yapay zeka), görsel/yazı/sıra değiştirmek, proje gizlemek | **1. Panel** (kod yok, tarayıcıdan) |
 | Ekip, müşteri logosu, yorum, kariyer ilanı, e-posta, sosyal medya linki | **1. Panel** |
 | Ana sayfa başlığı, açılış videosu, hakkımızda metni | **1. Panel** → Genel ayarlar |
 | Renk, yazı tipi, boşluk, sayfa düzeni, yeni bölüm, yeni sayfa, animasyon | **2. Claude ile** |
 | Panelde olmayan her şey | **2. Claude ile** |
 
-Site adresi: **https://www.kaltfilm.com** (geçiş tamamlanana kadar test adresi: https://kaltfilm.github.io)
+Site adresi: **https://www.kaltfilm.com**
+Panel: **https://app.pagescms.org**
 
 ---
 
@@ -30,13 +31,20 @@ Site adresi: **https://www.kaltfilm.com** (geçiş tamamlanana kadar test adresi
 4. Site **2-3 dakika** içinde kendiliğinden güncellenir. Sayfayı yenileyip kontrol et.
 
 ### Yeni proje eklemek
-- **Prodüksiyon projeleri** ya da **Tasarım projeleri** → **Add an entry**.
+- **Prodüksiyon projeleri**, **Tasarım projeleri** ya da **Yapay zeka işleri** → **Add an entry**.
 - **Proje adı**: küçük harfle yazabilirsin, sitede zaten küçük harf görünür.
 - **Sıra**: küçük sayı önce gelir. Yeni projeyi en başa almak için 0 yaz.
 - **Kapak görseli** zorunlu. **Galeri**ye istediğin kadar görsel ekle, sürükleyerek sırala.
 - Prodüksiyonda **YouTube linki**ni yapıştır, filmin kendisi oradan oynar.
-- **Ana sayfada göster** işaretlenirse proje ana sayfada da çıkar (3 proje ideal).
+- **Ana sayfada göster** işaretlenirse proje ana sayfadaki "elimizden çıkanlar" ızgarasına girer. Tasarımda hiçbiri işaretli değilse ilk 6 tasarım projesi gösterilir.
+- Ana sayfada kartın köşesinde türüne göre küçük bir etiket çıkar: tasarım **masadan**, film **setten**, yapay zeka işleri **kamerasız / hayalden / el ele**.
 - **Google açıklaması**: Google aramada görünen 1-2 cümle. Boş bırakırsan metnin başından alınır. Doldurmak daha iyi.
+
+### Yapay zeka işleri
+- **Tür** seç: **AI film** (sayfada "kamerasız filmler" bölümü), **AI reklam** ("hayalden vitrine"), **Yapay zeka destekli proje** ("makineyle el ele", örneğin Avosist).
+- **Kullanılan araçlar**: örneğin `blender, seedance 2.5, elevenlabs`. Proje sayfasında görünür.
+- **YouTube linki** varsa film sayfada oynar. YouTube'da değilse (Instagram, canlı ürün) **Proje linki**ne yapıştır, sayfada "projeyi aç →" düğmesi çıkar.
+- Bir türde hiç iş yoksa o bölüm sayfada görünmez.
 
 ### Projeyi kaldırmak
 Silmek yerine **Gizle** kutusunu işaretle. Sitede görünmez ama kaybolmaz, istersen geri açarsın.
