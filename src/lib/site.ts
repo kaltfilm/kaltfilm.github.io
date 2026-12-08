@@ -15,7 +15,7 @@ export const yapayZeka = async () => sirala(await getCollection('yapayzeka', (e)
 export const yzTur = {
   film: { baslik: 'AI film', cip: 'AI film', ad: 'ai film' },
   reklam: { baslik: 'AI film', cip: 'AI film', ad: 'ai reklam' },
-  proje: { baslik: 'makineyle el ele', cip: 'el ele', ad: 'yapay zeka destekli proje' },
+  proje: { baslik: 'yapay zekayla el ele', cip: 'el ele', ad: 'yapay zeka destekli proje' },
 } as const;
 export const bloglar = async () => (await getCollection('blog', (e) => !e.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 export const tarih = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });

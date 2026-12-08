@@ -71,7 +71,7 @@ content:
           values:
             - { value: film, label: "AI film" }
             - { value: reklam, label: "AI reklam" }
-            - { value: proje, label: "Yapay zeka destekli proje (makineyle el ele)" }
+            - { value: proje, label: "Yapay zeka destekli proje (yapay zekayla el ele)" }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
       - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }

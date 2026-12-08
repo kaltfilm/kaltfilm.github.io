@@ -41,7 +41,7 @@ Panel: **https://app.pagescms.org**
 - **Google açıklaması**: Google aramada görünen 1-2 cümle. Boş bırakırsan metnin başından alınır. Doldurmak daha iyi.
 
 ### Yapay zeka işleri
-- **Tür** seç: **AI film** ya da **AI reklam** (ikisi de sayfada "AI film" bölümünde görünür), **Yapay zeka destekli proje** ("makineyle el ele" bölümü, örneğin Avosist).
+- **Tür** seç: **AI film** ya da **AI reklam** (ikisi de sayfada "AI film" bölümünde görünür), **Yapay zeka destekli proje** ("yapay zekayla el ele" bölümü, örneğin Avosist).
 - **Kullanılan araçlar**: örneğin `blender, seedance 2.5, elevenlabs`. Proje sayfasında görünür.
 - **YouTube linki** varsa film sayfada oynar. YouTube'da değilse (Instagram, canlı ürün) **Proje linki**ne yapıştır, sayfada "projeyi aç →" düğmesi çıkar.
 - Bir türde hiç iş yoksa o bölüm sayfada görünmez.
