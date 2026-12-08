@@ -67,11 +67,14 @@ const yol = Astro.url.pathname;
         <button class="menu-dugme" aria-expanded="false" aria-controls="mobil-menu">menü</button>
       </div>
       <div id="mobil-menu" class="mobil-menu" hidden>
-        {menu.map((m) => (
-          <Fragment>
-            <a href={m.href} class={m.ayri ? 'ayri' : undefined}>{m.label}</a>
-            {m.alt?.map((a) => <a href={a.href} class="alt-link">{a.label}</a>)}
-          </Fragment>
+        {menu.map((m) => m.alt ? (
+          <details class="mobil-alt">
+            <summary>{m.label} <span class="ok" aria-hidden="true">▾</span></summary>
+            <a href={m.href} class="alt-link">tüm hizmetler</a>
+            {m.alt.map((a) => <a href={a.href} class="alt-link">{a.label}</a>)}
+          </details>
+        ) : (
+          <a href={m.href} class={m.ayri ? 'ayri' : undefined}>{m.label}</a>
         ))}
       </div>
     </header>
@@ -152,12 +155,19 @@ const yol = Astro.url.pathname;
   nav .alt-menu { position: absolute; top: 100%; left: -16px; display: grid; gap: 10px; min-width: 230px; margin: 0; padding: 18px 16px 16px; list-style: none; background: var(--renk-zemin); color: var(--renk-yazi); border-radius: 6px; box-shadow: 0 12px 32px rgba(0, 0, 0, .08); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
   nav .acilir:hover .alt-menu, nav .acilir:focus-within .alt-menu { opacity: 1; visibility: visible; transform: none; }
   nav .alt-menu a { white-space: nowrap; }
-  .mobil-menu .alt-link { font-size: 24px; font-weight: 600; padding-left: 18px; color: var(--renk-soluk); }
+  .mobil-menu .alt-link { display: block; font-size: 24px; font-weight: 600; padding: 4px 0 4px 18px; color: var(--renk-soluk); }
+  .mobil-alt summary { list-style: none; cursor: pointer; }
+  .mobil-alt summary::-webkit-details-marker { display: none; }
+  .mobil-alt .ok { display: inline-block; font-size: .5em; vertical-align: middle; transition: transform .3s ease; }
+  .mobil-alt[open] .ok { transform: rotate(180deg); }
+  .mobil-alt[open] summary { margin-bottom: 6px; }
   .alt-baslik { font-weight: 700; display: flex; flex-wrap: wrap; column-gap: .28em; overflow: hidden; padding-bottom: .08em; font-size: clamp(48px, 8.6vw, 150px); }
   .alt-baslik .kelime { display: inline-flex; white-space: nowrap; }
   .alt-baslik .h { display: inline-block; transition: color .3s ease, transform .3s ease; }
-  .alt-baslik:hover .h { color: var(--renk-vurgu); }
-  .alt-baslik .h:hover { transform: translateY(-.08em); }
+  @media (hover: hover) {
+    .alt-baslik:hover .h { color: var(--renk-vurgu); }
+    .alt-baslik .h:hover { transform: translateY(-.08em); }
+  }
   .sosyal { display: flex; justify-content: space-between; list-style: none; padding: 0; margin: 24px 0 var(--bolum); font-weight: 600; }
   .sosyal a { color: var(--renk-vurgu); }
   .sosyal a:hover { text-decoration: underline; }
