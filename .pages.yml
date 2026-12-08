@@ -100,6 +100,14 @@ content:
       - { name: date, label: Tarih, type: date, required: true }
       - { name: description, label: Kısa özet (Google'da görünür), type: text, description: "1-2 cümle, 155 karakteri geçmesin." }
       - { name: author, label: Yazar, type: string, default: Kaltfilm }
+      - name: category
+        label: Bölüm
+        type: select
+        default: ekip
+        options:
+          values:
+            - { value: ekip, label: "Masadan notlar (ekip yazıları)" }
+            - { value: stajyer, label: "Stajyer yazıları" }
       - { name: draft, label: Taslak (sitede görünmesin), type: boolean, default: false }
       - { name: cover, label: Kapak görseli, type: image }
       - { name: body, label: Yazı, type: rich-text }

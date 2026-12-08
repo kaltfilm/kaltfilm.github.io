@@ -15,13 +15,13 @@ const s = await ayarlar();
 type Oge = { href: string; label: string; ayri?: boolean; alt?: { href: string; label: string }[] };
 const menu: Oge[] = [
   { href: '/hizmetler', label: 'hizmetler', alt: [
-    { href: '/tasarim', label: 'tasarım' },
     { href: '/marka-kimligi', label: 'marka kimliği ve branding' },
+    { href: '/sosyal-medya', label: 'sosyal medya yönetimi' },
     { href: '/produksiyon', label: 'film ve prodüksiyon' },
+    { href: '/kampanyalar', label: 'kampanya ve konsept' },
+    { href: '/tasarim', label: 'tasarım' },
     { href: '/animasyon', label: 'animasyon' },
     { href: '/fotograf', label: 'fotoğraf' },
-    { href: '/sosyal-medya', label: 'sosyal medya yönetimi' },
-    { href: '/kampanyalar', label: 'kampanya ve konsept' },
   ] },
   { href: '/yapay-zeka', label: 'yapay zeka' },
   { href: '/blog', label: 'blog' },
@@ -70,8 +70,8 @@ const yol = Astro.url.pathname;
         {menu.map((m) => m.alt ? (
           <details class="mobil-alt">
             <summary>{m.label} <span class="ok" aria-hidden="true">▾</span></summary>
-            <a href={m.href} class="alt-link">tüm hizmetler</a>
             {m.alt.map((a) => <a href={a.href} class="alt-link">{a.label}</a>)}
+            <a href={m.href} class="alt-link">tüm hizmetler →</a>
           </details>
         ) : (
           <a href={m.href} class={m.ayri ? 'ayri' : undefined}>{m.label}</a>

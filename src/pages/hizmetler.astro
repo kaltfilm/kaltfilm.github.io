@@ -4,14 +4,14 @@ import Base from '../layouts/Base.astro';
 import Harfler from '../components/Harfler.astro';
 
 const hizmetler = [
-  { ad: 'tasarım', href: '/tasarim', not: 'marka kimliği, kampanya ve görsel iletişim tasarımı, faaliyet raporu, etkinlik ve yayın tasarımı' },
-  { ad: 'marka kimliği ve branding', href: '/marka-kimligi', not: 'marka stratejisi, logo ve kurumsal kimlik, renk ve tipografi, marka kılavuzu' },
-  { ad: 'film ve prodüksiyon', href: '/produksiyon', not: 'kampanya filmi, reklam filmi, belgesel, etkinlik filmi ve kısa film' },
-  { ad: 'animasyon', href: '/animasyon', not: '2d animasyon, motion graphics, açıklayıcı video, logo ve jenerik animasyonu' },
-  { ad: 'fotoğraf', href: '/fotograf', not: 'ürün, etkinlik, portre, ekip ve kurumsal fotoğraf çekimi' },
-  { ad: 'sosyal medya yönetimi', href: '/sosyal-medya', not: 'strateji, içerik planı, reels ve kısa video, post ve carousel tasarımı, hesap yönetimi' },
-  { ad: 'kampanya ve konsept', href: '/kampanyalar', not: 'kampanya fikri, kampanya filmi, kampanya tasarımı ve her mecraya uyarlama' },
-  { ad: 'yapay zeka', href: '/yapay-zeka', not: 'AI film, AI reklam ve yapay zeka destekli projeler' },
+  { ad: 'marka kimliği ve branding', href: '/marka-kimligi', not: 'markanızın kim olduğunu, nasıl göründüğünü ve nasıl konuştuğunu birlikte buluyoruz. stratejiden logoya, renk ve tipografiden marka kılavuzuna kadar her mecrada tutarlı bir kimlik kuruyoruz.' },
+  { ad: 'sosyal medya yönetimi', href: '/sosyal-medya', not: 'stratejiden içerik takvimine, reels çekiminden carousel tasarımına kadar hesaplarınızı uçtan uca yönetiyoruz. her paylaşımın bir fikri olsun, her ay ne işe yaradığını raporla görelim.' },
+  { ad: 'film ve prodüksiyon', href: '/produksiyon', not: 'kampanya ve reklam filmlerinden belgesellere, etkinlik filmlerinden kısa filmlere kadar senaryodan kurguya bütün süreci üstleniyoruz. çekimi kendi ekibimizle yapıyor, her mecraya uygun teslim ediyoruz.' },
+  { ad: 'kampanya ve konsept', href: '/kampanyalar', not: 'bir kampanyayı tek bir fikirden başlatıp filmi, görselleri, sosyal medyası ve basılı işleriyle her mecrada aynı hikayeyi anlatır hâle getiriyoruz. sivil toplumdan markalara anlamı olan kampanyalar kuruyoruz.' },
+  { ad: 'tasarım', href: '/tasarim', not: 'afişten faaliyet raporuna, ajandadan sergi alanına kadar basılı ve dijital her işte markanızın dilini kuruyoruz. etkinlik, yayın ve görsel iletişim tasarımını fikirle başlatıp baskıya kadar götürüyoruz.' },
+  { ad: 'animasyon', href: '/animasyon', not: 'anlatması zor olanı hareketle anlatıyoruz. 2d animasyon, motion graphics, açıklayıcı videolar, logo ve jenerik animasyonlarıyla fikirleri akılda kalır hâle getiriyoruz.' },
+  { ad: 'fotoğraf', href: '/fotograf', not: 'ürünlerinizi, ekibinizi, mekanınızı ve etkinliklerinizi markanızın diliyle fotoğraflıyoruz. stüdyoda ya da yerinde çekiyor, rötuşlayıp sosyal medyaya, web sitesine ve baskıya hazır teslim ediyoruz.' },
+  { ad: 'yapay zeka', href: '/yapay-zeka', not: 'her planı önce previzle kurup yapay zekayla film ve reklam üretiyoruz. ai film, ai reklam ve yapay zeka destekli dijital projelerle kameranın gidemediği yerlere gidiyoruz.' },
 ];
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'ItemList', name: 'Kaltfilm hizmetleri',
@@ -44,10 +44,10 @@ const jsonLd = [{
   .liste { padding-bottom: clamp(48px, 8vw, 120px); }
   .liste ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--renk-cizgi); }
   .liste li { border-bottom: 1px solid var(--renk-cizgi); }
-  .liste a { display: grid; grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1fr) auto; align-items: baseline; gap: 24px; padding: clamp(22px, 3vw, 40px) 0; transition: color .3s ease, padding .5s var(--egri); }
+  .liste a { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: baseline; gap: 24px; padding: clamp(22px, 3vw, 40px) 0; transition: color .3s ease, padding .5s var(--egri); }
   .no { color: var(--renk-vurgu); font-weight: 700; }
   .ad { font-size: clamp(28px, 4.4vw, 64px); font-weight: 700; line-height: 1; }
-  .not { color: var(--renk-soluk); }
+  .not { color: var(--renk-soluk); line-height: 1.5; max-width: 56ch; }
   .ok { font-size: clamp(24px, 3vw, 40px); transition: transform .4s var(--egri); }
   .liste a:hover { color: var(--renk-vurgu); padding-left: 12px; }
   .liste a:hover .ok { transform: translateX(8px); }

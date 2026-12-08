@@ -70,6 +70,7 @@ const blog = defineCollection({
       date: z.coerce.date(),
       description: z.string().default(''),
       author: z.string().default('Kaltfilm'),
+      category: z.enum(['ekip', 'stajyer']).default('ekip'),
       draft: z.boolean().default(false),
       cover: image().optional(),
     }),

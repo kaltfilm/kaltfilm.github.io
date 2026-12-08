@@ -13,13 +13,13 @@ const og = await getImage({ src: image, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
 // Google ve yapay zeka araçları için şirket kartı: kim, nerede, ne yapar
 const hizmetler: [string, string][] = [
-  ['Grafik tasarım', '/tasarim/'],
   ['Marka kimliği ve branding', '/marka-kimligi/'],
-  ['Animasyon ve motion graphics', '/animasyon/'],
-  ['Fotoğraf çekimi', '/fotograf/'],
-  ['Kampanya tasarımı ve kampanya filmi', '/kampanyalar/'],
   ['Sosyal medya yönetimi ve içerik üretimi', '/sosyal-medya/'],
   ['Film ve video prodüksiyon', '/produksiyon/'],
+  ['Kampanya tasarımı ve kampanya filmi', '/kampanyalar/'],
+  ['Grafik tasarım', '/tasarim/'],
+  ['Animasyon ve motion graphics', '/animasyon/'],
+  ['Fotoğraf çekimi', '/fotograf/'],
   ['Yapay zeka ile film ve reklam üretimi', '/yapay-zeka/'],
 ];
 const org = {

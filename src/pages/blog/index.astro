@@ -4,33 +4,42 @@ import Base from '../../layouts/Base.astro';
 import Harfler from '../../components/Harfler.astro';
 import { bloglar, tarih, ozet } from '../../lib/site';
 const yazilar = await bloglar();
+// İki bölüm: ekibin yazıları ve stajyerlerin yazıları (panelde "Bölüm" alanı)
+const bolumler = [
+  { k: 'ekip', baslik: 'masadan notlar', bos: 'ilk yazılar yolda.', yazilar: yazilar.filter((y) => y.data.category === 'ekip') },
+  { k: 'stajyer', baslik: 'stajyer yazıları', bos: 'stajyerlerimizin ilk yazıları yakında burada.', yazilar: yazilar.filter((y) => y.data.category === 'stajyer') },
+];
 ---
-<Base title="Blog: tasarım, film, sosyal medya ve yapay zeka üzerine" description="Kaltfilm blog: tasarım, marka kimliği, film prodüksiyon, sosyal medya, kampanya ve yapay zeka üzerine yazılar.">
+<Base title="Blog: tasarım, film, sosyal medya ve yapay zeka üzerine" description="Kaltfilm blog: ekibimizin ve stajyerlerimizin tasarım, marka kimliği, film prodüksiyon, sosyal medya, kampanya ve yapay zeka üzerine yazıları.">
   <section class="kap ust">
-    <p class="kucuk belir etiket-ust">blog</p>
-    <h1 class="baslik"><span class="satir"><span><Harfler yazi="masadan notlar" /></span></span></h1>
+    <p class="kucuk belir etiket-ust">masadan notlar, stajyer yazıları</p>
+    <h1 class="baslik"><span class="satir"><span><Harfler yazi="blog" /></span></span></h1>
   </section>
-  <section class="kap liste">
-    {yazilar.length ? (
-      <ul>
-        {yazilar.map((y) => (
-          <li class="belir">
-            <a href={`/blog/${y.id}`}>
-              {y.data.cover && <Image src={y.data.cover} alt={y.data.title} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 30vw" />}
-              <span class="kucuk tarih">{tarih(y.data.date)}</span>
-              <span class="ad">{y.data.title}</span>
-              <span class="not">{y.data.description || ozet(y.body || '', 140)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    ) : <p class="bos belir">ilk yazılar yolda.</p>}
-  </section>
+  {bolumler.map((b) => (
+    <section class="kap liste" id={b.k}>
+      <h2 class="kucuk bolum-baslik belir">{b.baslik}</h2>
+      {b.yazilar.length ? (
+        <ul>
+          {b.yazilar.map((y) => (
+            <li class="belir">
+              <a href={`/blog/${y.id}`}>
+                {y.data.cover && <Image src={y.data.cover} alt={y.data.title} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 30vw" />}
+                <span class="kucuk tarih">{tarih(y.data.date)} · {y.data.author}</span>
+                <span class="ad">{y.data.title}</span>
+                <span class="not">{y.data.description || ozet(y.body || '', 140)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="bos belir">{b.bos}</p>}
+    </section>
+  ))}
 </Base>
 <style>
   .ust { padding-block: clamp(40px, 8vw, 100px) clamp(24px, 3vw, 40px); }
   .etiket-ust { color: var(--renk-vurgu); font-weight: 700; margin-bottom: 16px; }
-  .liste { padding-bottom: clamp(48px, 8vw, 120px); }
+  .liste { padding-bottom: clamp(48px, 7vw, 96px); }
+  .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }
   .liste ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 4vw, 48px); }
   .liste a { display: grid; gap: 10px; }
   .liste img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
@@ -38,5 +47,5 @@ const yazilar = await bloglar();
   .ad { font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.1; transition: color .3s ease; }
   .liste a:hover .ad { color: var(--renk-vurgu); }
   .not { color: var(--renk-soluk); }
-  .bos { color: var(--renk-soluk); font-size: clamp(20px, 2vw, 28px); }
+  .bos { color: var(--renk-soluk); font-size: clamp(18px, 1.6vw, 22px); }
 </style>
