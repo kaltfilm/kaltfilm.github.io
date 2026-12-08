@@ -4,8 +4,13 @@ import Base from '../../layouts/Base.astro';
 import ProjeKart from '../../components/ProjeKart.astro';
 import { yapayZeka, yzTur } from '../../lib/site';
 const liste = await yapayZeka();
-const bolumler = (Object.keys(yzTur) as (keyof typeof yzTur)[])
-  .map((k) => ({ k, ...yzTur[k], isler: liste.filter((y) => y.data.kind === k) }))
+// Aynı başlığı taşıyan türler (AI film ve AI reklam) tek bölümde toplanır
+const basliklar = [...new Set(Object.values(yzTur).map((t) => t.baslik))];
+const bolumler = basliklar
+  .map((baslik) => {
+    const turler = (Object.keys(yzTur) as (keyof typeof yzTur)[]).filter((k) => yzTur[k].baslik === baslik);
+    return { k: turler[0], baslik, isler: liste.filter((y) => turler.includes(y.data.kind)) };
+  })
   .filter((b) => b.isler.length);
 ---
 <Base title="yapay zeka" description="Kaltfilm yapay zeka işleri: AI filmler, AI reklamlar ve yapay zeka desteğiyle geliştirilen projeler.">
@@ -30,7 +35,7 @@ const bolumler = (Object.keys(yzTur) as (keyof typeof yzTur)[])
       <h2 class="kucuk bolum-baslik belir">{b.baslik}</h2>
       <div class="izgara">
         {b.isler.map((y, i) => (
-          <ProjeKart href={`/yapay-zeka/${y.id}`} title={y.data.title} meta={[b.ad, y.data.year].filter(Boolean).join(' · ')} cover={y.data.cover} preview={y.data.previewVideo} eager={i < 2} />
+          <ProjeKart href={`/yapay-zeka/${y.id}`} title={y.data.title} meta={[yzTur[y.data.kind].ad, y.data.year].filter(Boolean).join(' · ')} cover={y.data.cover} preview={y.data.previewVideo} eager={i < 2} />
         ))}
       </div>
     </section>
@@ -51,6 +56,7 @@ const bolumler = (Object.keys(yzTur) as (keyof typeof yzTur)[])
   .rozet .nokta { width: 8px; height: 8px; border-radius: 50%; background: var(--renk-vurgu); }
   .atla { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; }
   .atla a { font-weight: 700; }
+  .atla a, .bolum-baslik { text-transform: none; }
   .atla a:hover { color: var(--renk-vurgu); }
   .bolum { padding-bottom: clamp(48px, 7vw, 96px); scroll-margin-top: 100px; }
   .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }

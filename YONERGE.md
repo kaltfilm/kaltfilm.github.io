@@ -37,11 +37,11 @@ Panel: **https://app.pagescms.org**
 - **Kapak görseli** zorunlu. **Galeri**ye istediğin kadar görsel ekle, sürükleyerek sırala.
 - Prodüksiyonda **YouTube linki**ni yapıştır, filmin kendisi oradan oynar.
 - **Ana sayfada göster** işaretlenirse proje ana sayfadaki "elimizden çıkanlar" ızgarasına girer. Tasarımda hiçbiri işaretli değilse ilk 6 tasarım projesi gösterilir.
-- Ana sayfada kartın köşesinde türüne göre küçük bir etiket çıkar: tasarım **masadan**, film **setten**, yapay zeka işleri **kamerasız / hayalden / el ele**.
+- Ana sayfada kartın köşesinde türüne göre küçük bir etiket çıkar: tasarım **masadan**, film **setten**, AI film ve AI reklam **AI film**, yapay zeka destekli projeler **el ele**.
 - **Google açıklaması**: Google aramada görünen 1-2 cümle. Boş bırakırsan metnin başından alınır. Doldurmak daha iyi.
 
 ### Yapay zeka işleri
-- **Tür** seç: **AI film** (sayfada "kamerasız filmler" bölümü), **AI reklam** ("hayalden vitrine"), **Yapay zeka destekli proje** ("makineyle el ele", örneğin Avosist).
+- **Tür** seç: **AI film** ya da **AI reklam** (ikisi de sayfada "AI film" bölümünde görünür), **Yapay zeka destekli proje** ("makineyle el ele" bölümü, örneğin Avosist).
 - **Kullanılan araçlar**: örneğin `blender, seedance 2.5, elevenlabs`. Proje sayfasında görünür.
 - **YouTube linki** varsa film sayfada oynar. YouTube'da değilse (Instagram, canlı ürün) **Proje linki**ne yapıştır, sayfada "projeyi aç →" düğmesi çıkar.
 - Bir türde hiç iş yoksa o bölüm sayfada görünmez.

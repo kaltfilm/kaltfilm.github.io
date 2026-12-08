@@ -67,8 +67,8 @@ content:
         default: film
         options:
           values:
-            - { value: film, label: "AI film (kamerasız filmler)" }
-            - { value: reklam, label: "AI reklam (hayalden vitrine)" }
+            - { value: film, label: "AI film" }
+            - { value: reklam, label: "AI reklam" }
             - { value: proje, label: "Yapay zeka destekli proje (makineyle el ele)" }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
