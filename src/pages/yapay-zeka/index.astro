@@ -3,7 +3,6 @@ import Harfler from '../../components/Harfler.astro';
 import Base from '../../layouts/Base.astro';
 import ProjeKart from '../../components/ProjeKart.astro';
 import { yapayZeka, yzTur } from '../../lib/site';
-import ClaudeLogo from '../../components/ClaudeLogo.astro';
 const liste = await yapayZeka();
 // Aynı başlığı taşıyan türler (AI film ve AI reklam) tek bölümde toplanır
 const basliklar = [...new Set(Object.values(yzTur).map((t) => t.baslik))];
@@ -23,7 +22,8 @@ const bolumler = basliklar
     <div class="ust-alt belir">
       <p class="kucuk">ai filmler, ai reklamlar ve yapay zekayla büyüttüğümüz projeler. fikir bizden, makine yanımızda.</p>
       <a class="rozet" href="https://www.claude.com/programs/startups" target="_blank" rel="noopener" title="Anthropic'in Claude Startups programı">
-        <ClaudeLogo />
+        {/* Logo, Anthropic'in yazılı onayı gelene kadar kullanılmıyor (marka kuralları). Onay gelince <ClaudeLogo /> geri konur. */}
+        <span class="rozet-marka">Claude</span>
         <span class="rozet-yazi"><span class="rozet-ad">Startups</span><span class="rozet-alt">programı üyesi</span></span>
       </a>
     </div>
@@ -60,6 +60,7 @@ const bolumler = basliklar
   .rozet { display: inline-flex; align-items: center; gap: 14px; padding: 12px 16px; background: #faf9f5; color: #141413; border: 1px solid rgba(20, 20, 19, .18); border-radius: 4px; text-transform: none; transition: border-color .3s ease; }
   .rozet:hover { border-color: #141413; }
   .rozet :global(.claude-logo) { height: 22px; width: auto; display: block; }
+  .rozet-marka { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; line-height: 1; }
   .rozet-yazi { display: grid; line-height: 1.1; padding-left: 14px; border-left: 1px solid rgba(20, 20, 19, .18); }
   .rozet-ad { font-weight: 700; font-size: 15px; }
   .rozet-alt { font-size: 12px; color: #5e5d59; }
