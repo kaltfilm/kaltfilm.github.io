@@ -11,10 +11,20 @@ import { ayarlar } from '../lib/site';
 interface Props { title?: string; description?: string; image?: ImageMetadata; type?: string; jsonLd?: object[]; koyuUst?: boolean; noindex?: boolean }
 const { koyuUst = false, ...seo } = Astro.props;
 const s = await ayarlar();
-const menu = [
-  { href: '/tasarim', label: 'tasarım' },
-  { href: '/produksiyon', label: 'prodüksiyon' },
+// "hizmetler" açılır menü: üstüne gelince alt sayfalar görünür, mobilde alt alta listelenir
+type Oge = { href: string; label: string; ayri?: boolean; alt?: { href: string; label: string }[] };
+const menu: Oge[] = [
+  { href: '/hizmetler', label: 'hizmetler', alt: [
+    { href: '/tasarim', label: 'tasarım' },
+    { href: '/marka-kimligi', label: 'marka kimliği ve branding' },
+    { href: '/produksiyon', label: 'film ve prodüksiyon' },
+    { href: '/animasyon', label: 'animasyon' },
+    { href: '/fotograf', label: 'fotoğraf' },
+    { href: '/sosyal-medya', label: 'sosyal medya yönetimi' },
+    { href: '/kampanyalar', label: 'kampanya ve konsept' },
+  ] },
   { href: '/yapay-zeka', label: 'yapay zeka' },
+  { href: '/blog', label: 'blog' },
   { href: '/hakkimizda', label: 'hakkımızda' },
   { href: '/iletisim', label: 'iletişim' },
   { href: '/kariyer', label: 'kariyer', ayri: true },
@@ -42,7 +52,14 @@ const yol = Astro.url.pathname;
         <nav aria-label="ana menü">
           <ul>
             {menu.map((m) => (
-              <li class={m.ayri ? 'ayri' : undefined}><a href={m.href} aria-current={yol.startsWith(m.href) ? 'page' : undefined}>{m.label}</a></li>
+              <li class:list={[{ ayri: m.ayri, acilir: m.alt }]}>
+                <a href={m.href} aria-current={[m, ...(m.alt ?? [])].some((x) => yol.startsWith(x.href)) ? 'page' : undefined}>{m.label}{m.alt && <span class="ok" aria-hidden="true"> ▾</span>}</a>
+                {m.alt && (
+                  <ul class="alt-menu">
+                    {m.alt.map((a) => <li><a href={a.href} aria-current={yol.startsWith(a.href) ? 'page' : undefined}>{a.label}</a></li>)}
+                  </ul>
+                )}
+              </li>
             ))}
           </ul>
         </nav>
@@ -50,7 +67,12 @@ const yol = Astro.url.pathname;
         <button class="menu-dugme" aria-expanded="false" aria-controls="mobil-menu">menü</button>
       </div>
       <div id="mobil-menu" class="mobil-menu" hidden>
-        {menu.map((m) => <a href={m.href} class={m.ayri ? 'ayri' : undefined}>{m.label}</a>)}
+        {menu.map((m) => (
+          <Fragment>
+            <a href={m.href} class={m.ayri ? 'ayri' : undefined}>{m.label}</a>
+            {m.alt?.map((a) => <a href={a.href} class="alt-link">{a.label}</a>)}
+          </Fragment>
+        ))}
       </div>
     </header>
 
@@ -124,6 +146,13 @@ const yol = Astro.url.pathname;
   .alt { padding: var(--bolum) 0 32px; }
   /* kariyer menüde ayrı durur: turuncu */
   nav .ayri a, .mobil-menu a.ayri { color: var(--renk-vurgu); }
+  /* hizmetler açılır menüsü */
+  nav .acilir { position: relative; }
+  nav .ok { font-size: .7em; }
+  nav .alt-menu { position: absolute; top: 100%; left: -16px; display: grid; gap: 10px; min-width: 230px; margin: 0; padding: 18px 16px 16px; list-style: none; background: var(--renk-zemin); color: var(--renk-yazi); border-radius: 6px; box-shadow: 0 12px 32px rgba(0, 0, 0, .08); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+  nav .acilir:hover .alt-menu, nav .acilir:focus-within .alt-menu { opacity: 1; visibility: visible; transform: none; }
+  nav .alt-menu a { white-space: nowrap; }
+  .mobil-menu .alt-link { font-size: 24px; font-weight: 600; padding-left: 18px; color: var(--renk-soluk); }
   .alt-baslik { font-weight: 700; display: flex; flex-wrap: wrap; column-gap: .28em; overflow: hidden; padding-bottom: .08em; font-size: clamp(48px, 8.6vw, 150px); }
   .alt-baslik .kelime { display: inline-flex; white-space: nowrap; }
   .alt-baslik .h { display: inline-block; transition: color .3s ease, transform .3s ease; }

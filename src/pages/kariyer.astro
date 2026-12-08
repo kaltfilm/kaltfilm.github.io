@@ -7,7 +7,7 @@ const s = await ayarlar();
 const liste = await ilanlar();
 const icerikler = await Promise.all(liste.map(async (i) => ({ i, Content: (await render(i)).Content })));
 ---
-<Base title="kariyer" description="Kaltfilm açık pozisyonlar ve staj ilanları. İstanbul Kadıköy Moda'daki ekibimize katılın.">
+<Base title="Kariyer ve staj ilanları" description="Kaltfilm açık pozisyonlar ve staj ilanları. İstanbul Kadıköy Moda'daki ekibimize katılın.">
   <section class="kap ust">
     <h1 class="baslik"><Harfler yazi="kariyer" /></h1>
     {liste.length === 0 && <p>şu an açık ilanımız yok. yine de tanışmak istersen <a class="vurgu" href={`mailto:${s.emails[0]}`}>{s.emails[0]}</a></p>}

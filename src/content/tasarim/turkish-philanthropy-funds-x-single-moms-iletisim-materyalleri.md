@@ -1,4 +1,5 @@
 ---
+showOn: [kampanya]
 title: "turkish philanthropy funds x single moms iletişim materyalleri"
 order: 5
 year: "2026"

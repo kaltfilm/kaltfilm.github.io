@@ -1,4 +1,5 @@
 ---
+showOn: [kampanya]
 title: "sınav filmi"
 order: 3
 year: "2025"

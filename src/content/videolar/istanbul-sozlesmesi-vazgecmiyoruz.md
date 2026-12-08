@@ -1,4 +1,5 @@
 ---
+showOn: [kampanya]
 title: "istanbul sözleşmesi #vazgeçmiyoruz"
 order: 7
 year: "2025"

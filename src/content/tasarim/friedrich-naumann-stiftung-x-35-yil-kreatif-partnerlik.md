@@ -1,4 +1,5 @@
 ---
+showOn: [kampanya]
 title: "friedrich naumann stiftung x 35. yıl kreatif partnerlik"
 order: 2
 year: "2026"

@@ -1,4 +1,5 @@
 ---
+showOn: [kampanya]
 title: "shh: quiet hours, our way"
 kind: reklam
 order: 1

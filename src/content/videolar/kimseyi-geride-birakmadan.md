@@ -1,4 +1,5 @@
 ---
+showOn: [kampanya]
 title: "kimseyi geride bırakmadan"
 order: 4
 year: "2023"

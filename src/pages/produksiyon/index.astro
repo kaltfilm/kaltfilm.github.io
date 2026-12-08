@@ -5,7 +5,7 @@ import ProjeKart from '../../components/ProjeKart.astro';
 import { videolar } from '../../lib/site';
 const liste = await videolar();
 ---
-<Base title="prodüksiyon" description="Kaltfilm prodüksiyon işleri: kampanya filmleri, belgeseller, etkinlik filmleri ve kısa filmler.">
+<Base title="Film ve video prodüksiyon: kampanya filmi, belgesel" description="Kaltfilm film ve video prodüksiyon işleri: kampanya filmleri, reklam filmleri, belgeseller, etkinlik filmleri ve kısa filmler. Kadıköy, İstanbul.">
   <section class="kap liste-ust">
     <h1 class="baslik satir"><span><Harfler yazi="prodüksiyon" /></span></h1>
     <p class="kucuk belir">{String(liste.length).padStart(2, '0')} proje · kampanya filmi, belgesel, etkinlik filmi, kısa film</p>

@@ -19,6 +19,7 @@ content:
       - { name: title, label: Proje adı, type: string, required: true }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
+      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
       - { name: category, label: Kategori, type: string, description: "örn. kampanya filmi, belgesel, etkinlik filmi, kısafilm" }
@@ -43,6 +44,7 @@ content:
       - { name: title, label: Proje adı, type: string, required: true }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false, description: "Hiçbiri işaretli değilse sıradaki ilk 6 proje gösterilir." }
+      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
       - { name: cover, label: Kapak görseli, type: image, required: true }
@@ -72,6 +74,7 @@ content:
             - { value: proje, label: "Yapay zeka destekli proje (makineyle el ele)" }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
+      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
       - { name: client, label: Marka / müşteri, type: string }
@@ -83,6 +86,23 @@ content:
       - { name: gallery, label: Galeri, type: image, list: true }
       - { name: seoDescription, label: Google açıklaması (boşsa metinden alınır), type: text }
       - { name: body, label: Proje metni, type: text }
+
+  - name: blog
+    label: Blog yazıları
+    type: collection
+    path: src/content/blog
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      sort: [date]
+    fields:
+      - { name: title, label: Başlık, type: string, required: true }
+      - { name: date, label: Tarih, type: date, required: true }
+      - { name: description, label: Kısa özet (Google'da görünür), type: text, description: "1-2 cümle, 155 karakteri geçmesin." }
+      - { name: author, label: Yazar, type: string, default: Kaltfilm }
+      - { name: draft, label: Taslak (sitede görünmesin), type: boolean, default: false }
+      - { name: cover, label: Kapak görseli, type: image }
+      - { name: body, label: Yazı, type: rich-text }
 
   - name: ekip
     label: Ekip

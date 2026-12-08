@@ -1,4 +1,5 @@
 ---
+showOn: [sosyal-medya]
 title: "nako iplikleri x youtube tumbnail tasarımları"
 order: 9
 year: "2025"

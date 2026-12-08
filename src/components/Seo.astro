@@ -6,18 +6,40 @@ import { ayarlar } from '../lib/site';
 interface Props { title?: string; description?: string; image?: ImageMetadata; type?: string; jsonLd?: object[]; noindex?: boolean }
 const s = await ayarlar();
 const { title, description = s.siteDescription, image = s.shareImage, type = 'website', jsonLd = [], noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${s.siteTitle}` : `${s.siteTitle} | film, video prodüksiyon ve tasarım stüdyosu`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const fullTitle = title ? `${title} | ${s.siteTitle}` : `${s.siteTitle} | tasarım, kampanya, sosyal medya ve film stüdyosu, İstanbul`;
+// Sayfalar /tasarim/ gibi sondaki / ile yayında; asıl adres de öyle olmalı
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const og = await getImage({ src: image, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
+// Google ve yapay zeka araçları için şirket kartı: kim, nerede, ne yapar
+const hizmetler: [string, string][] = [
+  ['Grafik tasarım', '/tasarim/'],
+  ['Marka kimliği ve branding', '/marka-kimligi/'],
+  ['Animasyon ve motion graphics', '/animasyon/'],
+  ['Fotoğraf çekimi', '/fotograf/'],
+  ['Kampanya tasarımı ve kampanya filmi', '/kampanyalar/'],
+  ['Sosyal medya yönetimi ve içerik üretimi', '/sosyal-medya/'],
+  ['Film ve video prodüksiyon', '/produksiyon/'],
+  ['Yapay zeka ile film ve reklam üretimi', '/yapay-zeka/'],
+];
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'ProfessionalService',
+  '@id': new URL('/#kaltfilm', Astro.site).toString(),
   name: s.siteTitle,
+  description: s.siteDescription,
+  slogan: s.slogan,
   url: Astro.site?.toString(),
   logo: new URL('/favicon.png', Astro.site).toString(),
+  image: ogUrl.toString(),
   email: s.emails[0],
-  address: { '@type': 'PostalAddress', addressLocality: 'Kadıköy', addressRegion: 'İstanbul', addressCountry: 'TR' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Kadıköy', addressRegion: 'İstanbul', addressCountry: 'TR', streetAddress: s.address },
+  areaServed: [{ '@type': 'City', name: 'İstanbul' }, { '@type': 'Country', name: 'Türkiye' }],
+  knowsAbout: ['grafik tasarım', 'marka kimliği', 'branding', 'logo tasarımı', 'animasyon', 'motion graphics', 'fotoğraf', 'kampanya', 'sosyal medya yönetimi', 'içerik üretimi', 'film prodüksiyon', 'reklam filmi', 'belgesel', 'yapay zeka ile video üretimi'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'Hizmetler',
+    itemListElement: hizmetler.map(([ad, yol]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: ad, url: new URL(yol, Astro.site).toString() } })),
+  },
   sameAs: s.social.map((x) => x.url),
 };
 ---

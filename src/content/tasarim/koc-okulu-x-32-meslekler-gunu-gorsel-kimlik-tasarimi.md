@@ -1,4 +1,5 @@
 ---
+showOn: [marka-kimligi]
 title: "koç okulu x 32. meslekler günü görsel kimlik tasarımı"
 order: 8
 year: "2025"

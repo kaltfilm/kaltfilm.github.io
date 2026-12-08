@@ -1,0 +1,58 @@
+---
+// Hizmetler: neler yapıyoruz? Her hizmet kendi sayfasına gider.
+import Base from '../layouts/Base.astro';
+import Harfler from '../components/Harfler.astro';
+
+const hizmetler = [
+  { ad: 'tasarım', href: '/tasarim', not: 'marka kimliği, kampanya ve görsel iletişim tasarımı, faaliyet raporu, etkinlik ve yayın tasarımı' },
+  { ad: 'marka kimliği ve branding', href: '/marka-kimligi', not: 'marka stratejisi, logo ve kurumsal kimlik, renk ve tipografi, marka kılavuzu' },
+  { ad: 'film ve prodüksiyon', href: '/produksiyon', not: 'kampanya filmi, reklam filmi, belgesel, etkinlik filmi ve kısa film' },
+  { ad: 'animasyon', href: '/animasyon', not: '2d animasyon, motion graphics, açıklayıcı video, logo ve jenerik animasyonu' },
+  { ad: 'fotoğraf', href: '/fotograf', not: 'ürün, etkinlik, portre, ekip ve kurumsal fotoğraf çekimi' },
+  { ad: 'sosyal medya yönetimi', href: '/sosyal-medya', not: 'strateji, içerik planı, reels ve kısa video, post ve carousel tasarımı, hesap yönetimi' },
+  { ad: 'kampanya ve konsept', href: '/kampanyalar', not: 'kampanya fikri, kampanya filmi, kampanya tasarımı ve her mecraya uyarlama' },
+  { ad: 'yapay zeka', href: '/yapay-zeka', not: 'AI film, AI reklam ve yapay zeka destekli projeler' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Kaltfilm hizmetleri',
+  itemListElement: hizmetler.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.ad, url: new URL(h.href + '/', Astro.site).toString() })),
+}];
+---
+<Base title="Hizmetler: tasarım, branding, film, animasyon, fotoğraf, sosyal medya" description="Kaltfilm hizmetleri: grafik tasarım, marka kimliği ve branding, film ve video prodüksiyon, animasyon, fotoğraf, sosyal medya yönetimi, kampanya ve konsept, yapay zeka ile film ve reklam. Kadıköy, İstanbul." jsonLd={jsonLd}>
+  <section class="kap ust">
+    <p class="kucuk belir etiket-ust">hizmetlerimiz</p>
+    <h1 class="baslik"><span class="satir"><span><Harfler yazi="neler yapıyoruz?" /></span></span></h1>
+  </section>
+  <section class="kap liste">
+    <ul>
+      {hizmetler.map((h, i) => (
+        <li class="belir">
+          <a href={h.href}>
+            <span class="no kucuk">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ad">{h.ad}</span>
+            <span class="not">{h.not}</span>
+            <span class="ok" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .ust { padding-block: clamp(40px, 8vw, 100px) clamp(24px, 3vw, 40px); }
+  .etiket-ust { color: var(--renk-vurgu); font-weight: 700; margin-bottom: 16px; }
+  .liste { padding-bottom: clamp(48px, 8vw, 120px); }
+  .liste ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--renk-cizgi); }
+  .liste li { border-bottom: 1px solid var(--renk-cizgi); }
+  .liste a { display: grid; grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1fr) auto; align-items: baseline; gap: 24px; padding: clamp(22px, 3vw, 40px) 0; transition: color .3s ease, padding .5s var(--egri); }
+  .no { color: var(--renk-vurgu); font-weight: 700; }
+  .ad { font-size: clamp(28px, 4.4vw, 64px); font-weight: 700; line-height: 1; }
+  .not { color: var(--renk-soluk); }
+  .ok { font-size: clamp(24px, 3vw, 40px); transition: transform .4s var(--egri); }
+  .liste a:hover { color: var(--renk-vurgu); padding-left: 12px; }
+  .liste a:hover .ok { transform: translateX(8px); }
+  @media (max-width: 760px) {
+    .liste a { grid-template-columns: 32px 1fr auto; row-gap: 8px; }
+    .not { grid-column: 2 / 4; grid-row: 2; }
+  }
+</style>

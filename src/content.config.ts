@@ -15,6 +15,7 @@ const videolar = defineCollection({
       youtube: z.string().default(''),
       previewVideo: z.string().default(''),
       featured: z.boolean().default(false),
+      showOn: z.array(z.enum(['kampanya', 'sosyal-medya', 'marka-kimligi', 'animasyon', 'fotograf'])).default([]),
       hidden: z.boolean().default(false),
       seoDescription: z.string().default(''),
       cover: image(),
@@ -30,6 +31,7 @@ const tasarim = defineCollection({
       order: z.number().default(99),
       year: z.coerce.string().default(''),
       featured: z.boolean().default(false),
+      showOn: z.array(z.enum(['kampanya', 'sosyal-medya', 'marka-kimligi', 'animasyon', 'fotograf'])).default([]),
       hidden: z.boolean().default(false),
       seoDescription: z.string().default(''),
       videos: z.array(z.string()).default([]),
@@ -46,6 +48,7 @@ const yapayzeka = defineCollection({
       kind: z.enum(['film', 'reklam', 'proje']).default('film'),
       order: z.number().default(99),
       featured: z.boolean().default(false),
+      showOn: z.array(z.enum(['kampanya', 'sosyal-medya', 'marka-kimligi', 'animasyon', 'fotograf'])).default([]),
       hidden: z.boolean().default(false),
       year: z.coerce.string().default(''),
       client: z.string().default(''),
@@ -56,6 +59,19 @@ const yapayzeka = defineCollection({
       seoDescription: z.string().default(''),
       cover: image(),
       gallery: z.array(image()).default([]),
+    }),
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      description: z.string().default(''),
+      author: z.string().default('Kaltfilm'),
+      draft: z.boolean().default(false),
+      cover: image().optional(),
     }),
 });
 
@@ -130,4 +146,4 @@ const ayarlar = defineCollection({
     }),
 });
 
-export const collections = { videolar, tasarim, yapayzeka, ekip, musteriler, referanslar, ilanlar, ayarlar };
+export const collections = { videolar, tasarim, yapayzeka, blog, ekip, musteriler, referanslar, ilanlar, ayarlar };

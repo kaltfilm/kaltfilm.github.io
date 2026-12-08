@@ -1,4 +1,5 @@
 ---
+showOn: [kampanya]
 title: "istanbul büyükşehir belediyesi x skup"
 order: 1
 year: "2026"

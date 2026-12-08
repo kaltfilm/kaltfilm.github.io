@@ -1,0 +1,88 @@
+---
+// Hizmet sayfası düzeni (kampanyalar, sosyal medya): başlık, kısa metin, ne yapıyoruz, işler, süreç, sık sorulanlar.
+// Sık sorulanlar Google ve yapay zeka araçları için FAQPage verisi olarak da eklenir.
+import Base from '../layouts/Base.astro';
+import Harfler from './Harfler.astro';
+import ProjeKart from './ProjeKart.astro';
+import { hizmetIsleri, type HizmetEtiketi } from '../lib/site';
+
+interface Props {
+  etiket: HizmetEtiketi; seoBaslik: string; aciklama: string; ad: string;
+  satirlar: string[]; giris: string; yaptiklarimiz: string[]; surec: [string, string][];
+  sorular: [string, string][]; isBasligi: string; bosIs: string;
+}
+const { etiket, seoBaslik, aciklama, ad, satirlar, giris, yaptiklarimiz, surec, sorular, isBasligi, bosIs } = Astro.props;
+const isler = await hizmetIsleri(etiket);
+const site = Astro.site!;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: ad, serviceType: ad, description: aciklama, url: new URL(Astro.url.pathname, site).toString(),
+    provider: { '@id': new URL('/#kaltfilm', site).toString() }, areaServed: 'İstanbul, Türkiye' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: sorular.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={seoBaslik} description={aciklama} jsonLd={jsonLd}>
+  <section class="kap ust">
+    <p class="kucuk belir etiket-ust">{ad}</p>
+    <h1 class="baslik">
+      {satirlar.map((s) => <span class="satir"><span><Harfler yazi={s} /></span></span>)}
+    </h1>
+    <p class="giris belir">{giris}</p>
+  </section>
+
+  <section class="kap bolum yaptik">
+    <h2 class="kucuk bolum-baslik belir">ne yapıyoruz</h2>
+    <ul>
+      {yaptiklarimiz.map((y, i) => <li class="belir"><span class="no kucuk">{String(i + 1).padStart(2, '0')}</span><span>{y}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="kap bolum">
+    <h2 class="kucuk bolum-baslik belir">{isBasligi}</h2>
+    {isler.length > 0 ? (
+      <div class="izgara">
+        {isler.map((i, n) => <ProjeKart href={i.href} title={i.title} meta={i.meta} cover={i.cover} preview={i.preview} eager={n < 2} />)}
+      </div>
+    ) : <p class="bos belir">{bosIs}</p>}
+  </section>
+
+  <section class="kap bolum">
+    <h2 class="kucuk bolum-baslik belir">nasıl çalışıyoruz</h2>
+    <ol class="surec">
+      {surec.map(([b, m], i) => <li class="belir"><span class="no kucuk">{String(i + 1).padStart(2, '0')}</span><h3>{b}</h3><p>{m}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="kap bolum">
+    <h2 class="kucuk bolum-baslik belir">sık sorulanlar</h2>
+    <div class="sorular">
+      {sorular.map(([q, a]) => <details class="belir"><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="kap bolum son belir">
+    <a href="/iletisim" class="dev-yazi cagri">konuşalım <span>→</span></a>
+  </section>
+</Base>
+<style>
+  .ust { padding-block: clamp(40px, 8vw, 100px) clamp(28px, 4vw, 56px); }
+  .etiket-ust { color: var(--renk-vurgu); font-weight: 700; margin-bottom: 16px; }
+  .giris { max-width: 52ch; margin-top: 28px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; }
+  .bolum { padding-bottom: clamp(48px, 7vw, 96px); }
+  .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }
+  .yaptik ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; }
+  .yaptik li { display: flex; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--renk-cizgi); font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1.15; }
+  .no { color: var(--renk-vurgu); font-weight: 700; flex: none; }
+  .izgara { row-gap: clamp(32px, 4vw, 56px); }
+  .bos { color: var(--renk-soluk); max-width: 52ch; }
+  .surec { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .surec h3 { font-size: clamp(20px, 1.8vw, 26px); margin: 8px 0; }
+  .surec p { color: var(--renk-soluk); margin: 0; }
+  .sorular details { border-bottom: 1px solid var(--renk-cizgi); padding: 18px 0; }
+  .sorular summary { cursor: pointer; font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .sorular summary::after { content: '+'; color: var(--renk-vurgu); transition: transform .3s ease; }
+  .sorular details[open] summary::after { transform: rotate(45deg); }
+  .sorular p { margin: 12px 0 0; max-width: 64ch; color: var(--renk-soluk); }
+  .cagri { display: inline-flex; gap: .3em; font-weight: 700; transition: color .3s ease; }
+  .cagri:hover { color: var(--renk-vurgu); }
+</style>
