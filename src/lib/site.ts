@@ -40,3 +40,11 @@ export async function hizmetIsleri(etiket: HizmetEtiketi) {
     ...y.filter((e) => e.data.showOn.includes(etiket)).map((e) => ({ href: `/yapay-zeka/${e.id}`, title: e.data.title, meta: [yzTur[e.data.kind].ad, e.data.year].filter(Boolean).join(' · '), cover: e.data.cover, preview: e.data.previewVideo, order: e.data.order })),
   ];
 }
+
+// Logo dengesi: yüksekliğe değil kapladığı alana göre boyut. Yatay logolar küçük, kare logolar dev kalmaz.
+// alan: 2.5 oranlı bir logonun ~52 px yükseklikte görüneceği alan
+export const logoBoyut = (img: { width: number; height: number }, olcek = 1, alan = 52 * 52 * 2.5) => {
+  const oran = img.width / img.height;
+  const h = Math.round(Math.min(76, Math.max(26, Math.sqrt(alan / oran) * olcek)));
+  return { height: h, width: Math.round(h * oran) };
+};

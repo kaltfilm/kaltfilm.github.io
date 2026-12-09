@@ -94,6 +94,7 @@ const musteriler = defineCollection({
       name: z.string(),
       order: z.number().default(99),
       logo: image(),
+      scale: z.number().default(1),
     }),
 });
 

@@ -134,6 +134,7 @@ content:
       - { name: name, label: Kurum adı, type: string, required: true }
       - { name: order, label: Sıra, type: number, default: 99 }
       - { name: logo, label: Logo (beyaz, şeffaf zemin PNG/SVG), type: image, required: true }
+      - { name: scale, label: Boyut düzeltme, type: number, default: 1, description: "Logolar alanlarına göre otomatik boyutlanır. Biri yine de iri ya da küçük görünürse 0.8 ya da 1.2 gibi bir sayı yaz." }
 
   - name: referanslar
     label: Müşteri yorumları
