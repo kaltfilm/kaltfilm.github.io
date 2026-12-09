@@ -12,6 +12,8 @@ const hepsi = await videolar();
 const tumTasarim = await tasarimlar();
 const logolar = await musteriler();
 const refs = await referanslar();
+// brifin sahibi markanın logosu (müşteri logolarından ad eşleşmesiyle)
+const markaLogo = (ad: string) => { const a = ad.toLocaleLowerCase('tr'); return logolar.find((l) => { const n = l.data.name.toLocaleLowerCase('tr'); return a.startsWith(n) || n.startsWith(a); })?.data.logo; };
 const tumYz = await yapayZeka();
 
 // Üstüne gelince oynayacak video: 8 MB'den büyükse kullanma (sayfa hızlı kalsın)
@@ -136,8 +138,10 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
         <div class="yorumlar">
           {refs.map((r, i) => (
             <figure class={i === 0 ? 'aktif' : ''} aria-hidden={i === 0 ? undefined : 'true'}>
-              <blockquote>{r.data.quote}</blockquote>
-              <figcaption class="kucuk">{r.data.client}{r.data.project && <a class="brif-link" href={r.data.project}>bu brifle ne yaptık →</a>}</figcaption>
+              {markaLogo(r.data.client) && <Image class="brif-logo" src={markaLogo(r.data.client)!} alt={r.data.client} {...logoBoyut(markaLogo(r.data.client)!, 0.8)} densities={[1, 2]} />}
+              <p class="kucuk brif-kimden">{r.data.client} brifi</p>
+              <blockquote>“{r.data.quote}”</blockquote>
+              {r.data.project && <figcaption><a class="brif-link kucuk" href={r.data.project}>bu brifle ne yaptık →</a></figcaption>}
             </figure>
           ))}
         </div>
@@ -256,9 +260,11 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   .masa-serit a:hover img { transform: scale(1.04); }
 
   /* 3. yorumlar */
-  .referans { position: relative; overflow: hidden; background: var(--renk-vurgu); color: #fff; padding-block: var(--bolum); text-align: center; }
+  .referans { position: relative; overflow: hidden; background: var(--renk-vurgu); color: #fff; padding-block: clamp(48px, 6vw, 80px); text-align: center; }
   .referans-desen { position: absolute; inset: -15% 0; background-size: cover; background-position: center; opacity: .9; }
-  .referans-ic { position: relative; display: grid; gap: 40px; max-width: 980px; }
+  .referans-ic { position: relative; display: grid; gap: 28px; max-width: 980px; }
+  .brif-logo { display: block; margin: 0 auto 14px; width: auto; }
+  .brif-kimden { font-weight: 700; opacity: .85; margin-bottom: 14px; }
   .referans-etiket { font-weight: 600; }
   /* yorumlar üst üste durur, sırayla belirir */
   .yorumlar { display: grid; }
@@ -273,7 +279,7 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   figcaption { letter-spacing: .04em; font-weight: 600; }
 
   /* 4. hizmetler */
-  .brif-link { display: inline-block; margin-left: 18px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; font-weight: 700; transition: background .3s ease, color .3s ease; }
+  .brif-link { display: inline-block; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; font-weight: 700; transition: background .3s ease, color .3s ease; }
   .brif-link:hover { background: #fff; color: var(--renk-vurgu); }
   .hizmet-etiket { color: var(--renk-soluk); font-weight: 600; margin-bottom: 24px; }
   .hizmetler ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--renk-cizgi); }
