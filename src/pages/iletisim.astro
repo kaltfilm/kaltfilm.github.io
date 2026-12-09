@@ -4,12 +4,13 @@ import Base from '../layouts/Base.astro';
 import { ayarlar } from '../lib/site';
 const s = await ayarlar();
 ---
-<Base title="İletişim: Moda, Kadıköy, İstanbul" description={`Kaltfilm ile iletişime geçin. ${s.address}. ${s.emails.join(', ')}`}>
+<Base title="İletişim: Moda, Kadıköy, İstanbul" description={`Kaltfilm ile iletişime geçin. ${s.address}. ${[s.phone, ...s.emails].filter(Boolean).join(', ')}`}>
   <section class="kap ust">
     <h1 class="dev-yazi"><Harfler yazi="birlikte üretelim" /></h1>
     <ul class="eposta">
       {s.emails.map((e) => <li><a href={`mailto:${e}`}>{e}</a></li>)}
     </ul>
+    {s.phone && <p class="telefon"><a href={`tel:+90${s.phone.replace(/\D/g, '').replace(/^0/, '')}`}>{s.phone}</a></p>}
     <p class="adres">{s.address}</p>
   </section>
   <section class="kap harita">
@@ -21,7 +22,9 @@ const s = await ayarlar();
   .eposta { list-style: none; padding: 0; margin: 40px 0 8px; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; }
   .eposta a { color: var(--renk-vurgu); text-transform: none; }
   .eposta a:hover { text-decoration: underline; }
-  .adres { color: var(--renk-soluk); }
+  .telefon { font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; margin-bottom: 8px; }
+  .telefon a:hover { color: var(--renk-vurgu); }
+  .adres { color: var(--renk-soluk); text-transform: none; }
   .harita iframe { width: 100%; height: min(60vh, 520px); border: 0; border-radius: var(--kose); filter: grayscale(1) contrast(.95); }
   :global(.alt-baslik) { }
 </style>

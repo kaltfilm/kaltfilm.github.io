@@ -190,7 +190,8 @@ content:
           - { name: link, label: Tıklayınca gideceği sayfa, type: string, description: "örn. /produksiyon" }
       - { name: emails, label: E-posta adresleri, type: string, list: true }
       - { name: formEmail, label: Kariyer başvurularının gideceği e-posta, type: string }
-      - { name: address, label: Adres, type: string }
+      - { name: address, label: Adres, type: string, description: "Google İşletme Profili'ndeki adresle birebir aynı olsun." }
+      - { name: phone, label: Telefon, type: string, description: "Google İşletme Profili'ndeki numarayla aynı olsun." }
       - { name: mapQuery, label: Harita araması, type: string }
       - name: social
         label: Sosyal medya

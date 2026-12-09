@@ -35,6 +35,7 @@ ${y.map((e) => satir(e.data.title, `/yapay-zeka/${e.id}/`, [yzTur[e.data.kind].a
 
 ## İletişim
 - Adres: ${s.address}
+- Telefon: ${s.phone}
 - E-posta: ${s.emails.join(', ')}
 - ${satir('İletişim sayfası', '/iletisim/')}
 - ${satir('Blog', '/blog/')}

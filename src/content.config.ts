@@ -141,6 +141,7 @@ const ayarlar = defineCollection({
       emails: z.array(z.string()),
       formEmail: z.string(),
       address: z.string(),
+      phone: z.string().default(''),
       mapQuery: z.string(),
       social: z.array(z.object({ label: z.string(), url: z.string() })),
       shareImage: image(),
