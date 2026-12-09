@@ -17,6 +17,7 @@ Kaltfilm, Moda, Kadıköy, İstanbul'da bir tasarım, kampanya, sosyal medya ve 
 ## Hizmetler
 ${satir('Grafik tasarım ve marka kimliği', '/tasarim/', 'marka kimliği, kampanya ve görsel iletişim tasarımı, faaliyet raporu, etkinlik ve yayın tasarımı')}
 ${satir('Marka kimliği ve branding', '/marka-kimligi/', 'marka stratejisi, logo ve kurumsal kimlik, renk ve tipografi, marka kılavuzu')}
+${satir('Web sitesi tasarımı', '/web-tasarim/', 'kurumsal web sitesi tasarımı ve kurulumu, mobil uyumlu, kolay güncellenen siteler')}
 ${satir('Animasyon', '/animasyon/', '2D animasyon, motion graphics, açıklayıcı video, logo ve jenerik animasyonu')}
 ${satir('Fotoğraf', '/fotograf/', 'ürün, etkinlik, portre, ekip ve kurumsal fotoğraf çekimi')}
 ${satir('Kampanyalar', '/kampanyalar/', 'kampanya fikri, kampanya filmi, kampanya tasarımı, sosyal medya uyarlamaları')}

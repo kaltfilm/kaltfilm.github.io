@@ -18,6 +18,7 @@ const hizmetler: [string, string][] = [
   ['Film ve video prodüksiyon', '/produksiyon/'],
   ['Kampanya tasarımı ve kampanya filmi', '/kampanyalar/'],
   ['Grafik tasarım', '/tasarim/'],
+  ['Web sitesi tasarımı', '/web-tasarim/'],
   ['Animasyon ve motion graphics', '/animasyon/'],
   ['Fotoğraf çekimi', '/fotograf/'],
   ['Yapay zeka ile film ve reklam üretimi', '/yapay-zeka/'],
@@ -36,7 +37,7 @@ const org = {
   telephone: s.phone ? `+90 ${s.phone.replace(/^0/, '')}` : undefined,
   address: { '@type': 'PostalAddress', streetAddress: 'Caferağa Mah. Şair Nefi Sok. No:46/6 Şeker Apt.', postalCode: '34744', addressLocality: 'Kadıköy', addressRegion: 'İstanbul', addressCountry: 'TR' },
   areaServed: [{ '@type': 'City', name: 'İstanbul' }, { '@type': 'Country', name: 'Türkiye' }],
-  knowsAbout: ['grafik tasarım', 'marka kimliği', 'branding', 'logo tasarımı', 'animasyon', 'motion graphics', 'fotoğraf', 'kampanya', 'sosyal medya yönetimi', 'içerik üretimi', 'film prodüksiyon', 'reklam filmi', 'belgesel', 'yapay zeka ile video üretimi'],
+  knowsAbout: ['grafik tasarım', 'marka kimliği', 'branding', 'logo tasarımı', 'web sitesi tasarımı', 'animasyon', 'motion graphics', 'fotoğraf', 'kampanya', 'sosyal medya yönetimi', 'içerik üretimi', 'film prodüksiyon', 'reklam filmi', 'belgesel', 'yapay zeka ile video üretimi'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Hizmetler',
     itemListElement: hizmetler.map(([ad, yol]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: ad, url: new URL(yol, Astro.site).toString() } })),

@@ -131,12 +131,12 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
     <section class="referans">
       <div class="referans-desen" data-hiz="-0.12" style={`background-image:url(${desen.src})`}></div>
       <div class="kap referans-ic" data-donen>
-        <h2 class="kucuk referans-etiket belir">masanın öbür tarafından</h2>
+        <h2 class="kucuk referans-etiket belir">masaya gelen brifler</h2>
         <div class="yorumlar">
           {refs.map((r, i) => (
             <figure class={i === 0 ? 'aktif' : ''} aria-hidden={i === 0 ? undefined : 'true'}>
               <blockquote>{r.data.quote}</blockquote>
-              <figcaption class="kucuk">{r.data.client}</figcaption>
+              <figcaption class="kucuk">{r.data.client}{r.data.project && <a class="brif-link" href={r.data.project}>bu brifle ne yaptık →</a>}</figcaption>
             </figure>
           ))}
         </div>
@@ -148,6 +148,18 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
       </div>
     </section>
   )}
+
+  <!-- 6. birlikte yol aldıklarımız -->
+  <section class="logolar" aria-label="birlikte yol aldıklarımız">
+    <h2 class="kucuk">birlikte yol aldıklarımız</h2>
+    <div class="logo-serit">
+      <div class="logo-ic">
+        {[...logolar, ...logolar].map((l, i) => (
+          <Image src={l.data.logo} alt={i < logolar.length ? l.data.name : ''} height={56} />
+        ))}
+      </div>
+    </div>
+  </section>
 
   <!-- 4. hizmetler: üstüne gelince görsel fareyi takip eder -->
   <section class="bolum kap hizmetler">
@@ -165,17 +177,6 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
     </ul>
   </section>
 
-  <!-- 6. birlikte yol aldıklarımız -->
-  <section class="logolar" aria-label="birlikte yol aldıklarımız">
-    <h2 class="kucuk">birlikte yol aldıklarımız</h2>
-    <div class="logo-serit">
-      <div class="logo-ic">
-        {[...logolar, ...logolar].map((l, i) => (
-          <Image src={l.data.logo} alt={i < logolar.length ? l.data.name : ''} height={56} />
-        ))}
-      </div>
-    </div>
-  </section>
 </Base>
 
 <script>
@@ -272,6 +273,8 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   figcaption { letter-spacing: .04em; font-weight: 600; }
 
   /* 4. hizmetler */
+  .brif-link { display: inline-block; margin-left: 18px; padding: 4px 10px; border: 1px solid currentColor; border-radius: 99px; font-weight: 700; transition: background .3s ease, color .3s ease; }
+  .brif-link:hover { background: #fff; color: var(--renk-vurgu); }
   .hizmet-etiket { color: var(--renk-soluk); font-weight: 600; margin-bottom: 24px; }
   .hizmetler ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--renk-cizgi); }
   .hizmetler li { position: relative; border-bottom: 1px solid var(--renk-cizgi); }

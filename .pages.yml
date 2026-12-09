@@ -19,7 +19,7 @@ content:
       - { name: title, label: Proje adı, type: string, required: true }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
-      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
+      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf }, { value: web, label: Web sitesi } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
       - { name: category, label: Kategori, type: string, description: "örn. kampanya filmi, belgesel, etkinlik filmi, kısafilm" }
@@ -44,7 +44,7 @@ content:
       - { name: title, label: Proje adı, type: string, required: true }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false, description: "İşaretliler önce gelir; 6 projeye sıradaki projelerle tamamlanır." }
-      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
+      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf }, { value: web, label: Web sitesi } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
       - { name: cover, label: Kapak görseli, type: image, required: true }
@@ -74,7 +74,7 @@ content:
             - { value: proje, label: "Yapay zeka destekli proje (yapay zekayla el ele)" }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
-      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
+      - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf }, { value: web, label: Web sitesi } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
       - { name: client, label: Marka / müşteri, type: string }
@@ -143,7 +143,8 @@ content:
     view: { fields: [client, order], primary: client, sort: [order] }
     fields:
       - { name: client, label: Müşteri, type: string, required: true }
-      - { name: quote, label: Yorum, type: text, required: true }
+      - { name: quote, label: Yorum ya da brif, type: text, required: true }
+      - { name: project, label: Bağlı iş (adres), type: string, description: "Bu yorumun ya da brifin sonucu olan işin adresi, örn. /produksiyon/sinav-filmi. Ana sayfada 'bu brifle ne yaptık' linki olur." }
       - { name: order, label: Sıra, type: number, default: 99 }
 
   - name: ilanlar

@@ -31,7 +31,7 @@ export const ozet = (s: string, n = 155) => {
 };
 
 // Hizmet sayfaları (kampanyalar, sosyal medya) için işler: panelde "Hizmet sayfalarında göster" ile işaretlenenler
-export type HizmetEtiketi = 'kampanya' | 'sosyal-medya' | 'marka-kimligi' | 'animasyon' | 'fotograf';
+export type HizmetEtiketi = 'kampanya' | 'sosyal-medya' | 'marka-kimligi' | 'animasyon' | 'fotograf' | 'web';
 export async function hizmetIsleri(etiket: HizmetEtiketi) {
   const [v, t, y] = await Promise.all([videolar(), tasarimlar(), yapayZeka()]);
   return [

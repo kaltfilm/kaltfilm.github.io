@@ -14,11 +14,11 @@ const logolar = await musteriler();
   </section>
   <div class="kap"><div class="acil kapak-kutu"><div data-hiz="0.12" class="kapak-ic"><Image src={s.aboutImage} alt="Kaltfilm stüdyosu" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" class="kapak" /></div></div></div>
 
-  <section class="kap bolum manifesto">
+  <section class="kap bolum manifesto" id="manifesto">
     {s.manifesto.split(/\n\s*\n/).map((p) => <p data-kelimeler>{p.split(/\s+/).map((k) => <span>{k} </span>)}</p>)}
   </section>
 
-  <section class="kap ekip">
+  <section class="kap ekip" id="ekibimiz">
     <h2 class="baslik satir"><span><Harfler yazi="ekibimiz" /></span></h2>
     <ul>
       {kisiler.map((k) => (
@@ -31,8 +31,8 @@ const logolar = await musteriler();
     </ul>
   </section>
 
-  <section class="logolar bolum">
-    <h2 class="kucuk">birlikte yol aldıklarımız</h2>
+  <section class="logolar bolum" id="referanslarimiz">
+    <h2 class="kucuk">referanslarımız: birlikte yol aldıklarımız</h2>
     <div class="kap logo-izgara">
       {logolar.map((l) => <Image src={l.data.logo} alt={l.data.name} height={64} />)}
     </div>
@@ -44,6 +44,7 @@ const logolar = await musteriler();
   </section>
 </Base>
 <style>
+  #manifesto, #ekibimiz, #referanslarimiz { scroll-margin-top: 90px; }
   .ust-bolum { text-align: center; padding-block: clamp(40px, 8vw, 100px) clamp(28px, 4vw, 48px); }
   .giris { margin-top: 20px; font-size: clamp(18px, 2vw, 24px); font-weight: 600; }
   .kapak-kutu { aspect-ratio: 3 / 2; position: relative; }
