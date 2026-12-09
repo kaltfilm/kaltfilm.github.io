@@ -3,6 +3,7 @@ import Harfler from '../components/Harfler.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import desen from '../assets/media/genel/desen-turuncu.jpg';
+import logomarkDesen from '../assets/media/genel/logomark-desen.png';
 import { statSync } from 'node:fs';
 import { ayarlar, videolar, tasarimlar, musteriler, referanslar, yapayZeka, yzTur, logoBoyut } from '../lib/site';
 
@@ -150,7 +151,7 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   )}
 
   <!-- 6. birlikte yol aldıklarımız -->
-  <section class="logolar" aria-label="birlikte yol aldıklarımız">
+  <section class="logolar" aria-label="birlikte yol aldıklarımız" style={`--desen:url(${logomarkDesen.src})`}>
     <h2 class="kucuk">birlikte yol aldıklarımız</h2>
     <div class="logo-serit">
       <div class="logo-ic">
@@ -290,11 +291,13 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   @media (hover: none) { .takip-gorsel { display: none; } }
 
   /* 6. logolar */
-  .logolar { background: var(--renk-koyu); color: #fff; padding-block: 56px; text-align: center; overflow: hidden; }
+  .logolar { position: relative; background: var(--renk-koyu); color: #fff; padding-block: 56px; text-align: center; overflow: hidden; isolation: isolate; }
+  /* arkada düşük opaklıkta kaltfilm logomark deseni, yavaşça kayar */
+  .logolar::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--desen); background-size: 120px 70px; opacity: .045; animation: desen-kay 60s linear infinite; }
+  @keyframes desen-kay { to { background-position: -480px 280px; } }
   .logolar h2 { margin-bottom: 36px; font-weight: 600; }
   .logo-serit { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .logo-ic { display: flex; gap: 72px; width: max-content; align-items: center; animation: kay 40s linear infinite; }
-  .logo-serit:hover .logo-ic { animation-play-state: paused; }
+  .logo-ic { display: flex; gap: 72px; width: max-content; align-items: center; animation: kay 34s linear infinite; }
   .logo-ic img { width: auto; opacity: .85; transition: opacity .3s ease; }
   .logo-ic img:hover { opacity: 1; }
   @keyframes kay { to { transform: translateX(-50%); } }
@@ -315,5 +318,6 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
   @media (prefers-reduced-motion: reduce) {
     .hero-cerceve, .hero-video, .hero-yazi { transform: none; opacity: 1; }
     .logo-ic { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+    .logolar::before { animation: none; }
   }
 </style>
