@@ -35,7 +35,8 @@ const yzIs = (y: (typeof tumYz)[number]): Is => ({
 });
 
 // Seçili işler: işaretli tasarımlar (yoksa ilk 6) ve işaretli filmler, iki tasarım bir film sırasıyla
-const secTasarim = (tumTasarim.some((t) => t.data.featured) ? tumTasarim.filter((t) => t.data.featured) : tumTasarim.slice(0, 6)).map(tasarimIs);
+// işaretli tasarımlar önce gelir, 6'ya tamamlanana kadar sıradaki projelerle doldurulur
+const secTasarim = [...tumTasarim.filter((t) => t.data.featured), ...tumTasarim.filter((t) => !t.data.featured)].slice(0, Math.max(6, tumTasarim.filter((t) => t.data.featured).length)).map(tasarimIs);
 const secFilm = hepsi.filter((v) => v.data.featured).map(filmIs);
 const secYz = tumYz.filter((y) => y.data.featured).map(yzIs);
 const isler: Is[] = [];

@@ -3,7 +3,7 @@ showOn: [kampanya]
 title: "shh: quiet hours, our way"
 kind: reklam
 order: 1
-featured: true
+featured: false
 year: "2026"
 tools: "blender, seedance 2.5, elevenlabs"
 link: "https://www.instagram.com/reel/DgBXEqqBpgI/"

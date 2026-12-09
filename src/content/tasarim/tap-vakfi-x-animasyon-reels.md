@@ -1,4 +1,5 @@
 ---
+featured: true
 title: "tap vakfı x animasyon reels"
 order: 100
 year: "2026"
