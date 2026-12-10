@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Galeri from './Galeri.astro';
 import { ytId } from '../lib/site';
@@ -10,6 +10,8 @@ interface Props {
 }
 const { title, cover, gallery, youtube = '', videos = [], meta, next, listHref, listLabel } = Astro.props;
 const id = ytId(youtube);
+// video kapağı: Google videoyu küçük resimle dizine ekler
+const poster = videos.length ? (await getImage({ src: cover, width: 1280, format: 'jpg' })).src : '';
 ---
 <article>
   <header class="kap proje-ust">
@@ -35,7 +37,7 @@ const id = ytId(youtube);
 
   {videos.length > 0 && (
     <div class="kap videolar">
-      {videos.map((v) => <video src={v} controls playsinline preload="metadata" class="belir"></video>)}
+      {videos.map((v) => <video src={v} poster={poster} controls playsinline preload="metadata" class="belir"></video>)}
     </div>
   )}
 

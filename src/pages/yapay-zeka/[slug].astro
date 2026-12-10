@@ -1,8 +1,9 @@
 ---
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjeDetay from '../../components/ProjeDetay.astro';
-import { yapayZeka, yzTur, ozet } from '../../lib/site';
+import { yapayZeka, yzTur, ozet, ytId } from '../../lib/site';
 
 export async function getStaticPaths() {
   const liste = await yapayZeka();
@@ -13,8 +14,17 @@ const { Content } = await render(y);
 const d = y.data;
 const tur = yzTur[d.kind];
 const aciklama = d.seoDescription || ozet(y.body || `${d.title}, Kaltfilm ${tur.ad}`);
+// Google için video bilgisi: YouTube varsa oradan, yoksa önizleme videosundan
+const id = ytId(d.youtube);
+const kapak = new URL((await getImage({ src: d.cover, width: 1280, format: 'jpg' })).src, Astro.site).toString();
+const jsonLd = id || d.previewVideo ? [{
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: aciklama, thumbnailUrl: kapak,
+  uploadDate: d.year ? `${d.year}-01-01` : undefined,
+  ...(id ? { embedUrl: `https://www.youtube.com/embed/${id}`, contentUrl: d.youtube } : { contentUrl: new URL(d.previewVideo, Astro.site).toString() }),
+  productionCompany: { '@type': 'Organization', name: 'Kaltfilm' },
+}] : [];
 ---
-<Base title={d.title} description={aciklama} image={d.cover}>
+<Base title={d.title} description={aciklama} image={d.cover} jsonLd={jsonLd}>
   <ProjeDetay title={d.title} cover={d.cover} gallery={d.gallery} youtube={d.youtube}
     videos={d.previewVideo && !d.youtube ? [d.previewVideo] : []}
     meta={[{ label: 'yıl', value: d.year }, { label: 'tür', value: tur.ad }, { label: 'marka', value: d.client }, { label: 'araçlar', value: d.tools }]}
