@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjeDetay from '../../components/ProjeDetay.astro';
-import { yapayZeka, yzTur, ozet, ytId } from '../../lib/site';
+import { yapayZeka, yzTur, ozet, ytId, videoTarihi } from '../../lib/site';
 
 export async function getStaticPaths() {
   const liste = await yapayZeka();
@@ -19,7 +19,7 @@ const id = ytId(d.youtube);
 const kapak = new URL((await getImage({ src: d.cover, width: 1280, format: 'jpg' })).src, Astro.site).toString();
 const jsonLd = id || d.previewVideo ? [{
   '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: aciklama, thumbnailUrl: kapak,
-  uploadDate: d.year ? `${d.year}-01-01` : undefined,
+  uploadDate: videoTarihi(d.year),
   ...(id ? { embedUrl: `https://www.youtube.com/embed/${id}`, contentUrl: d.youtube } : { contentUrl: new URL(d.previewVideo, Astro.site).toString() }),
   productionCompany: { '@type': 'Organization', name: 'Kaltfilm' },
 }] : [];

@@ -48,3 +48,6 @@ export const logoBoyut = (img: { width: number; height: number }, olcek = 1, ala
   const h = Math.round(Math.min(76, Math.max(26, Math.sqrt(alan / oran) * olcek)));
   return { height: h, width: Math.round(h * oran) };
 };
+
+// Google video bilgisi için tam tarih: saat ve saat dilimiyle (İstanbul, +03:00). Yıl yoksa tarih verilmez.
+export const videoTarihi = (yil?: string) => (/^\d{4}$/.test(String(yil ?? '').trim()) ? `${String(yil).trim()}-01-01T00:00:00+03:00` : undefined);

@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjeDetay from '../../components/ProjeDetay.astro';
-import { videolar, ozet, ytId } from '../../lib/site';
+import { videolar, ozet, ytId, videoTarihi } from '../../lib/site';
 
 export async function getStaticPaths() {
   const liste = await videolar();
@@ -16,7 +16,7 @@ const id = ytId(d.youtube);
 const [dk, sn] = d.duration.split(':').map(Number);
 const jsonLd = id ? [{
   '@context': 'https://schema.org', '@type': 'VideoObject', name: d.title, description: aciklama,
-  thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, uploadDate: d.year ? `${d.year}-01-01` : undefined,
+  thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, uploadDate: videoTarihi(d.year),
   embedUrl: `https://www.youtube.com/embed/${id}`, contentUrl: d.youtube,
   duration: dk >= 0 && sn >= 0 ? `PT${dk}M${sn}S` : undefined,
   productionCompany: { '@type': 'Organization', name: 'Kaltfilm' },

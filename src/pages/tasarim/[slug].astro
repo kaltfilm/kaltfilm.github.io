@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProjeDetay from '../../components/ProjeDetay.astro';
-import { tasarimlar, ozet } from '../../lib/site';
+import { tasarimlar, ozet, videoTarihi } from '../../lib/site';
 
 export async function getStaticPaths() {
   const liste = await tasarimlar();
@@ -17,7 +17,7 @@ const aciklama = d.seoDescription || ozet(t.body || `${d.title}, Kaltfilm tasarÄ
 const kapak = new URL((await getImage({ src: d.cover, width: 1280, format: 'jpg' })).src, Astro.site).toString();
 const jsonLd = d.videos.map((v, i) => ({
   '@context': 'https://schema.org', '@type': 'VideoObject', name: d.videos.length > 1 ? `${d.title} (${i + 1})` : d.title, description: aciklama,
-  thumbnailUrl: kapak, contentUrl: new URL(v, Astro.site).toString(), uploadDate: d.year ? `${d.year}-01-01` : undefined,
+  thumbnailUrl: kapak, contentUrl: new URL(v, Astro.site).toString(), uploadDate: videoTarihi(d.year),
   productionCompany: { '@type': 'Organization', name: 'Kaltfilm' },
 }));
 ---
