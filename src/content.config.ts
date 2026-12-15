@@ -96,6 +96,7 @@ const musteriler = defineCollection({
       order: z.number().default(99),
       logo: image(),
       scale: z.number().default(1),
+      mobilSira: z.number().optional(),
     }),
 });
 

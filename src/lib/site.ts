@@ -47,7 +47,7 @@ export async function hizmetIsleri(etiket: HizmetEtiketi) {
 // alan: 2.5 oranlı bir logonun ~52 px yükseklikte görüneceği alan
 export const logoBoyut = (img: { width: number; height: number }, olcek = 1, alan = 52 * 52 * 2.5) => {
   const oran = img.width / img.height;
-  const h = Math.round(Math.min(76, Math.max(26, Math.sqrt(alan / oran) * olcek)));
+  const h = Math.round(Math.min(76, Math.max(20, Math.sqrt(alan / oran) * olcek)));
   return { height: h, width: Math.round(h * oran) };
 };
 

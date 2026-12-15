@@ -136,6 +136,7 @@ content:
       - { name: order, label: Sıra, type: number, default: 99 }
       - { name: logo, label: Logo (beyaz, şeffaf zemin PNG/SVG), type: image, required: true }
       - { name: scale, label: Boyut düzeltme, type: number, default: 1, description: "Logolar alanlarına göre otomatik boyutlanır. Biri yine de iri ya da küçük görünürse 0.8 ya da 1.2 gibi bir sayı yaz." }
+      - { name: mobilSira, label: Mobilde sol sütun (sıra), type: number, description: "Hakkımızda sayfasında, mobilde bu logo sol sütunda alt alta dizilir (1, 2, 3 diye sırala). Boş bırakılanlar sağ sütunda normal sırasıyla durur." }
 
   - name: referanslar
     label: Müşteri yorumları
