@@ -12,7 +12,7 @@ interface Props { title?: string; description?: string; image?: ImageMetadata; t
 const { koyuUst = false, ...seo } = Astro.props;
 const s = await ayarlar();
 // "hizmetler" açılır menü: üstüne gelince alt sayfalar görünür, mobilde alt alta listelenir
-type Oge = { href: string; label: string; ayri?: boolean; tumu?: string; alt?: { href: string; label: string }[] };
+type Oge = { href: string; label: string; ayri?: boolean; tumuYok?: boolean; alt?: { href: string; label: string }[] };
 const menu: Oge[] = [
   { href: '/hizmetler', label: 'hizmetler', alt: [
     { href: '/marka-kimligi', label: 'marka kimliği ve branding' },
@@ -26,7 +26,7 @@ const menu: Oge[] = [
   ] },
   { href: '/yapay-zeka', label: 'yapay zeka' },
   { href: '/blog', label: 'blog' },
-  { href: '/hakkimizda', label: 'hakkımızda', tumu: 'hakkımızda', alt: [
+  { href: '/hakkimizda', label: 'hakkımızda', tumuYok: true, alt: [
     { href: '/hakkimizda#manifesto', label: 'manifesto' },
     { href: '/hakkimizda#ekibimiz', label: 'ekibimiz' },
     { href: '/hakkimizda#referanslarimiz', label: 'referanslarımız' },
@@ -76,7 +76,7 @@ const yol = Astro.url.pathname;
           <details class="mobil-alt">
             <summary>{m.label} <span class="ok" aria-hidden="true">▾</span></summary>
             {m.alt.map((a) => <a href={a.href} class="alt-link">{a.label}</a>)}
-            <a href={m.href} class="alt-link">{m.tumu ?? 'tüm hizmetler'} →</a>
+            {!m.tumuYok && <a href={m.href} class="alt-link">tüm hizmetler →</a>}
           </details>
         ) : (
           <a href={m.href} class={m.ayri ? 'ayri' : undefined}>{m.label}</a>
