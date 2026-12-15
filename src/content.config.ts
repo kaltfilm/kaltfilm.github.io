@@ -67,7 +67,8 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      date: z.coerce.date(),
+      date: z.coerce.date().optional(),
+      order: z.number().default(99),
       description: z.string().default(''),
       author: z.string().default('Kaltfilm'),
       category: z.enum(['ekip', 'stajyer']).default('ekip'),

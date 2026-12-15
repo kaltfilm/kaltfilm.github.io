@@ -17,7 +17,9 @@ export const yzTur = {
   reklam: { baslik: 'AI film', cip: 'AI film', ad: 'ai reklam' },
   proje: { baslik: 'yapay zekayla el ele', cip: 'el ele', ad: 'yapay zeka destekli proje' },
 } as const;
-export const bloglar = async () => (await getCollection('blog', (e) => !e.data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+// Tarihliler yeniden eskiye; tarihsizler onların altında, sıra numarasına göre.
+export const bloglar = async () => (await getCollection('blog', (e) => !e.data.draft)).sort((a, b) =>
+  a.data.date && b.data.date ? b.data.date.getTime() - a.data.date.getTime() : a.data.date ? -1 : b.data.date ? 1 : a.data.order - b.data.order);
 export const tarih = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 export const ekip = async () => sirala(await getCollection('ekip'));
 export const musteriler = async () => sirala(await getCollection('musteriler'));

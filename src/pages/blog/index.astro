@@ -24,7 +24,7 @@ const bolumler = [
             <li class="belir">
               <a href={`/blog/${y.id}`}>
                 {y.data.cover && <Image src={y.data.cover} alt={y.data.title} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 30vw" />}
-                <span class="kucuk tarih">{tarih(y.data.date)} · {y.data.author}</span>
+                <span class="kucuk tarih">{y.data.date ? `${tarih(y.data.date)} · ` : ''}{y.data.author}</span>
                 <span class="ad">{y.data.title}</span>
                 <span class="not">{y.data.description || ozet(y.body || '', 140)}</span>
               </a>

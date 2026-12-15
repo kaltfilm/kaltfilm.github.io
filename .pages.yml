@@ -97,7 +97,8 @@ content:
       sort: [date]
     fields:
       - { name: title, label: Başlık, type: string, required: true }
-      - { name: date, label: Tarih, type: date, required: true }
+      - { name: date, label: Tarih, type: date, description: "Bilmiyorsan boş bırak; yazıda tarih görünmez." }
+      - { name: order, label: Sıra (tarihsiz yazılar için), type: number, default: 99, description: "Tarihsiz yazılar tarihlilerin altında, küçük sayı önce gelecek şekilde sıralanır." }
       - { name: description, label: Kısa özet (Google'da görünür), type: text, description: "1-2 cümle, 155 karakteri geçmesin." }
       - { name: author, label: Yazar, type: string, default: Kaltfilm }
       - name: category

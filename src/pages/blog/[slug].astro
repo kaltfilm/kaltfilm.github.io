@@ -13,14 +13,14 @@ const d = y.data;
 const aciklama = d.description || ozet(y.body || d.title);
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: aciklama,
-  datePublished: d.date.toISOString(), inLanguage: 'tr', author: { '@type': 'Organization', name: d.author },
+  ...(d.date ? { datePublished: d.date.toISOString() } : {}), inLanguage: 'tr', author: { '@type': 'Organization', name: d.author },
   publisher: { '@id': new URL('/#kaltfilm', Astro.site).toString() }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
 }];
 ---
 <Base title={d.title} description={aciklama} image={d.cover} type="article" jsonLd={jsonLd}>
   <article class="kap yazi">
     <a href="/blog" class="kucuk geri">← blog</a>
-    <p class="kucuk tarih">{tarih(d.date)} · {d.author}</p>
+    <p class="kucuk tarih">{d.date ? `${tarih(d.date)} · ` : ''}{d.author}</p>
     <h1 class="baslik">{d.title}</h1>
     {d.cover && <Image src={d.cover} alt={d.title} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 900px" loading="eager" class="kapak" />}
     <div class="metin"><Content /></div>
