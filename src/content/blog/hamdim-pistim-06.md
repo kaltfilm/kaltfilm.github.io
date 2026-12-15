@@ -3,6 +3,7 @@ title: "Hamdım Piştim 06"
 author: "Mehmet Kaan Koca"
 category: stajyer
 order: 3
+cover: "../../assets/media/hamdim-pistim-06-kapak.jpg"
 description: "Stajyerimiz Mehmet Kaan Koca, ikinci bir okul olarak gördüğü Kaltfilm'de kurgu programlarının ötesinde kurgu düşüncesini öğrenmesini anlatıyor."
 ---
 

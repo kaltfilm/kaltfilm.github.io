@@ -3,6 +3,7 @@ title: "Hamdım Piştim 08"
 author: "Seda Nur Eyüpoğlu"
 category: stajyer
 order: 1
+cover: "../../assets/media/hamdim-pistim-08-kapak.jpg"
 description: "Stajyerimiz Seda Nur Eyüpoğlu, ilk stajında Kaltfilm'in sitcom tadındaki samimi ortamını ve fikirlerinin gerçekten önemsenmesini anlatıyor."
 ---
 

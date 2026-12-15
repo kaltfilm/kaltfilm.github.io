@@ -3,6 +3,7 @@ title: "Hamdım Piştim 01"
 author: "Miray Boran"
 category: stajyer
 order: 8
+cover: "../../assets/media/hamdim-pistim-01-kapak.jpg"
 description: "Stajyerimiz Miray Boran, Kaltfilm'deki ilk günlerinin heyecanını ve hata yapmaktan korkmadan üretmeyi nasıl öğrendiğini anlatıyor."
 ---
 

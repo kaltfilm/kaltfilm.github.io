@@ -3,6 +3,7 @@ title: "Hamdım Piştim 04"
 author: "Leyla Yade Süslü"
 category: stajyer
 order: 5
+cover: "../../assets/media/hamdim-pistim-04-kapak.jpg"
 description: "Stajyerimiz Leyla Yade Süslü, Kaltfilm'de anlamın fonttan renge, kadrajdan sessizliğe işin her detayına nasıl işlendiğini keşfetmesini anlatıyor."
 ---
 

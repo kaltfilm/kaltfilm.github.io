@@ -3,6 +3,7 @@ title: "Hamdım Piştim 02"
 author: "Alperen Yılmaz"
 category: stajyer
 order: 7
+cover: "../../assets/media/hamdim-pistim-02-kapak.jpg"
 description: "Stajyerimiz Alperen Yılmaz, Kaltfilm'de heyecandan terleyen bir stajyerden sorun çözmeyi seven bir iletişimciye dönüşmesini anlatıyor."
 ---
 

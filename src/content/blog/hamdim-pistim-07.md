@@ -1,9 +1,10 @@
 ---
 title: "Hamdım Piştim 07"
-author: "İpek Ezgi Yenibalıcı"
+author: "İpek Ezgi Yenibalcı"
 category: stajyer
 order: 2
-description: "Stajyerimiz İpek Ezgi Yenibalıcı, mezuniyetin hemen ardından başladığı Kaltfilm stajında sorumluluk almayı ve destekleyici bir ekibin parçası olmayı anlatıyor."
+cover: "../../assets/media/hamdim-pistim-07-kapak.jpg"
+description: "Stajyerimiz İpek Ezgi Yenibalcı, mezuniyetin hemen ardından başladığı Kaltfilm stajında sorumluluk almayı ve destekleyici bir ekibin parçası olmayı anlatıyor."
 ---
 
 **Evet, hazırsak kayda giriyoruz!**\

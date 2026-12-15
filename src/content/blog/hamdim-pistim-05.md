@@ -3,6 +3,7 @@ title: "Hamdım Piştim 05"
 author: "Zeynep Dila Akgün"
 category: stajyer
 order: 4
+cover: "../../assets/media/hamdim-pistim-05-kapak.jpg"
 description: "Stajyerimiz Zeynep Dila Akgün, Kaltfilm'de yardım istemeyi öğrenmesini, çekimden kurguya her şeyi denemesini ve hiç yalnız hissetmemesini anlatıyor."
 ---
 

@@ -23,7 +23,7 @@ const bolumler = [
           {b.yazilar.map((y) => (
             <li class="belir">
               <a href={`/blog/${y.id}`}>
-                {y.data.cover && <Image src={y.data.cover} alt={y.data.title} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 30vw" />}
+                {y.data.cover && <Image src={y.data.cover} alt={`${y.data.title}: ${y.data.author}`} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 30vw" />}
                 <span class="kucuk tarih">{y.data.date ? `${tarih(y.data.date)} · ` : ''}{y.data.author}</span>
                 <span class="ad">{y.data.title}</span>
                 <span class="not">{y.data.description || ozet(y.body || '', 140)}</span>
@@ -42,7 +42,7 @@ const bolumler = [
   .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }
   .liste ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 4vw, 48px); }
   .liste a { display: grid; gap: 10px; }
-  .liste img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+  .liste img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
   .tarih { color: var(--renk-soluk); }
   .ad { font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.1; transition: color .3s ease; }
   .liste a:hover .ad { color: var(--renk-vurgu); }

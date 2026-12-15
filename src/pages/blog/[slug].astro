@@ -22,7 +22,7 @@ const jsonLd = [{
     <a href="/blog" class="kucuk geri">← blog</a>
     <p class="kucuk tarih">{d.date ? `${tarih(d.date)} · ` : ''}{d.author}</p>
     <h1 class="baslik">{d.title}</h1>
-    {d.cover && <Image src={d.cover} alt={d.title} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 900px" loading="eager" class="kapak" />}
+    {d.cover && <Image src={d.cover} alt={`${d.title}: ${d.author}`} widths={[460, 920]} sizes="(max-width: 500px) 100vw, 460px" loading="eager" class="kapak" />}
     <div class="metin"><Content /></div>
   </article>
 </Base>
@@ -32,7 +32,8 @@ const jsonLd = [{
   .yazi .baslik { font-size: min(clamp(36px, 6vw, 88px), 11.4cqi); }
   .geri { color: var(--renk-soluk); }
   .tarih { color: var(--renk-vurgu); font-weight: 700; margin: 24px 0 12px; }
-  .kapak { width: 100%; height: auto; margin: 32px 0; border-radius: 4px; }
+  /* dikey kapak: masaüstünde ekranı kaplamasın diye genişliği sınırlı */
+  .kapak { width: min(100%, 460px); height: auto; margin: 32px 0; border-radius: 4px; }
   .metin { font-size: 19px; line-height: 1.65; }
   .metin :global(h2) { font-size: 28px; margin: 40px 0 12px; }
   .metin :global(h3) { font-size: 22px; margin: 28px 0 8px; }

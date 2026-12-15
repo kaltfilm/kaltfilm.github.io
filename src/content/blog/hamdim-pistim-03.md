@@ -3,6 +3,7 @@ title: "Hamdım Piştim 03"
 author: "Nil T Gökçe"
 category: stajyer
 order: 6
+cover: "../../assets/media/hamdim-pistim-03-kapak.jpg"
 description: "Stajyerimiz Nil T Gökçe, Kaltfilm'deki stajını yalnızca bir deneyim değil, kendini tanıma yolunda atılmış büyük bir adım olarak anlatıyor."
 ---
 
