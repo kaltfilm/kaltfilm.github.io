@@ -23,7 +23,7 @@ const bolumler = [
           {b.yazilar.map((y) => (
             <li class="belir">
               <a href={`/blog/${y.id}`}>
-                {y.data.cover && <Image src={y.data.cover} alt={`${y.data.title}: ${y.data.author}`} widths={[400, 800]} sizes="(max-width: 760px) 100vw, 30vw" />}
+                {y.data.cover && <Image src={y.data.cover} alt={`${y.data.title}: ${y.data.author}`} widths={[400, 800]} sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw" />}
                 <span class="kucuk tarih">{y.data.date ? `${tarih(y.data.date)} · ` : ''}{y.data.author}</span>
                 <span class="ad">{y.data.title}</span>
                 <span class="not">{y.data.description || ozet(y.body || '', 140)}</span>
@@ -40,7 +40,10 @@ const bolumler = [
   .etiket-ust { color: var(--renk-vurgu); font-weight: 700; margin-bottom: 16px; }
   .liste { padding-bottom: clamp(48px, 7vw, 96px); }
   .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }
-  .liste ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(28px, 4vw, 48px); }
+  .liste ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3vw, 40px); }
+  /* masaüstünde 4, tablette 2, mobilde 1 sütun */
+  @media (max-width: 1000px) { .liste ul { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .liste ul { grid-template-columns: 1fr; } }
   .liste a { display: grid; gap: 10px; }
   .liste img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
   .tarih { color: var(--renk-soluk); }

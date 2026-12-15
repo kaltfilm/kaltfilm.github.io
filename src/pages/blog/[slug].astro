@@ -10,6 +10,10 @@ export async function getStaticPaths() {
 const { y } = Astro.props;
 const { Content } = await render(y);
 const d = y.data;
+// masaüstünde "hamdım piştim 07" gibi başlıklarda ilk kelime üst satırda, gerisi alt satırda; mobilde tek satır
+const ilkBosluk = d.title.indexOf(' ');
+const baslikUst = ilkBosluk > 0 ? d.title.slice(0, ilkBosluk) : d.title;
+const baslikAlt = ilkBosluk > 0 ? d.title.slice(ilkBosluk + 1) : '';
 const aciklama = d.description || ozet(y.body || d.title);
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: aciklama,
@@ -20,21 +24,33 @@ const jsonLd = [{
 <Base title={d.title} description={aciklama} image={d.cover} type="article" jsonLd={jsonLd}>
   <article class="kap yazi">
     <a href="/blog" class="kucuk geri">← blog</a>
-    <p class="kucuk tarih">{d.date ? `${tarih(d.date)} · ` : ''}{d.author}</p>
-    <h1 class="baslik">{d.title}</h1>
-    {d.cover && <Image src={d.cover} alt={`${d.title}: ${d.author}`} widths={[460, 920]} sizes="(max-width: 500px) 100vw, 460px" loading="eager" class="kapak" />}
+    <!-- üst kısım: solda kapak, sağda alta yaslı yazar ve başlık (mobilde alt alta) -->
+    <header class={d.cover ? 'bas kapakli' : 'bas'}>
+      {d.cover && <Image src={d.cover} alt={`${d.title}: ${d.author}`} widths={[480, 960]} sizes="(max-width: 700px) 100vw, 440px" loading="eager" class="kapak" />}
+      <div class="bas-yazi">
+        <p class="kucuk tarih">{d.date ? `${tarih(d.date)} · ` : ''}{d.author}</p>
+        <h1 class="baslik">{baslikUst}{baslikAlt && <> <span class="alt-satir">{baslikAlt}</span></>}</h1>
+      </div>
+    </header>
     <div class="metin"><Content /></div>
   </article>
 </Base>
 <style>
-  .yazi { max-width: 820px; padding-block: clamp(40px, 7vw, 90px); container-type: inline-size; }
+  .yazi { max-width: calc(1120px + 2 * var(--kenar)); padding-block: clamp(40px, 7vw, 90px); }
+  .bas { margin: 32px 0 48px; }
+  .bas-yazi { container-type: inline-size; }
   /* başlık sütun genişliğine göre küçülür: "hamdım piştim 00" gibi başlıklar her ekranda tek satır, aynı punto */
-  .yazi .baslik { font-size: min(clamp(36px, 6vw, 88px), 11.4cqi); }
+  .yazi .baslik { font-size: min(clamp(36px, 6vw, 88px), 11.4cqi); line-height: 0.95; }
+  /* masaüstü: kapak solda, başlık sağda kapağın alt çizgisine yaslı */
+  @media (min-width: 701px) {
+    .bas.kapakli { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(24px, 3vw, 40px); align-items: end; }
+    .baslik .alt-satir { display: block; }
+  }
   .geri { color: var(--renk-soluk); }
   .tarih { color: var(--renk-vurgu); font-weight: 700; margin: 24px 0 12px; }
-  /* dikey kapak: masaüstünde ekranı kaplamasın diye genişliği sınırlı */
-  .kapak { width: min(100%, 460px); height: auto; margin: 32px 0; border-radius: 4px; }
-  .metin { font-size: 19px; line-height: 1.65; }
+  .kapak { display: block; width: 100%; height: auto; border-radius: 4px; }
+  @media (max-width: 700px) { .bas .kapak { margin-bottom: 8px; } }
+  .metin { max-width: 820px; font-size: 19px; line-height: 1.65; }
   .metin :global(h2) { font-size: 28px; margin: 40px 0 12px; }
   .metin :global(h3) { font-size: 22px; margin: 28px 0 8px; }
   .metin :global(a) { color: var(--renk-vurgu); text-decoration: underline; }
