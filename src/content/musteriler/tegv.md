@@ -1,5 +1,5 @@
 ---
 name: "TEGV"
-order: 23
+order: 19
 logo: "../../assets/media/logolar/tegv.png"
 ---
