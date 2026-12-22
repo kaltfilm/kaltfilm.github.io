@@ -19,6 +19,7 @@ content:
       - { name: title, label: Proje adı, type: string, required: true }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false }
+      - { name: ai, label: AI ile yapıldı, type: boolean, default: false, description: "İşaretlenirse kartın sağ altında küçük AI rozeti çıkar." }
       - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf }, { value: web, label: Web sitesi } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }
@@ -44,6 +45,7 @@ content:
       - { name: title, label: Proje adı, type: string, required: true }
       - { name: order, label: Sıra (küçük sayı önce gelir), type: number, default: 99 }
       - { name: featured, label: Ana sayfada göster, type: boolean, default: false, description: "İşaretliler önce gelir; 6 projeye sıradaki projelerle tamamlanır." }
+      - { name: ai, label: AI ile yapıldı, type: boolean, default: false, description: "İşaretlenirse kartın sağ altında küçük AI rozeti çıkar." }
       - { name: showOn, label: Hizmet sayfalarında göster, type: select, options: { multiple: true, values: [ { value: kampanya, label: Kampanyalar }, { value: sosyal-medya, label: Sosyal medya }, { value: marka-kimligi, label: Marka kimliği }, { value: animasyon, label: Animasyon }, { value: fotograf, label: Fotoğraf }, { value: web, label: Web sitesi } ] }, description: "İşaretlenen hizmet sayfalarında (kampanya, sosyal medya, marka kimliği, animasyon, fotoğraf) proje orada da görünür." }
       - { name: hidden, label: Gizle (sitede görünmesin), type: boolean, default: false }
       - { name: year, label: Yıl, type: string }

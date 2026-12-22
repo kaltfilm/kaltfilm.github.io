@@ -1,9 +1,23 @@
 ---
+import { Image } from 'astro:assets';
+import egitim1 from '../../assets/media/yz-egitim-1.jpg';
+import egitim2 from '../../assets/media/yz-egitim-2.jpg';
+import egitim3 from '../../assets/media/yz-egitim-3.jpg';
 import Harfler from '../../components/Harfler.astro';
 import Base from '../../layouts/Base.astro';
 import ProjeKart from '../../components/ProjeKart.astro';
 import { yapayZeka, yzTur } from '../../lib/site';
 const liste = await yapayZeka();
+const egitimGorsel = [
+  { g: egitim1, alt: 'atölyede ayakta anlatan bir kişi ve onu dinleyen ekip' },
+  { g: egitim2, alt: 'masada bir metni birlikte inceleyen iki kişi' },
+  { g: egitim3, alt: 'pencere kenarında dizüstü bilgisayarla çalışan bir kişi' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Service', name: 'AI-native adaptasyon eğitimi', serviceType: 'Şirketlere yapay zeka eğitimi',
+  description: 'Şirketlere ve ekiplere yapay zekayı günlük işlerine yerleştirmeyi öğreten uygulamalı eğitim.',
+  url: new URL('/yapay-zeka/#egitim', Astro.site).toString(), provider: { '@id': new URL('/#kaltfilm', Astro.site).toString() }, areaServed: 'Türkiye',
+}];
 // Aynı başlığı taşıyan türler (AI film ve AI reklam) tek bölümde toplanır
 const basliklar = [...new Set(Object.values(yzTur).map((t) => t.baslik))];
 const bolumler = basliklar
@@ -13,7 +27,7 @@ const bolumler = basliklar
   })
   .filter((b) => b.isler.length);
 ---
-<Base title="Yapay zeka ile film ve reklam üretimi (AI film)" description="Kaltfilm yapay zeka işleri: AI filmler, AI reklamlar ve yapay zeka desteğiyle geliştirilen projeler. Her plan önce previzle kurulur, sonra yapay zekayla üretilir.">
+<Base title="Yapay zeka: AI film, AI reklam ve şirketlere yapay zeka eğitimi" description="Kaltfilm yapay zeka işleri: AI filmler, AI reklamlar, yapay zeka destekli projeler ve şirketlere AI-native adaptasyon eğitimi. Kadıköy, İstanbul." jsonLd={jsonLd}>
   <section class="kap liste-ust">
     <h1 class="baslik">
       <span class="satir"><span><Harfler yazi="kamera yok," /></span></span>
@@ -30,6 +44,7 @@ const bolumler = basliklar
     {bolumler.length > 0 && (
       <nav class="atla kucuk belir" aria-label="bölümler">
         {bolumler.map((b) => <a href={`#${b.k}`}>{b.baslik} <sup>{String(b.isler.length).padStart(2, '0')}</sup></a>)}
+        <a href="#egitim">ai-native adaptasyon eğitimi</a>
       </nav>
     )}
   </section>
@@ -44,6 +59,21 @@ const bolumler = basliklar
       </div>
     </section>
   ))}
+
+  <section class="kap bolum" id="egitim">
+    <div class="egitim-ust belir">
+      <h2>ai-native adaptasyon eğitimi</h2>
+      <div>
+        <p>yapay zekayı şirketinizin günlük işinin parçası yapıyoruz. doğru aracı seçmeyi, iyi talimat yazmayı, gelen sonucu kontrol etmeyi ve ekibinize özel yardımcılar kurmayı kendi işleriniz üzerinden, uygulayarak çalışıyoruz.</p>
+        <a class="egitim-link" href="/iletisim">ekibiniz için konuşalım <span>→</span></a>
+      </div>
+    </div>
+    <div class="egitim-gorsel">
+      {egitimGorsel.map((e) => (
+        <div class="acil"><Image src={e.g} alt={e.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 50vw" /><span class="ai-rozet">AI</span></div>
+      ))}
+    </div>
+  </section>
 
   {bolumler.length === 0 && (
     <section class="kap bos belir">
@@ -70,6 +100,22 @@ const bolumler = basliklar
   .atla a:hover { color: var(--renk-vurgu); }
   .bolum { padding-bottom: clamp(48px, 7vw, 96px); scroll-margin-top: 100px; }
   .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }
+  .egitim-ust { padding-top: 24px; border-top: 1px solid currentColor; display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 4vw, 64px); margin-bottom: clamp(28px, 4vw, 48px); }
+  .egitim-ust h2 { font-size: clamp(32px, 4.4vw, 64px); line-height: 1; text-wrap: balance; }
+  .egitim-ust p { margin: 0 0 20px; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
+  .egitim-link { font-weight: 700; border-bottom: 2px solid currentColor; padding-bottom: 3px; transition: color .3s ease; }
+  .egitim-link:hover { color: var(--renk-vurgu); }
+  /* solda büyük kare, sağda üst üste iki kare; özneler görsellerin sağında */
+  .egitim-gorsel { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); aspect-ratio: 9 / 4; }
+  .egitim-gorsel > div { position: relative; overflow: hidden; border-radius: var(--kose); background: #ddd; }
+  .egitim-gorsel > div:first-child { grid-row: span 2; }
+  .egitim-gorsel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  @media (max-width: 760px) {
+    .egitim-ust { grid-template-columns: 1fr; }
+    .egitim-gorsel { grid-template-columns: 1fr 1fr; grid-template-rows: auto; aspect-ratio: auto; }
+    .egitim-gorsel > div { aspect-ratio: 1; }
+    .egitim-gorsel > div:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 4 / 3; }
+  }
   .izgara { row-gap: clamp(32px, 4vw, 56px); }
   .bos { padding-block: clamp(40px, 10vw, 140px); }
   .bos p.kucuk { color: var(--renk-soluk); margin-top: 12px; }

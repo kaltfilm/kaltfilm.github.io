@@ -94,6 +94,8 @@ button, input, textarea { font: inherit; text-transform: none; }
 .kart-medya { position: relative; overflow: hidden; border-radius: var(--kose); background: #ddd; aspect-ratio: 16 / 10; }
 .kart-medya img, .kart-medya video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--egri), opacity .5s ease, scale 1.6s var(--egri); }
 .kart-medya video { opacity: 0; }
+/* AI ile yapılan işlerde kapağın sağ altındaki küçük rozet */
+.ai-rozet { position: absolute; z-index: 1; right: 12px; bottom: 12px; padding: 3px 7px 2px; border-radius: var(--kose); background: rgba(17, 17, 17, .72); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .06em; text-transform: none; pointer-events: none; }
 .kart:hover .kart-medya video.hazir { opacity: 1; }
 .kart:hover .kart-medya img, .kart:hover .kart-medya video { transform: scale(1.04); }
 .kart-alt { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-size: 18px; }

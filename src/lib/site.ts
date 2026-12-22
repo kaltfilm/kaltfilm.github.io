@@ -37,9 +37,9 @@ export type HizmetEtiketi = 'kampanya' | 'sosyal-medya' | 'marka-kimligi' | 'ani
 export async function hizmetIsleri(etiket: HizmetEtiketi) {
   const [v, t, y] = await Promise.all([videolar(), tasarimlar(), yapayZeka()]);
   return [
-    ...v.filter((e) => e.data.showOn.includes(etiket)).map((e) => ({ href: `/produksiyon/${e.id}`, title: e.data.title, meta: [e.data.category || 'film', e.data.year].filter(Boolean).join(' · '), cover: e.data.cover, preview: e.data.previewVideo, order: e.data.order })),
-    ...t.filter((e) => e.data.showOn.includes(etiket)).map((e) => ({ href: `/tasarim/${e.id}`, title: e.data.title, meta: ['tasarım', e.data.year].filter(Boolean).join(' · '), cover: e.data.cover, preview: e.data.videos[0] ?? '', order: e.data.order })),
-    ...y.filter((e) => e.data.showOn.includes(etiket)).map((e) => ({ href: `/yapay-zeka/${e.id}`, title: e.data.title, meta: [yzTur[e.data.kind].ad, e.data.year].filter(Boolean).join(' · '), cover: e.data.cover, preview: e.data.previewVideo, order: e.data.order })),
+    ...v.filter((e) => e.data.showOn.includes(etiket)).map((e) => ({ href: `/produksiyon/${e.id}`, title: e.data.title, meta: [e.data.category || 'film', e.data.year].filter(Boolean).join(' · '), cover: e.data.cover, preview: e.data.previewVideo, order: e.data.order, ai: e.data.ai })),
+    ...t.filter((e) => e.data.showOn.includes(etiket)).map((e) => ({ href: `/tasarim/${e.id}`, title: e.data.title, meta: ['tasarım', e.data.year].filter(Boolean).join(' · '), cover: e.data.cover, preview: e.data.videos[0] ?? '', order: e.data.order, ai: e.data.ai })),
+    ...y.filter((e) => e.data.showOn.includes(etiket)).map((e) => ({ href: `/yapay-zeka/${e.id}`, title: e.data.title, meta: [yzTur[e.data.kind].ad, e.data.year].filter(Boolean).join(' · '), cover: e.data.cover, preview: e.data.previewVideo, order: e.data.order, ai: true })),
   ];
 }
 

@@ -23,18 +23,18 @@ const hafif = (yol?: string) => {
 };
 
 // Ortak iş kartı biçimi: tasarım ve film aynı ızgarada
-type Is = { tur: 'tasarim' | 'film' | 'yz'; cip: string; baslik: string; etiket: string; href: string; kapak: any; video: string };
+type Is = { tur: 'tasarim' | 'film' | 'yz'; cip: string; baslik: string; etiket: string; href: string; kapak: any; video: string; ai: boolean };
 const tasarimIs = (t: (typeof tumTasarim)[number]): Is => ({
   tur: 'tasarim', cip: 'masadan', baslik: t.data.title, etiket: ['tasarım', t.data.year].filter(Boolean).join(' · '),
-  href: `/tasarim/${t.id}`, kapak: t.data.cover, video: hafif(t.data.videos[0]),
+  href: `/tasarim/${t.id}`, kapak: t.data.cover, video: hafif(t.data.videos[0]), ai: t.data.ai,
 });
 const filmIs = (v: (typeof hepsi)[number]): Is => ({
   tur: 'film', cip: 'setten', baslik: v.data.title, etiket: v.data.category || 'film',
-  href: `/produksiyon/${v.id}`, kapak: v.data.cover, video: hafif(v.data.previewVideo),
+  href: `/produksiyon/${v.id}`, kapak: v.data.cover, video: hafif(v.data.previewVideo), ai: v.data.ai,
 });
 const yzIs = (y: (typeof tumYz)[number]): Is => ({
   tur: 'yz', cip: yzTur[y.data.kind].cip, baslik: y.data.title, etiket: yzTur[y.data.kind].ad,
-  href: `/yapay-zeka/${y.id}`, kapak: y.data.cover, video: hafif(y.data.previewVideo),
+  href: `/yapay-zeka/${y.id}`, kapak: y.data.cover, video: hafif(y.data.previewVideo), ai: true,
 });
 
 // Seçili işler: işaretli tasarımlar (yoksa ilk 6) ve işaretli filmler, iki tasarım bir film sırasıyla
@@ -107,6 +107,7 @@ const masa = tumTasarim.flatMap((t) => t.data.gallery.slice(0, 2).map((g) => ({ 
             <Image src={i.kapak} alt={i.baslik} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 58vw" loading={n < 2 ? 'eager' : 'lazy'} />
             {i.video && <video data-src={i.video} muted loop playsinline preload="none" aria-hidden="true"></video>}
             <span class={`is-tur kucuk ${i.tur}`}>{i.cip}</span>
+            {i.ai && <span class="ai-rozet">AI</span>}
           </div>
           <div class="is-alt belir"><h3>{i.baslik}</h3><span class="kucuk">{i.etiket}</span></div>
         </a>

@@ -41,7 +41,7 @@ const jsonLd = [
     <h2 class="kucuk bolum-baslik belir">{isBasligi}</h2>
     {isler.length > 0 ? (
       <div class="izgara">
-        {isler.map((i, n) => <ProjeKart href={i.href} title={i.title} meta={i.meta} cover={i.cover} preview={i.preview} eager={n < 2} />)}
+        {isler.map((i, n) => <ProjeKart href={i.href} title={i.title} meta={i.meta} cover={i.cover} preview={i.preview} ai={i.ai} eager={n < 2} />)}
       </div>
     ) : <p class="bos belir">{bosIs}</p>}
   </section>

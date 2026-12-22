@@ -12,7 +12,7 @@ const liste = await videolar();
   </section>
   <section class="kap izgara">
     {liste.map((v, i) => (
-      <ProjeKart href={`/produksiyon/${v.id}`} title={v.data.title} meta={[v.data.category, v.data.year].filter(Boolean).join(' · ')} cover={v.data.cover} preview={v.data.previewVideo} eager={i < 2} />
+      <ProjeKart href={`/produksiyon/${v.id}`} title={v.data.title} meta={[v.data.category, v.data.year].filter(Boolean).join(' · ')} cover={v.data.cover} preview={v.data.previewVideo} ai={v.data.ai} eager={i < 2} />
     ))}
   </section>
 </Base>

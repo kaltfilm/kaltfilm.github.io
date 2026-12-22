@@ -13,13 +13,14 @@ const hizmetler = [
   { ad: 'animasyon', href: '/animasyon', not: 'anlatması zor olanı hareketle anlatıyoruz. 2d animasyon, motion graphics, açıklayıcı videolar, logo ve jenerik animasyonlarıyla fikirleri akılda kalır hâle getiriyoruz.' },
   { ad: 'fotoğraf', href: '/fotograf', not: 'ürünlerinizi, ekibinizi, mekanınızı ve etkinliklerinizi markanızın diliyle fotoğraflıyoruz. stüdyoda ya da yerinde çekiyor, rötuşlayıp sosyal medyaya, web sitesine ve baskıya hazır teslim ediyoruz.' },
   { ad: 'yapay zeka', href: '/yapay-zeka', not: 'her planı önce previzle kurup yapay zekayla film ve reklam üretiyoruz. ai film, ai reklam ve yapay zeka destekli dijital projelerle kameranın gidemediği yerlere gidiyoruz.' },
+  { ad: 'ai-native adaptasyon eğitimi', href: '/yapay-zeka#egitim', not: 'şirketlere ve ekiplere yapay zekayı günlük işlerine yerleştirmeyi öğretiyoruz. araç seçiminden talimat yazmaya, sonucu kontrol etmekten ekibe özel yardımcılar kurmaya kadar uygulayarak çalışıyoruz.' },
 ];
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'ItemList', name: 'Kaltfilm hizmetleri',
-  itemListElement: hizmetler.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.ad, url: new URL(h.href + '/', Astro.site).toString() })),
+  itemListElement: hizmetler.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h.ad, url: new URL(h.href.replace(/(#.*)?$/, '/$1'), Astro.site).toString() })),
 }];
 ---
-<Base title="Hizmetler: tasarım, branding, film, animasyon, fotoğraf, sosyal medya" description="Kaltfilm hizmetleri: grafik tasarım, marka kimliği ve branding, film ve video prodüksiyon, animasyon, fotoğraf, sosyal medya yönetimi, kampanya ve konsept, yapay zeka ile film ve reklam. Kadıköy, İstanbul." jsonLd={jsonLd}>
+<Base title="Hizmetler: tasarım, branding, film, animasyon, fotoğraf, sosyal medya" description="Kaltfilm hizmetleri: grafik tasarım, marka kimliği ve branding, film ve video prodüksiyon, animasyon, fotoğraf, sosyal medya yönetimi, kampanya ve konsept, yapay zeka ile film ve reklam, şirketlere yapay zeka eğitimi. Kadıköy, İstanbul." jsonLd={jsonLd}>
   <section class="kap ust">
     <p class="kucuk belir etiket-ust">hizmetlerimiz</p>
     <h1 class="baslik"><span class="satir"><span><Harfler yazi="neler yapıyoruz?" /></span></span></h1>

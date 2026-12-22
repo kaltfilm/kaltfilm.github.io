@@ -15,7 +15,7 @@ const liste = await tasarimlar();
   </section>
   <section class="kap izgara">
     {liste.map((t, i) => (
-      <ProjeKart href={`/tasarim/${t.id}`} title={t.data.title} meta={t.data.year} cover={t.data.cover} eager={i < 2} oran="1 / 1" />
+      <ProjeKart href={`/tasarim/${t.id}`} title={t.data.title} meta={t.data.year} cover={t.data.cover} ai={t.data.ai} eager={i < 2} oran="1 / 1" />
     ))}
   </section>
 </Base>

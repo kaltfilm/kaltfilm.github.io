@@ -24,6 +24,7 @@ ${satir('Kampanyalar', '/kampanyalar/', 'kampanya fikri, kampanya filmi, kampany
 ${satir('Sosyal medya yönetimi', '/sosyal-medya/', 'strateji, içerik planı, reels ve kısa video, post ve carousel tasarımı, hesap yönetimi')}
 ${satir('Film ve video prodüksiyon', '/produksiyon/', 'kampanya filmi, reklam filmi, belgesel, etkinlik filmi, kısa film')}
 ${satir('Yapay zeka ile film ve reklam', '/yapay-zeka/', 'AI film, AI reklam ve yapay zeka destekli projeler')}
+${satir('AI-native adaptasyon eğitimi', '/yapay-zeka/#egitim', 'şirketlere ve ekiplere uygulamalı yapay zeka eğitimi')}
 
 ## Prodüksiyon işleri
 ${v.map((e) => satir(e.data.title, `/produksiyon/${e.id}/`, [e.data.category, e.data.year, e.data.client].filter(Boolean).join(', '))).join('\n')}
