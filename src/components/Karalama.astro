@@ -1,0 +1,16 @@
+---
+// Fotoğrafın üstüne turuncu, elle çizilmiş gibi duran çizgiler. Koordinatlar 900 x 600'lük fotoğrafa göre.
+interface Props { cizgiler: string[]; kalinlik?: number }
+const { cizgiler, kalinlik = 7 } = Astro.props;
+---
+<svg class="karalama" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={`stroke-width:${kalinlik}`}>
+  {cizgiler.map((d, i) => <path d={d} pathLength="1" style={`--n:${i}`} />)}
+</svg>
+<style>
+  .karalama { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--renk-vurgu); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  /* fotoğraf görününce çizgiler sırayla çizilir */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .karalama path { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; transition: stroke-dashoffset .7s ease-out calc(.5s + var(--n) * .09s); }
+    :global(.js .gorundu) .karalama path { stroke-dashoffset: 0; }
+  }
+</style>

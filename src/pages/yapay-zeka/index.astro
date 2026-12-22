@@ -5,27 +5,55 @@ import egitim2 from '../../assets/media/yz-egitim-2.jpg';
 import egitim3 from '../../assets/media/yz-egitim-3.jpg';
 import Harfler from '../../components/Harfler.astro';
 import Base from '../../layouts/Base.astro';
+import Karalama from '../../components/Karalama.astro';
 import ProjeKart from '../../components/ProjeKart.astro';
 import { yapayZeka, yzTur } from '../../lib/site';
 const liste = await yapayZeka();
+// Fotoğraflar Unsplash'ten (ücretsiz lisans): g1Kr4Ozfoac, Of_m3hMsoAA, SYTO3xs06fU. Siyah beyaza çevrildi, çizimler bizim.
 const egitimGorsel = [
-  { g: egitim1, alt: 'atölyede ayakta anlatan bir kişi ve onu dinleyen ekip' },
-  { g: egitim2, alt: 'masada bir metni birlikte inceleyen iki kişi' },
-  { g: egitim3, alt: 'pencere kenarında dizüstü bilgisayarla çalışan bir kişi' },
+  { g: egitim1, alt: 'dizüstü bilgisayarların başında gülerek çalışan üç kişi', kalinlik: 6.5, cizgiler: [
+    // ekrandan çıkan kıvrımlı ok
+    'M352 254 C372 236 366 214 344 216 C322 219 326 246 346 238 C364 230 356 204 338 190',
+    // ampul
+    'M318 146 C318 126 288 116 288 82 C288 50 312 32 336 32 C362 32 384 52 383 82 C382 114 354 126 353 147',
+    'M317 150 C330 146 342 153 356 148', 'M320 163 C332 159 342 165 353 161', 'M328 175 C334 178 340 178 346 174',
+    'M320 142 C322 116 310 98 318 92 C327 87 330 106 336 104 C343 102 344 86 353 91 C361 98 348 116 350 141',
+    'M264 88 L240 90', 'M270 50 L250 37', 'M300 20 L292 4', 'M404 46 L422 32', 'M410 84 L434 86',
+    // taç
+    'M452 88 L440 36 L468 62 L490 20 L510 60 L542 32 L534 86 C508 78 478 80 450 89', 'M458 100 C482 90 508 90 530 97',
+    // sağdaki kıvılcımlar
+    'M812 54 L814 118', 'M780 87 L846 84', 'M792 64 L834 108', 'M834 63 L793 109',
+    'M768 158 C780 150 786 166 796 158 C806 150 812 166 822 158 C832 150 838 166 850 157',
+    // masanın kenarı boyunca karalama
+    'M330 512 C420 520 520 540 622 562 C540 552 470 546 392 540 C480 552 540 564 600 580',
+  ] },
+  { g: egitim2, alt: 'bir dizüstü bilgisayarın ekranını birlikte inceleyen dört kişilik ekip', kalinlik: 11, cizgiler: [
+    // işaret eden parmak
+    'M508 352 L484 336', 'M502 382 L472 386', 'M536 398 L540 414',
+    // bilgisayarın etrafı
+    'M292 424 C300 386 520 382 528 440 C536 520 520 546 404 546 C290 546 270 500 296 410',
+    // yıldız
+    'M36 150 L58 78 L84 148 L22 104 L96 100 L34 152',
+    // alttaki dalga
+    'M590 556 C610 530 624 580 646 554 C666 530 680 580 702 554 C722 532 734 572 752 556',
+  ] },
+  { g: egitim3, alt: 'yukarıdan bakışta dizüstü bilgisayarlarla dolu ortak bir çalışma masası', kalinlik: 11, cizgiler: [
+    // masadaki bilgisayarları bağlayan çizgi
+    'M392 130 C450 210 470 236 540 226 C590 218 600 200 628 214', 'M604 190 L632 214 L602 238',
+    'M632 330 C590 296 534 306 504 366', 'M494 332 L502 370 L538 354',
+    // telefonun etrafı
+    'M690 440 C700 408 784 410 786 474 C788 548 688 550 686 476 C684 440 720 414 766 424',
+    // kahveden çıkan buhar
+    'M232 214 C218 196 246 184 232 164', 'M260 210 C246 192 274 180 260 160',
+    // kulaklıktan çıkan notalar
+    'M196 430 L196 376 L238 364 L238 418', 'M196 430 C190 420 174 424 176 436 C180 446 198 442 196 428', 'M238 418 C232 408 216 412 218 424 C222 434 240 430 238 416',
+  ] },
 ];
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'Service', name: 'AI-native adaptasyon eğitimi', serviceType: 'Şirketlere yapay zeka eğitimi',
   description: 'Şirketlere ve ekiplere yapay zekayı günlük işlerine yerleştirmeyi öğreten uygulamalı eğitim.',
   url: new URL('/yapay-zeka/#egitim', Astro.site).toString(), provider: { '@id': new URL('/#kaltfilm', Astro.site).toString() }, areaServed: 'Türkiye',
 }];
-// Aynı başlığı taşıyan türler (AI film ve AI reklam) tek bölümde toplanır
-const basliklar = [...new Set(Object.values(yzTur).map((t) => t.baslik))];
-const bolumler = basliklar
-  .map((baslik) => {
-    const turler = (Object.keys(yzTur) as (keyof typeof yzTur)[]).filter((k) => yzTur[k].baslik === baslik);
-    return { k: turler[0], baslik, isler: liste.filter((y) => turler.includes(y.data.kind)) };
-  })
-  .filter((b) => b.isler.length);
 ---
 <Base title="Yapay zeka: AI film, AI reklam ve şirketlere yapay zeka eğitimi" description="Kaltfilm yapay zeka işleri: AI filmler, AI reklamlar, yapay zeka destekli projeler ve şirketlere AI-native adaptasyon eğitimi. Kadıköy, İstanbul." jsonLd={jsonLd}>
   <section class="kap liste-ust">
@@ -41,24 +69,7 @@ const bolumler = basliklar
         <span class="rozet-yazi"><span class="rozet-ad">Startups</span><span class="rozet-alt">programı üyesi</span></span>
       </a>
     </div>
-    {bolumler.length > 0 && (
-      <nav class="atla kucuk belir" aria-label="bölümler">
-        {bolumler.map((b) => <a href={`#${b.k}`}>{b.baslik} <sup>{String(b.isler.length).padStart(2, '0')}</sup></a>)}
-        <a href="#egitim">ai-native adaptasyon eğitimi</a>
-      </nav>
-    )}
   </section>
-
-  {bolumler.map((b) => (
-    <section class="kap bolum" id={b.k}>
-      <h2 class="kucuk bolum-baslik belir">{b.baslik}</h2>
-      <div class="izgara">
-        {b.isler.map((y, i) => (
-          <ProjeKart href={`/yapay-zeka/${y.id}`} title={y.data.title} meta={[yzTur[y.data.kind].ad, y.data.year].filter(Boolean).join(' · ')} cover={y.data.cover} preview={y.data.previewVideo} eager={i < 2} />
-        ))}
-      </div>
-    </section>
-  ))}
 
   <section class="kap bolum" id="egitim">
     <div class="egitim-ust belir">
@@ -70,12 +81,22 @@ const bolumler = basliklar
     </div>
     <div class="egitim-gorsel">
       {egitimGorsel.map((e) => (
-        <div class="acil"><Image src={e.g} alt={e.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 50vw" /><span class="ai-rozet">AI</span></div>
+        <div class="acil"><Image src={e.g} alt={e.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 92vw, 50vw" /><Karalama cizgiler={e.cizgiler} kalinlik={e.kalinlik} /></div>
       ))}
     </div>
   </section>
 
-  {bolumler.length === 0 && (
+  {liste.length > 0 && (
+    <section class="kap bolum" aria-label="yapay zeka işleri">
+      <div class="tek-satir">
+        {liste.map((y) => (
+          <ProjeKart href={`/yapay-zeka/${y.id}`} title={y.data.title} meta={[yzTur[y.data.kind].ad, y.data.year].filter(Boolean).join(' · ')} cover={y.data.cover} preview={y.data.previewVideo} sizes="(max-width: 760px) 78vw, 33vw" />
+        ))}
+      </div>
+    </section>
+  )}
+
+  {liste.length === 0 && (
     <section class="kap bos belir">
       <p class="dev-yazi">ilk işler yolda.</p>
       <p class="kucuk">ilk işler çok yakında burada.</p>
@@ -94,29 +115,34 @@ const bolumler = basliklar
   .rozet-yazi { display: grid; line-height: 1.1; padding-left: 14px; border-left: 1px solid rgba(20, 20, 19, .18); }
   .rozet-ad { font-weight: 700; font-size: 15px; }
   .rozet-alt { font-size: 12px; color: #5e5d59; }
-  .atla { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; }
-  .atla a { font-weight: 700; }
-  .atla a, .bolum-baslik { text-transform: none; }
-  .atla a:hover { color: var(--renk-vurgu); }
   .bolum { padding-bottom: clamp(48px, 7vw, 96px); scroll-margin-top: 100px; }
-  .bolum-baslik { padding-top: 16px; border-top: 1px solid currentColor; margin-bottom: 24px; font-weight: 700; }
+  #egitim { padding-block: 0 clamp(32px, 4vw, 56px); }
+  #egitim + .bolum { padding-top: 0; }
   .egitim-ust { padding-top: 24px; border-top: 1px solid currentColor; display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 4vw, 64px); margin-bottom: clamp(28px, 4vw, 48px); }
   .egitim-ust h2 { font-size: clamp(32px, 4.4vw, 64px); line-height: 1; text-wrap: balance; }
   .egitim-ust p { margin: 0 0 20px; max-width: 52ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
   .egitim-link { font-weight: 700; border-bottom: 2px solid currentColor; padding-bottom: 3px; transition: color .3s ease; }
   .egitim-link:hover { color: var(--renk-vurgu); }
-  /* solda büyük kare, sağda üst üste iki kare; özneler görsellerin sağında */
-  .egitim-gorsel { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); aspect-ratio: 9 / 4; }
-  .egitim-gorsel > div { position: relative; overflow: hidden; border-radius: var(--kose); background: #ddd; }
-  .egitim-gorsel > div:first-child { grid-row: span 2; }
-  .egitim-gorsel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  /* solda büyük kare, sağda üst üste iki kare */
+  .egitim-gorsel { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(12px, 1.6vw, 24px); }
+  .egitim-gorsel > div { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--kose); background: #ddd; }
+  .egitim-gorsel > div:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .egitim-gorsel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 760px) {
     .egitim-ust { grid-template-columns: 1fr; }
-    .egitim-gorsel { grid-template-columns: 1fr 1fr; grid-template-rows: auto; aspect-ratio: auto; }
-    .egitim-gorsel > div { aspect-ratio: 1; }
-    .egitim-gorsel > div:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 4 / 3; }
+    .egitim-gorsel { grid-template-columns: 1fr 1fr; }
+    .egitim-gorsel > div:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 3 / 2; }
   }
-  .izgara { row-gap: clamp(32px, 4vw, 56px); }
+  /* işler tek satırda; üçten fazla olursa ve telefonda yana kayar */
+  .tek-satir { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--ara)) / 3); --ara: clamp(12px, 1.6vw, 24px); gap: var(--ara); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .tek-satir::-webkit-scrollbar { display: none; }
+  .tek-satir > :global(*) { scroll-snap-align: start; min-width: 0; }
+  /* yana kayan kutu, alttan belirme efektini kestiği için burada yazılar hep açık */
+  .tek-satir :global(.belir) { opacity: 1 !important; translate: none !important; }
+  @media (max-width: 760px) {
+    .tek-satir { grid-auto-columns: 78%; }
+    .tek-satir :global(.kart-alt) { flex-direction: column; align-items: flex-start; gap: 2px; }
+  }
   .bos { padding-block: clamp(40px, 10vw, 140px); }
   .bos p.kucuk { color: var(--renk-soluk); margin-top: 12px; }
 </style>
