@@ -1,0 +1,83 @@
+---
+// Gizlilik ve KVKK aydınlatma metni. Reklam formları ve kariyer başvuruları bu sayfaya bağlanır.
+// Sitede veri toplayan yeni bir şey eklenirse (form, ölçüm kodu, reklam pikseli) bu metin de güncellenmeli.
+import Base from '../layouts/Base.astro';
+import { ayarlar } from '../lib/site';
+const s = await ayarlar();
+---
+<Base title="Gizlilik ve KVKK aydınlatma metni" description="Kaltfilm'in web sitesinde, eğitim ve teklif formlarında ve iş başvurularında kişisel verileri nasıl işlediğini anlatan KVKK aydınlatma metni.">
+  <article class="kap gizlilik">
+    <h1 class="baslik">gizlilik ve kvkk</h1>
+    <div class="metin">
+      <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesine göre hazırlanmış aydınlatma metnidir.</p>
+
+      <h2>Veri sorumlusu</h2>
+      <p>
+        {s.legalName || 'Kaltfilm'}<br />
+        {s.address}<br />
+        {s.phone}
+      </p>
+      <p>
+        <strong>Kişisel verilerden sorumlu kişiler:</strong><br />
+        Okan Erünsal, <a href="mailto:okanerunsal@kaltfilm.com">okanerunsal@kaltfilm.com</a><br />
+        Aslıhan Örün, <a href="mailto:aslihanorun@kaltfilm.com">aslihanorun@kaltfilm.com</a>
+      </p>
+
+      <h2 id="formlar">Eğitim ve teklif formları</h2>
+      <p><strong>Hangi veriler:</strong> Instagram ve Facebook'taki reklam formlarımızda ya da bize yazdığınız mesajda verdiğiniz bilgiler: ad soyad, şirket, e-posta, telefon ve sorulara verdiğiniz cevaplar.</p>
+      <p><strong>Neden:</strong> Talebinize cevap vermek, sizinle görüşmek ve teklif hazırlamak için.</p>
+      <p><strong>Hukuki sebep:</strong> Kendi adınıza yazıyorsanız bir sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK madde 5/2-c). Şirketiniz adına yazıyorsanız talebinize cevap vermekteki meşru menfaatimiz (KVKK madde 5/2-f).</p>
+      <p><strong>Kimlere aktarılır:</strong> Reklam formunu sunan Meta'ya (Instagram ve Facebook) ve e-posta hizmetimizi sağlayan Google'a. Meta, formdaki verileri kendi gizlilik politikasına göre de işler.</p>
+
+      <h2 id="basvuru">İş ve staj başvuruları</h2>
+      <p><strong>Hangi veriler:</strong> Ad soyad, e-posta, telefon, LinkedIn profili, CV bağlantısı, CV'nizdeki bilgiler ve başvuru sorusuna cevabınız.</p>
+      <p><strong>Neden:</strong> Başvurunuzu değerlendirmek ve sizinle iletişime geçmek için.</p>
+      <p><strong>Hukuki sebep:</strong> Bir sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK madde 5/2-c).</p>
+      <p><strong>Kimlere aktarılır:</strong> Formu e-posta olarak bize ileten FormSubmit'e ve e-posta hizmetimizi sağlayan Google'a.</p>
+      <p>CV'nize sağlık, din, siyasi görüş gibi özel nitelikli bilgiler eklemeyin.</p>
+
+      <h2>Siteyi ziyaret ettiğinizde</h2>
+      <p>Sitemizde reklam pikseli ve ziyaretçi ölçüm kodu yok, kendimiz çerez kullanmıyoruz. Üç dış hizmet, IP adresiniz ve tarayıcı bilginiz gibi teknik verileri alabilir:</p>
+      <ul>
+        <li><strong>GitHub:</strong> Site GitHub'ın sunucularında yayınlanır.</li>
+        <li><strong>Google Haritalar:</strong> İletişim sayfasındaki harita Google'dan yüklenir ve çerez kullanabilir.</li>
+        <li><strong>YouTube:</strong> Bir filmi oynattığınızda video YouTube'dan yüklenir. Oynat düğmesine basmadan YouTube'a bağlanılmaz.</li>
+      </ul>
+      <p><strong>Neden ve hukuki sebep:</strong> Siteyi güvenle yayınlamak, konumumuzu ve filmlerimizi göstermek için; meşru menfaatimize dayanarak (KVKK madde 5/2-f).</p>
+
+      <h2>Verileri nasıl topluyoruz</h2>
+      <p>Formlar ve site üzerinden otomatik yolla; e-posta, telefon ve görüşmelerde sizin vermenizle topluyoruz.</p>
+
+      <h2>Yurt dışına aktarım</h2>
+      <p>Meta, Google, GitHub ve FormSubmit yurt dışında da hizmet verir. Bu yüzden verileriniz, yukarıda yazan amaçlarla yurt dışındaki sunuculara aktarılabilir.</p>
+
+      <h2>Ne kadar saklıyoruz</h2>
+      <p>Talebiniz ya da başvurunuz sonuçlanınca, kanunen saklamamız gerekmeyen verileri sileriz.</p>
+
+      <h2>Haklarınız</h2>
+      <p>KVKK'nın 11. maddesine göre bize başvurarak:</p>
+      <ul>
+        <li>kişisel verinizin işlenip işlenmediğini öğrenebilir, işlendiyse bilgi isteyebilir,</li>
+        <li>işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenebilir,</li>
+        <li>yurt içinde ya da yurt dışında kimlere aktarıldığını öğrenebilir,</li>
+        <li>eksik ya da yanlış verinin düzeltilmesini isteyebilir,</li>
+        <li>kanundaki şartlara göre silinmesini ya da yok edilmesini isteyebilir,</li>
+        <li>düzeltme ve silmenin, verinin aktarıldığı kişilere bildirilmesini isteyebilir,</li>
+        <li>yalnızca otomatik sistemlerle yapılan analiz sonucu aleyhinize çıkan bir sonuca itiraz edebilir,</li>
+        <li>kanuna aykırı işleme yüzünden zarara uğradıysanız zararınızın giderilmesini isteyebilirsiniz.</li>
+      </ul>
+      <p>Başvurunuzu şirket adresimize yazılı olarak ya da yukarıdaki e-posta adreslerinden birine gönderebilirsiniz. En geç 30 gün içinde cevap veririz. Cevabımızı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p>
+
+      <p class="kucuk tarih">Son güncelleme: 23 Aralık 2026</p>
+    </div>
+  </article>
+</Base>
+<style>
+  .gizlilik { padding-block: clamp(40px, 7vw, 90px) 0; }
+  .metin { max-width: 760px; margin-top: 40px; font-size: 19px; line-height: 1.6; text-transform: none; }
+  .metin h2 { font-size: 28px; margin: 48px 0 14px; text-transform: lowercase; scroll-margin-top: 110px; }
+  .metin a { color: var(--renk-vurgu); text-decoration: underline; overflow-wrap: anywhere; }
+  .metin ul { margin: 0 0 1em; padding-left: 1.2em; }
+  .metin li { margin-bottom: .5em; }
+  .tarih { margin-top: 48px; color: var(--renk-soluk); }
+</style>

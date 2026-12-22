@@ -30,6 +30,7 @@ const icerikler = await Promise.all(liste.map(async (i) => ({ i, Content: (await
         <label>cv linki *<input name="CV Linki" type="url" required placeholder="https://" /></label>
         <label>{i.data.question} *<textarea name="Cevap" rows="5" required></textarea></label>
         <input type="text" name="_honey" class="gizli" tabindex="-1" autocomplete="off" />
+        <p class="kucuk soluk">verilerinizi nasıl işlediğimiz: <a class="vurgu" href="/gizlilik#basvuru">kvkk aydınlatma metni</a></p>
         <button type="submit">başvuruyu gönder</button>
         <p class="durum kucuk" role="status"></p>
       </form>

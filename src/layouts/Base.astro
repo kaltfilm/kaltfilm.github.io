@@ -101,6 +101,7 @@ const yol = Astro.url.pathname;
         </ul>
         <div class="alt-son kucuk">
           <span>{s.slogan}</span>
+          <a href="/gizlilik">gizlilik ve kvkk</a>
           <span>© {new Date().getFullYear()} kaltfilm · tüm hakları saklıdır</span>
         </div>
       </div>
@@ -177,5 +178,6 @@ const yol = Astro.url.pathname;
   .sosyal { display: flex; justify-content: space-between; list-style: none; padding: 0; margin: 24px 0 var(--bolum); font-weight: 600; }
   .sosyal a { color: var(--renk-vurgu); }
   .sosyal a:hover { text-decoration: underline; }
+  .alt-son a:hover { color: var(--renk-vurgu); }
   .alt-son { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--renk-soluk); border-top: 1px solid var(--renk-cizgi); padding-top: 20px; }
 </style>
