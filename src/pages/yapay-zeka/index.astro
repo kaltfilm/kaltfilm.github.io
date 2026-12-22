@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import egitim1 from '../../assets/media/yz-egitim-1.jpg';
 import egitim2 from '../../assets/media/yz-egitim-2.jpg';
 import egitim3 from '../../assets/media/yz-egitim-3.jpg';
-import Harfler from '../../components/Harfler.astro';
 import Base from '../../layouts/Base.astro';
 import Karalama from '../../components/Karalama.astro';
 import ProjeKart from '../../components/ProjeKart.astro';
@@ -57,10 +56,7 @@ const jsonLd = [{
 ---
 <Base title="Yapay zeka: AI film, AI reklam ve şirketlere yapay zeka eğitimi" description="Kaltfilm yapay zeka işleri: AI filmler, AI reklamlar, yapay zeka destekli projeler ve şirketlere AI-native adaptasyon eğitimi. Kadıköy, İstanbul." jsonLd={jsonLd}>
   <section class="kap liste-ust">
-    <h1 class="baslik">
-      <span class="satir"><span><Harfler yazi="kamera yok," /></span></span>
-      <span class="satir"><span><Harfler yazi="hikaye var." /></span></span>
-    </h1>
+    <h1 class="gizli-baslik">yapay zeka</h1>
     <div class="ust-alt belir">
       <p class="kucuk">ai filmler, ai reklamlar ve yapay zekayla büyüttüğümüz projeler. fikir bizden, yapay zeka yanımızda.</p>
       <a class="rozet" href="https://www.claude.com/programs/startups" target="_blank" rel="noopener" title="Anthropic'in Claude Startups programı">
@@ -104,8 +100,10 @@ const jsonLd = [{
   )}
 </Base>
 <style>
-  .liste-ust { padding-block: clamp(40px, 8vw, 100px) clamp(28px, 4vw, 48px); }
-  .ust-alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; }
+  .liste-ust { padding-block: clamp(20px, 3vw, 40px) clamp(28px, 4vw, 48px); }
+  /* görünmez: sadece Google ve ekran okuyucular için sayfa başlığı */
+  .gizli-baslik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ust-alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
   .ust-alt p { color: var(--renk-soluk); max-width: 46ch; }
   /* Claude Startups rozeti: resmi Claude logosu + program adı, kare köşeli etiket */
   .rozet { display: inline-flex; align-items: center; gap: 14px; padding: 12px 16px; background: #faf9f5; color: #141413; border: 1px solid rgba(20, 20, 19, .18); border-radius: 4px; text-transform: none; transition: border-color .3s ease; }
